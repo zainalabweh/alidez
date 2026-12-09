@@ -1,0 +1,27 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Hero from '@/components/Hero.astro';
+import IntroSection from '@/components/IntroSection.astro';
+import WhyPellets from '@/components/solution/WhyPellets.astro';
+import ComparisonTable from '@/components/ComparisonTable.astro';
+import ProcessSteps from '@/components/solution/ProcessSteps.astro';
+import SpeciesCards from '@/components/SpeciesCards.astro';
+import BuiltForProducers from '@/components/solution/BuiltForProducers.astro';
+import Consulting from '@/components/solution/Consulting.astro';
+import ContactCta from '@/components/ContactCta.astro';
+import { useTranslations } from '@/i18n/utils';
+
+const lang = 'en' as const;
+const t = useTranslations(lang);
+---
+<BaseLayout lang={lang} title={t('meta.animal.title')} description={t('meta.animal.desc')}>
+  <Hero lang={lang} breadcrumb={[{ label: t('nav.solutions') }, { label: t('lines.animal.t') }]} />
+  <IntroSection lang={lang} />
+  <WhyPellets lang={lang} />
+  <ComparisonTable lang={lang} />
+  <ProcessSteps lang={lang} />
+  <SpeciesCards lang={lang} class="border-t border-line" />
+  <BuiltForProducers lang={lang} />
+  <Consulting lang={lang} />
+  <ContactCta lang={lang} bodyKey="sol.closing.body" />
+</BaseLayout>

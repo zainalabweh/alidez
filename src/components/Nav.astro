@@ -1,11 +1,14 @@
 ---
 import Icon from '@/components/Icon.astro';
+import SolutionsPanel from '@/components/nav/SolutionsPanel.astro';
+import SolutionsGroup from '@/components/nav/SolutionsGroup.astro';
 import { useTranslations, prefix, type Lang } from '@/i18n/utils';
 import { mailto } from '@/config';
+import { readySolutions, solutionHref } from '@/data/solutions';
 import lockup from '@/assets/brand/alidez-lockup-horizontal.svg?url';
 
-interface Props { lang: Lang; esPath: string; enPath: string }
-const { lang, esPath, enPath } = Astro.props;
+interface Props { lang: Lang; esPath: string; enPath: string; contactHref: string }
+const { lang, esPath, enPath, contactHref } = Astro.props;
 const t = useTranslations(lang);
 const p = prefix(lang);
 
@@ -13,12 +16,14 @@ const p = prefix(lang);
 const trimSlash = (path: string) => path.replace(/\/+$/, '') || '/';
 const current = trimSlash(Astro.url.pathname);
 
+const onSolutionPage = current.startsWith(`${p}/solutions/`);
+const currentId = readySolutions.find((s) => current === solutionHref(s, lang))?.id;
+
+// Solutions comes first, as a menu button. The logo links home.
 const links = [
-  { href: `${p}/` || '/', label: t('nav.home') },
-  { href: `${p}/solution`, label: t('nav.solution') },
   { href: `${p}/impact`, label: t('nav.impact') },
   { href: `${p}/about`, label: t('nav.about') },
-  { href: `${p}/#contact`, label: t('nav.contact') },
+  { href: contactHref, label: t('nav.contact') },
 ].map((l) => ({ ...l, active: current === trimSlash(l.href) }));
 
 const langs = [
@@ -26,27 +31,48 @@ const langs = [
   { code: 'en', label: 'EN', href: enPath },
 ] as const;
 ---
-<nav class="sticky top-0 z-50 w-full bg-cream/86 backdrop-blur-[14px] backdrop-saturate-130 border-b border-line">
+<!-- Dims the page while the Solutions menu or the phone menu is open -->
+<div id="nav-scrim" hidden class="fixed inset-0 z-40 bg-soil/32" aria-hidden="true"></div>
+
+<nav aria-label={t('nav.label')} class="sticky top-0 z-50 w-full bg-cream/86 backdrop-blur-[14px] backdrop-saturate-130 border-b border-line">
   <div class="wrapper h-[76px] flex items-center justify-between gap-8">
-    <a href={`${p}/` || '/'} class="flex-none flex items-center">
+    <a href={`${p}/`} class="flex-none flex items-center">
       <img src={lockup} alt="Alidez" width="374" height="112" class="block h-7 w-auto" />
     </a>
 
     <!-- Desktop (980px and up) -->
-    <div class="hidden min-[980px]:flex items-center gap-[clamp(20px,2.4vw,34px)] text-[15px] font-medium">
-      {links.map((l) => (
-        <a
-          href={l.href}
-          aria-current={l.active ? 'page' : undefined}
+    <ul class="hidden min-[980px]:flex items-center gap-[clamp(20px,2.4vw,34px)] text-[15px] font-medium">
+      <li>
+        <button
+          type="button"
+          id="solutions-btn"
+          aria-expanded="false"
+          aria-controls="solutions-panel"
           class:list={[
-            'transition-colors',
-            l.active
-              ? 'text-ink font-semibold underline decoration-leaf decoration-2 underline-offset-[10px]'
-              : 'text-ink-soft hover:text-ink',
+            'group inline-flex items-center gap-1.5 h-10 -mx-3 px-3 rounded-full transition-colors hover:bg-forest/6 hover:text-ink aria-expanded:bg-forest/6 aria-expanded:text-ink',
+            onSolutionPage ? 'text-ink font-semibold' : 'text-ink-soft',
           ]}
-        >{l.label}</a>
+        >
+          <span class:list={[onSolutionPage && 'underline decoration-leaf decoration-2 underline-offset-[10px]']}>{t('nav.solutions')}</span>
+          <Icon name="chevronDown" class="w-4 h-4 transition-transform group-aria-expanded:rotate-180 motion-reduce:transition-none" />
+        </button>
+        <SolutionsPanel lang={lang} currentId={currentId} />
+      </li>
+      {links.map((l) => (
+        <li>
+          <a
+            href={l.href}
+            aria-current={l.active ? 'page' : undefined}
+            class:list={[
+              'transition-colors',
+              l.active
+                ? 'text-ink font-semibold underline decoration-leaf decoration-2 underline-offset-[10px]'
+                : 'text-ink-soft hover:text-ink',
+            ]}
+          >{l.label}</a>
+        </li>
       ))}
-    </div>
+    </ul>
 
     <div class="hidden min-[980px]:flex items-center gap-5">
       <div class="flex items-center gap-2 text-[13px] font-semibold tracking-[0.06em]">
@@ -55,6 +81,7 @@ const langs = [
             {i > 0 && <span class="w-px h-3 bg-line" aria-hidden="true"></span>}
             <a
               href={l.href}
+              lang={l.code}
               aria-current={lang === l.code ? 'true' : undefined}
               class:list={[lang === l.code ? 'text-forest' : 'text-ink-soft hover:text-ink transition-colors']}
             >{l.label}</a>
@@ -64,15 +91,16 @@ const langs = [
       <a href={mailto(t('contact.subject'))} class="inline-flex items-center h-[42px] px-5 rounded-full bg-forest text-white text-[15px] font-semibold hover:bg-soil transition-colors">{t('nav.cta')}</a>
     </div>
 
-    <!-- Mobile and tablet -->
-    <button id="menu-btn" type="button" class="min-[980px]:hidden -mr-2.5 w-11 h-11 flex items-center justify-center text-forest" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu">
+    <!-- Phones and tablets -->
+    <button id="menu-btn" type="button" class="min-[980px]:hidden -mr-2.5 w-11 h-11 flex items-center justify-center text-forest" aria-label={t('nav.menu')} aria-expanded="false" aria-controls="mobile-menu">
       <span data-menu-icon="open"><Icon name="menu" class="w-6 h-6" /></span>
       <span data-menu-icon="close" class="hidden"><Icon name="x" class="w-6 h-6" /></span>
     </button>
   </div>
 
-  <div id="mobile-menu" class="hidden min-[980px]:hidden absolute top-full inset-x-0 bg-cream border-b border-line shadow-[0_24px_40px_-24px_rgba(20,25,12,0.35)]">
-    <div class="wrapper pt-2 pb-7">
+  <div id="mobile-menu" hidden class="min-[980px]:hidden absolute top-full inset-x-0 max-h-[calc(100dvh_-_76px)] overflow-y-auto overscroll-contain bg-cream border-b border-line shadow-[0_24px_40px_-24px_rgba(20,25,12,0.35)]">
+    <div class="wrapper pt-1 pb-7">
+      <SolutionsGroup lang={lang} currentId={currentId} />
       <div class="flex flex-col">
         {links.map((l) => (
           <a
@@ -92,6 +120,7 @@ const langs = [
               {i > 0 && <span class="w-px h-3 bg-line" aria-hidden="true"></span>}
               <a
                 href={l.href}
+                lang={l.code}
                 aria-current={lang === l.code ? 'true' : undefined}
                 class:list={[lang === l.code ? 'text-forest' : 'text-ink-soft hover:text-brand transition-colors']}
               >{l.label}</a>
@@ -105,17 +134,79 @@ const langs = [
 </nav>
 
 <script>
-  const btn = document.getElementById('menu-btn');
-  const menu = document.getElementById('mobile-menu');
+  const scrim = document.getElementById('nav-scrim');
+  const solBtn = document.getElementById('solutions-btn');
+  const panel = document.getElementById('solutions-panel');
+  const solItem = solBtn?.parentElement; // the <li> holding the button and the panel
+  const menuBtn = document.getElementById('menu-btn');
+  const sheet = document.getElementById('mobile-menu');
+  const msolBtn = document.getElementById('msol-btn');
+  const msolList = document.getElementById('msol-list');
 
-  function setOpen(open: boolean) {
-    menu?.classList.toggle('hidden', !open);
-    btn?.setAttribute('aria-expanded', String(open));
-    btn?.querySelector('[data-menu-icon="open"]')?.classList.toggle('hidden', open);
-    btn?.querySelector('[data-menu-icon="close"]')?.classList.toggle('hidden', !open);
+  const isOpen = (btn: HTMLElement | null | undefined) => btn?.getAttribute('aria-expanded') === 'true';
+
+  // Desktop Solutions menu: opens on click, Enter or Space (it's a button), not on hover
+  function setPanel(open: boolean, returnFocus = false) {
+    if (!solBtn || !panel || isOpen(solBtn) === open) return;
+    panel.hidden = !open;
+    solBtn.setAttribute('aria-expanded', String(open));
+    if (scrim) scrim.hidden = !open;
+    if (!open && returnFocus) solBtn.focus();
   }
 
-  btn?.addEventListener('click', () => setOpen(btn.getAttribute('aria-expanded') !== 'true'));
-  // Close after picking a link (matters for the same-page #contact link)
-  menu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+  solBtn?.addEventListener('click', () => setPanel(!isOpen(solBtn)));
+  // Down arrow opens the menu and moves to the first line
+  solBtn?.addEventListener('keydown', (e) => {
+    if (e.key !== 'ArrowDown') return;
+    e.preventDefault();
+    setPanel(true);
+    panel?.querySelector('a')?.focus();
+  });
+  // Tabbing out of either end closes it
+  solItem?.addEventListener('focusout', (e) => {
+    const next = e.relatedTarget as Node | null;
+    if (next && !solItem.contains(next)) setPanel(false);
+  });
+  // Same-page links (like a service on the Land Restoration page) should close it too
+  panel?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setPanel(false)));
+
+  // Phone menu sheet
+  function setSheet(open: boolean, returnFocus = false) {
+    if (!menuBtn || !sheet || isOpen(menuBtn) === open) return;
+    sheet.hidden = !open;
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.querySelector('[data-menu-icon="open"]')?.classList.toggle('hidden', open);
+    menuBtn.querySelector('[data-menu-icon="close"]')?.classList.toggle('hidden', !open);
+    if (scrim) scrim.hidden = !open;
+    // The sheet scrolls inside itself, so the page behind it stops scrolling
+    document.documentElement.classList.toggle('overflow-hidden', open);
+    if (!open && returnFocus) menuBtn.focus();
+  }
+
+  menuBtn?.addEventListener('click', () => setSheet(!isOpen(menuBtn)));
+  // Close after picking a link (matters for same-page links like #contact)
+  sheet?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setSheet(false)));
+  msolBtn?.addEventListener('click', () => {
+    const open = !isOpen(msolBtn);
+    msolBtn.setAttribute('aria-expanded', String(open));
+    if (msolList) msolList.hidden = !open;
+  });
+
+  // Esc closes whichever is open and returns focus to its button
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    setPanel(false, true);
+    setSheet(false, true);
+  });
+  // A click outside the open menu (including on the dimmed page) closes it
+  document.addEventListener('click', (e) => {
+    const target = e.target as Node;
+    if (solItem && !solItem.contains(target)) setPanel(false);
+    if (sheet && menuBtn && !sheet.contains(target) && !menuBtn.contains(target)) setSheet(false);
+  });
+  // The two menus swap at 980px, so close both when the window crosses it
+  window.matchMedia('(min-width: 980px)').addEventListener('change', () => {
+    setPanel(false);
+    setSheet(false);
+  });
 </script>

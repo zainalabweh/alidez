@@ -27,6 +27,15 @@
   color: var(--color-soil);
 }
 
+/* Keyboard focus: a 2px outline with a 3px gap, leaf green on dark sections */
+:where(a, button, input, select, textarea, summary):focus-visible {
+  outline: 2px solid var(--color-forest);
+  outline-offset: 3px;
+}
+.on-dark :where(a, button, input, select, textarea, summary):focus-visible {
+  outline-color: var(--color-leaf);
+}
+
 /* Page container: 1320px wide with gutters that grow with the viewport */
 @utility wrapper {
   max-width: 1320px;

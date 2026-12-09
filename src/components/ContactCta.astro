@@ -8,7 +8,7 @@ const { lang, headingKey = 'contact.heading', bodyKey = 'contact.body' } = Astro
 const t = useTranslations(lang);
 const href = mailto(t('contact.subject'));
 ---
-<section id="contact" class="bg-forest text-white scroll-mt-[76px]">
+<section id="contact" class="on-dark bg-forest text-white scroll-mt-[76px]">
   <div class="wrapper py-[clamp(80px,10vw,136px)]">
     <div class="flex flex-wrap items-end justify-between gap-x-20 gap-y-9">
       <h2 class="flex-[1_1_520px] max-w-[780px] font-serif font-medium text-[clamp(40px,5.4vw,72px)] leading-[1.04] tracking-[-0.022em] text-white text-balance">{t(headingKey)}</h2>

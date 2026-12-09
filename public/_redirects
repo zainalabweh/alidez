@@ -1,3 +1,15 @@
 # English used to live under /en/. It's at the root now, and Spanish is under /es/.
 /en    /         301
 /en/*  /:splat   301
+
+# The old Solution page is now the Animal Feed page
+/solution        /solutions/animal-feed     301
+/solution/*      /solutions/animal-feed     301
+/es/solution     /es/solutions/animal-feed  301
+/es/solution/*   /es/solutions/animal-feed  301
+
+# There's no Solutions index page; the menu lists the lines
+/solutions       /       302
+/solutions/      /       302
+/es/solutions    /es/    302
+/es/solutions/   /es/    302
