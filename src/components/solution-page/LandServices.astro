@@ -1,0 +1,32 @@
+---
+import Icon from '@/components/Icon.astro';
+import Eyebrow from '@/components/Eyebrow.astro';
+import { useTranslations, type Lang } from '@/i18n/utils';
+import { landServices } from '@/data/solutions';
+
+// Land Restoration's four services. The Solutions menu links here (#services).
+// The design adds a "Used in" line to each card once the projects are confirmed.
+interface Props { lang: Lang }
+const t = useTranslations(Astro.props.lang);
+---
+<section id="services" class="scroll-mt-[76px]">
+  <div class="wrapper section-y">
+    <Eyebrow label={t('land.services.label')} />
+    <h2 class="mt-[22px] heading-section text-ink">{t('land.services.heading')}</h2>
+
+    <div class="mt-[clamp(36px,4.4vw,56px)] grid grid-cols-[repeat(auto-fit,minmax(min(100%,440px),1fr))] gap-[clamp(14px,2vw,24px)]">
+      {landServices.map((s, i) => (
+        <article class="flex flex-col bg-white border border-line rounded-2xl p-[clamp(24px,3vw,40px)]">
+          <div class="flex items-center justify-between gap-4">
+            <span class="w-[52px] h-[52px] rounded-[14px] bg-forest text-leaf flex items-center justify-center">
+              <Icon name={s.icon} class="w-6 h-6" />
+            </span>
+            <span class="font-serif text-[28px] leading-none text-brand" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          </div>
+          <h3 class="mt-[22px] text-[22px] leading-[1.25] font-semibold tracking-[-0.01em] text-ink">{t(s.key)}</h3>
+          <p class="mt-2 text-base leading-[1.6] text-ink-soft">{t(s.d)}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

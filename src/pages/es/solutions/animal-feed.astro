@@ -15,7 +15,7 @@ const lang = 'es' as const;
 const t = useTranslations(lang);
 ---
 <BaseLayout lang={lang} title={t('meta.animal.title')} description={t('meta.animal.desc')}>
-  <Hero lang={lang} breadcrumb={[{ label: t('nav.solutions') }, { label: t('lines.animal.t') }]} />
+  <Hero lang={lang} breadcrumb={t('lines.animal.t')} />
   <IntroSection lang={lang} />
   <WhyPellets lang={lang} />
   <ComparisonTable lang={lang} />
