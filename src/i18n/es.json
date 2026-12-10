@@ -5,6 +5,8 @@
   "meta.animal.desc": "Alimento completo para ganado, resiliente al clima, hecho de nopal y producido localmente en México.",
   "meta.land.title": "Restauración de tierras - Alidez",
   "meta.land.desc": "Plantaciones de nopal que protegen y restauran la tierra: cortavientos, cortafuegos, captura de carbono y regeneración de suelos.",
+  "meta.fish.title": "Alimento para peces - Alidez",
+  "meta.fish.desc": "Alimento para granjas acuícolas de Alidez. Cuéntanos qué crías y cuánto necesitas, y te responderemos con una cotización.",
   "meta.about.title": "Sobre Alidez - Nuestra Historia",
   "meta.about.desc": "Por qué decidimos transformar el nopal en alimento para ganado resiliente al clima. Nacido en México.",
   "meta.impact.title": "Nuestro Impacto - Alidez",
@@ -215,6 +217,7 @@
   "solution.overview": "Panorama general",
   "solution.glance": "De un vistazo",
   "solution.benefits": "Beneficios clave",
+  "solution.how": "Cómo funciona",
   "land.subject": "Restauración de tierras - Alidez",
   "land.header.heading": "Plantaciones de nopal que protegen y restauran la tierra",
   "land.header.sub": "Cortavientos, cortafuegos, captura de carbono y regeneración de suelos con nopal, una de las plantas más resistentes de la naturaleza.",
@@ -230,5 +233,17 @@
   "land.services.2.d": "Franjas de nopal, rico en agua, plantadas para ayudar a frenar el avance del fuego.",
   "land.services.3.d": "Captura carbono mientras crece, contribuyendo a mitigar el cambio climático a la vez que produce biomasa valiosa.",
   "land.services.4.d": "Las raíces y las pencas caídas retienen el suelo y, con el tiempo, le aportan materia orgánica.",
-  "land.contact.body": "¿Tienes tierras que necesitan protección o restauración? Cuéntanos dónde están y a qué retos se enfrentan."
+  "land.contact.body": "¿Tienes tierras que necesitan protección o restauración? Cuéntanos dónde están y a qué retos se enfrentan.",
+
+  "fish.subject": "Alimento para peces - Alidez",
+  "fish.header.heading": "Alimento para granjas acuícolas",
+  "fish.header.sub": "Alidez suministra alimento para la acuacultura. Cuéntanos qué crías y cuánto necesitas, y te responderemos.",
+  "fish.header.cta1": "Pide una cotización",
+  "fish.header.cta2": "Cómo hacer un pedido",
+  "fish.how.heading": "Cómo hacer un pedido",
+  "fish.how.1.t": "Cuéntanos qué crías",
+  "fish.how.1.d": "Especies, número de tanques o estanques y los volúmenes que necesitas.",
+  "fish.how.2.t": "Recibe una cotización",
+  "fish.how.2.d": "Te respondemos por correo con el alimento adecuado y un precio.",
+  "fish.contact.body": "Cuéntanos sobre tu granja y los volúmenes que necesitas."
 }

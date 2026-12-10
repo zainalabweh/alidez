@@ -5,6 +5,8 @@
   "meta.animal.desc": "Climate-resilient complete livestock feed made from nopal cactus, produced locally in Mexico.",
   "meta.land.title": "Land Restoration - Alidez",
   "meta.land.desc": "Nopal plantings that protect and restore land: windbreaks, firebreaks, carbon sequestration and soil regeneration.",
+  "meta.fish.title": "Fish Feed - Alidez",
+  "meta.fish.desc": "Feed for fish farms from Alidez. Tell us what you raise and how much you need, and we'll reply with a quote.",
   "meta.about.title": "About Alidez - Our Story",
   "meta.about.desc": "Why we set out to turn nopal cactus into climate-resilient livestock feed. Born in Mexico.",
   "meta.impact.title": "Our Impact - Alidez",
@@ -215,6 +217,7 @@
   "solution.overview": "Overview",
   "solution.glance": "At a glance",
   "solution.benefits": "Key benefits",
+  "solution.how": "How it works",
   "land.subject": "Land Restoration - Alidez",
   "land.header.heading": "Nopal plantings that protect and restore land",
   "land.header.sub": "Windbreaks, firebreaks, carbon sequestration and soil regeneration, using nopal, one of nature's most resilient plants.",
@@ -230,5 +233,17 @@
   "land.services.2.d": "Strips of water-rich nopal planted to help slow the spread of fire.",
   "land.services.3.d": "Captures carbon as it grows, contributing to climate change mitigation while producing valuable biomass.",
   "land.services.4.d": "Roots and fallen pads hold soil in place and add organic matter over time.",
-  "land.contact.body": "Have land that needs protecting or restoring? Tell us where it is and what you're up against."
+  "land.contact.body": "Have land that needs protecting or restoring? Tell us where it is and what you're up against.",
+
+  "fish.subject": "Fish Feed - Alidez",
+  "fish.header.heading": "Feed for fish farms",
+  "fish.header.sub": "Alidez supplies feed for fish farming. Tell us what you raise and how much you need, and we'll get back to you.",
+  "fish.header.cta1": "Ask for a quote",
+  "fish.header.cta2": "How ordering works",
+  "fish.how.heading": "How ordering works",
+  "fish.how.1.t": "Tell us what you farm",
+  "fish.how.1.d": "Species, number of tanks or ponds, and the volumes you need.",
+  "fish.how.2.t": "Get a quote",
+  "fish.how.2.d": "We reply by email with the feed that fits and a price.",
+  "fish.contact.body": "Tell us about your farm and the volumes you need."
 }

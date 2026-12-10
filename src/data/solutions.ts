@@ -15,7 +15,7 @@ export interface Solution {
 
 export const solutions: Solution[] = [
   { id: 'animal', slug: 'animal-feed', icon: 'paw', ready: true },
-  { id: 'fish', slug: 'fish-feed', icon: 'fish', ready: false },
+  { id: 'fish', slug: 'fish-feed', icon: 'fish', ready: true },
   { id: 'snacks', slug: 'cactus-snacks', icon: 'utensils', ready: false },
   { id: 'land', slug: 'land-restoration', icon: 'mountain', ready: true },
 ];
