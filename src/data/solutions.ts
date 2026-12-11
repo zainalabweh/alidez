@@ -1,23 +1,30 @@
+import type { ImageMetadata } from 'astro';
 import { prefix, type Lang } from '@/i18n/utils';
+import goatsImg from '@/assets/photos/Goats_Eating_Fresh_Cactus_0s.jpg';
+import landImg from '@/assets/photos/Nopal_Field_7.jpg';
 
 // The four solution lines, in the order the site shows them. The nav menu, the
-// footer and the 404 page all read this list. Names and one-liners live in the
-// i18n files as lines.<id>.t and lines.<id>.d.
+// home page, the footer and the 404 page all read this list. Names and
+// one-liners live in the i18n files as lines.<id>.t and lines.<id>.d.
 export interface Solution {
   id: 'animal' | 'fish' | 'snacks' | 'land';
   /** URL segment: /solutions/<slug> */
   slug: string;
   /** Icon.astro name */
   icon: string;
+  /** Group named above the line on the home page: lines.tag.<tag> */
+  tag: 'feed' | 'food' | 'land';
+  /** Photo for the home page card; without one the card shows the icon */
+  image?: ImageMetadata;
   /** false hides the line everywhere until its page is built and its content confirmed */
   ready: boolean;
 }
 
 export const solutions: Solution[] = [
-  { id: 'animal', slug: 'animal-feed', icon: 'paw', ready: true },
-  { id: 'fish', slug: 'fish-feed', icon: 'fish', ready: true },
-  { id: 'snacks', slug: 'cactus-snacks', icon: 'utensils', ready: false },
-  { id: 'land', slug: 'land-restoration', icon: 'mountain', ready: true },
+  { id: 'animal', slug: 'animal-feed', icon: 'paw', tag: 'feed', image: goatsImg, ready: true },
+  { id: 'fish', slug: 'fish-feed', icon: 'fish', tag: 'feed', ready: true },
+  { id: 'snacks', slug: 'cactus-snacks', icon: 'utensils', tag: 'food', ready: false },
+  { id: 'land', slug: 'land-restoration', icon: 'mountain', tag: 'land', image: landImg, ready: true },
 ];
 
 export const readySolutions = solutions.filter((s) => s.ready);

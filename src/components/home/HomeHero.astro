@@ -1,0 +1,63 @@
+---
+import { Image } from 'astro:assets';
+import heroImg from '@/assets/photos/Nopal_Field_2.jpg';
+import Icon from '@/components/Icon.astro';
+import Eyebrow from '@/components/Eyebrow.astro';
+import { useTranslations, type Lang } from '@/i18n/utils';
+import { readySolutions, solutionHref } from '@/data/solutions';
+
+// Home page hero: full-bleed field photo, the company line, two buttons and a
+// row of links to each solution line that's ready.
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+<section class="on-dark relative overflow-hidden bg-soil text-white">
+  <Image
+    src={heroImg}
+    alt=""
+    class="absolute inset-0 w-full h-full max-w-none object-cover object-[50%_58%]"
+    loading="eager"
+    fetchpriority="high"
+    widths={[768, 1280, 1920]}
+    sizes="100vw"
+  />
+  <!-- Darken the top and bottom, then the left side where the text sits -->
+  <div class="absolute inset-0 bg-[linear-gradient(180deg,rgba(20,25,12,0.4)_0%,rgba(20,25,12,0.16)_34%,rgba(20,25,12,0.62)_66%,rgba(20,25,12,0.92)_100%)]" aria-hidden="true"></div>
+  <div class="absolute inset-0 bg-[linear-gradient(90deg,rgba(20,25,12,0.55)_0%,rgba(20,25,12,0.12)_62%,rgba(20,25,12,0)_100%)]" aria-hidden="true"></div>
+  <!-- On narrow screens the heading runs across the bright sky, so darken it a little more -->
+  <div class="absolute inset-0 bg-soil/30 md:hidden" aria-hidden="true"></div>
+
+  <div class="relative wrapper pt-[clamp(88px,12vw,160px)] pb-[clamp(28px,3.4vw,44px)] min-h-[min(840px,205vw)] flex flex-col justify-end">
+    <Eyebrow label={t('home.hero.eyebrow')} tone="dark" />
+    <h1 class="mt-[clamp(18px,2vw,26px)] max-w-[1040px] font-serif font-medium text-[clamp(44px,6.6vw,92px)] leading-[1.02] tracking-[-0.025em] text-white text-balance">
+      {t('home.hero.heading')}<em class="italic text-leaf">{t('home.hero.accent')}</em>
+    </h1>
+    <p class="mt-[clamp(20px,2.4vw,32px)] max-w-[600px] text-[clamp(17px,1.45vw,20px)] leading-[1.55] text-white/88 text-pretty">
+      {t('home.hero.sub')}
+    </p>
+
+    <div class="flex flex-wrap gap-3 mt-[clamp(28px,3vw,40px)]">
+      <a href="#solutions" class="inline-flex items-center justify-center gap-2.5 h-14 px-[30px] rounded-full bg-leaf text-soil text-[17px] font-semibold hover:brightness-107 transition">
+        {t('home.hero.cta')}<Icon name="arrowDown" class="w-[18px] h-[18px]" />
+      </a>
+      <a href="#contact" class="inline-flex items-center justify-center h-14 px-[30px] rounded-full border-[1.5px] border-white/70 text-white text-[17px] font-semibold hover:bg-white/12 hover:border-white transition-colors">{t('nav.cta')}</a>
+    </div>
+
+    <nav aria-label={t('nav.solutions')} class="mt-[clamp(48px,7vw,96px)]">
+      <ul class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,150px),1fr))] gap-x-[clamp(16px,2.4vw,32px)] gap-y-5">
+        {readySolutions.map((s) => (
+          <li>
+            <a href={solutionHref(s, lang)} class="group flex flex-col gap-2 pt-[clamp(14px,1.8vw,22px)] border-t border-white/32 hover:border-white/70 transition-colors">
+              <span class="eyebrow text-white/75">{t(`lines.tag.${s.tag}`)}</span>
+              <span class="flex items-center justify-between gap-2.5 font-serif font-medium text-[clamp(20px,2.1vw,30px)] leading-[1.12] text-white">
+                {t(`lines.${s.id}.t`)}
+                <Icon name="arrowRight" class="w-5 h-5 flex-none text-leaf transition-transform group-hover:translate-x-1 motion-reduce:transition-none" />
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</section>

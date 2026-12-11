@@ -2,7 +2,7 @@
 // Desktop Solutions menu (980px and up): the lines in a row under the nav bar.
 // Nav.astro owns the Solutions button and the script that opens and closes this.
 import Icon from '@/components/Icon.astro';
-import { useTranslations, type Lang } from '@/i18n/utils';
+import { useTranslations, prefix, type Lang } from '@/i18n/utils';
 import { readySolutions, solutionHref, landServices } from '@/data/solutions';
 
 interface Props { lang: Lang; currentId?: string }
@@ -45,5 +45,11 @@ const t = useTranslations(lang);
         );
       })}
     </ul>
+    <div class="mt-5 pt-4 px-5 border-t border-line flex flex-wrap items-center justify-between gap-x-8 gap-y-3 text-[14.5px]">
+      <p class="text-ink-soft">{t('nav.solutions.tagline')}</p>
+      <a href={`${prefix(lang)}/#solutions`} class="inline-flex items-center gap-2 font-semibold text-forest underline decoration-line decoration-[1.5px] underline-offset-[6px] hover:decoration-brand transition-colors">
+        {t('nav.solutions.all')}<Icon name="arrowRight" class="w-4 h-4" />
+      </a>
+    </div>
   </div>
 </div>
