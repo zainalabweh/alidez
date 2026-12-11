@@ -17,6 +17,8 @@
   --color-ink-soft: #42493b;
   --color-line: #E2E8DE;
   --color-panel: #f7f3ed;
+  --color-error: #9F2D20; /* form errors: 4.5:1 on cream and white */
+  --color-field: #87927e; /* input borders: 3:1 on white */
 
   --font-sans: "Hanken Grotesk", system-ui, sans-serif;
   --font-serif: "Playfair Display", serif;

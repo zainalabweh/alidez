@@ -23,7 +23,7 @@ export interface Solution {
 export const solutions: Solution[] = [
   { id: 'animal', slug: 'animal-feed', icon: 'paw', tag: 'feed', image: goatsImg, ready: true },
   { id: 'fish', slug: 'fish-feed', icon: 'fish', tag: 'feed', ready: true },
-  { id: 'snacks', slug: 'cactus-snacks', icon: 'utensils', tag: 'food', ready: false },
+  { id: 'snacks', slug: 'cactus-snacks', icon: 'utensils', tag: 'food', ready: true },
   { id: 'land', slug: 'land-restoration', icon: 'mountain', tag: 'land', image: landImg, ready: true },
 ];
 

@@ -1,0 +1,19 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SolutionHeader from '@/components/solution-page/SolutionHeader.astro';
+import OrderRequest from '@/components/snacks/OrderRequest.astro';
+import ContactCta from '@/components/ContactCta.astro';
+import { useTranslations } from '@/i18n/utils';
+
+const lang = 'en' as const;
+const t = useTranslations(lang);
+---
+<BaseLayout lang={lang} title={t('meta.snacks.title')} description={t('meta.snacks.desc')}>
+  <SolutionHeader lang={lang} line="snacks" primaryHref="#order" />
+  {/* The design's photo, overview, "At a glance" facts, key benefits and product
+      cards wait on Zain: product names, flavours, pack sizes, ingredients, shelf
+      life and where the snacks ship. With the products confirmed, the header gets
+      its "See the snacks" button and the form its product and quantity fields. */}
+  <OrderRequest lang={lang} />
+  <ContactCta lang={lang} bodyKey="snacks.contact.body" subjectKey="snacks.subject" />
+</BaseLayout>

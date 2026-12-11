@@ -1,0 +1,41 @@
+---
+import Eyebrow from '@/components/Eyebrow.astro';
+import OrderRequestForm from '@/components/snacks/OrderRequestForm.astro';
+import { useTranslations, type Lang } from '@/i18n/utils';
+import { CONTACT_EMAIL, mailto } from '@/config';
+
+// Cactus Snacks order request (#order): what happens after a request, an email
+// link, and the form. The design's third step (how customers pay and receive the
+// order) waits on Zain.
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const steps = ['snacks.order.next.1', 'snacks.order.next.2'];
+---
+<section id="order" class="scroll-mt-[76px] bg-panel border-t border-line">
+  <div class="wrapper section-y flex flex-wrap items-start gap-x-16 gap-y-10">
+    <div class="flex-[1_1_320px] min-w-0">
+      <Eyebrow label={t('snacks.order.label')} />
+      <h2 class="mt-[22px] heading-section text-ink">{t('snacks.order.heading')}</h2>
+      <p class="mt-[clamp(18px,2vw,24px)] lead text-ink-soft">{t('snacks.order.body')}</p>
+
+      <h3 class="mt-[clamp(28px,3.2vw,40px)] eyebrow text-brand">{t('snacks.order.next.title')}</h3>
+      <ol class="mt-2.5 border-t border-line">
+        {steps.map((key, i) => (
+          <li class="flex gap-3.5 py-3.5 border-b border-line">
+            <span class="flex-none w-7 h-7 rounded-full bg-forest text-white text-[13px] font-bold flex items-center justify-center" aria-hidden="true">{i + 1}</span>
+            <span class="text-base leading-[1.5] text-ink">{t(key)}</span>
+          </li>
+        ))}
+      </ol>
+
+      <p class="mt-5 text-[15px] leading-[1.5] text-ink-soft">
+        {t('snacks.order.email')} <a href={mailto(t('snacks.order.subject'))} class="font-semibold text-forest underline underline-offset-4">{CONTACT_EMAIL}</a>
+      </p>
+    </div>
+
+    <div class="flex-[2_1_600px] min-w-0">
+      <OrderRequestForm lang={lang} />
+    </div>
+  </div>
+</section>
