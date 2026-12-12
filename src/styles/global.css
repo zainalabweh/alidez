@@ -17,6 +17,9 @@
   --color-ink-soft: #42493b;
   --color-line: #E2E8DE;
   --color-panel: #f7f3ed;
+  --color-error: #9F2D20; /* form errors: 4.5:1 on cream and white */
+  --color-error-on-dark: #F4A99D; /* form errors on soil: 9:1 */
+  --color-field: #87927e; /* input borders: 3:1 on white */
 
   --font-sans: "Hanken Grotesk", system-ui, sans-serif;
   --font-serif: "Playfair Display", serif;
@@ -25,6 +28,15 @@
 ::selection {
   background-color: var(--color-leaf);
   color: var(--color-soil);
+}
+
+/* Keyboard focus: a 2px outline with a 3px gap, leaf green on dark sections */
+:where(a, button, input, select, textarea, summary):focus-visible {
+  outline: 2px solid var(--color-forest);
+  outline-offset: 3px;
+}
+.on-dark :where(a, button, input, select, textarea, summary):focus-visible {
+  outline-color: var(--color-leaf);
 }
 
 /* Page container: 1320px wide with gutters that grow with the viewport */

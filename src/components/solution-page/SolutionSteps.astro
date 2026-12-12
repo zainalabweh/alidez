@@ -1,0 +1,28 @@
+---
+import Eyebrow from '@/components/Eyebrow.astro';
+import { useTranslations, type Lang } from '@/i18n/utils';
+
+// "How it works" as numbered steps, each under a forest rule. The heading is
+// <line>.how.heading, and step n is <line>.how.<n>.t (title) and .d (text).
+// The header's second button links here (#how).
+interface Props { lang: Lang; line: 'fish' | 'snacks' | 'land'; steps: number }
+const { lang, line, steps } = Astro.props;
+const t = useTranslations(lang);
+const numbers = Array.from({ length: steps }, (_, i) => i + 1);
+---
+<section id="how" class="scroll-mt-[76px]">
+  <div class="wrapper section-y">
+    <Eyebrow label={t('solution.how')} />
+    <h2 class="mt-[22px] heading-section text-ink">{t(`${line}.how.heading`)}</h2>
+
+    <ol class="mt-[clamp(36px,4.4vw,56px)] grid grid-cols-[repeat(auto-fit,minmax(min(100%,260px),1fr))] gap-x-[clamp(20px,3vw,40px)] gap-y-[clamp(28px,3vw,40px)]">
+      {numbers.map((n) => (
+        <li class="pt-6 border-t-2 border-forest">
+          <span class="block font-serif text-[44px] leading-none text-brand" aria-hidden="true">{String(n).padStart(2, '0')}</span>
+          <h3 class="mt-[18px] heading-item text-ink">{t(`${line}.how.${n}.t`)}</h3>
+          <p class="mt-2 text-base leading-[1.6] text-ink-soft">{t(`${line}.how.${n}.d`)}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

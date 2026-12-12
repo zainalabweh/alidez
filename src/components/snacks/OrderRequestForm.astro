@@ -1,0 +1,270 @@
+---
+import Icon from '@/components/Icon.astro';
+import OrderField from '@/components/snacks/OrderField.astro';
+import { useTranslations, type Lang } from '@/i18n/utils';
+import { CONTACT_EMAIL, mailto } from '@/config';
+
+// The order request form, a self-contained block so a form from another tool can
+// replace it without changing the section around it. The browser checks the
+// fields, then the request goes to `endpoint`.
+// Sending is wired up in the Kumiro part. Until then there's no endpoint, so a
+// request ends in the "couldn't send" banner, whose email link carries the request.
+// The design's product and quantity fields wait on Zain confirming the products.
+interface Props { lang: Lang; endpoint?: string }
+const { lang, endpoint } = Astro.props;
+const t = useTranslations(lang);
+
+// Text the script needs, in this page's language
+const messages = {
+  to: CONTACT_EMAIL,
+  subject: t('snacks.order.subject'),
+  summaryOne: t('order.err.summary.one'),
+  summaryMany: t('order.err.summary.many'),
+  name: t('order.err.name'),
+  emailEmpty: t('order.err.email.empty'),
+  emailInvalid: t('order.err.email.invalid'),
+  phone: t('order.err.phone'),
+  country: t('order.err.country'),
+  city: t('order.err.city'),
+  messageEmpty: t('order.err.message.empty'),
+  messageLong: t('order.err.message.long'),
+  success: t('order.success.body'),
+};
+const alertBox = 'rounded-xl border border-error/35 bg-[#FBEFEC]';
+---
+<div data-order data-endpoint={endpoint} data-messages={JSON.stringify(messages)} class="bg-white border border-line rounded-[20px] p-[clamp(24px,4vw,40px)]">
+  <form method="post" novalidate aria-labelledby="order-title" data-order-form>
+    <h3 id="order-title" class="text-[22px] leading-[1.25] font-semibold tracking-[-0.01em] text-ink">{t('order.title')}</h3>
+    <p class="mt-1.5 text-[14.5px] leading-[1.5] text-ink-soft">{t('order.required')}</p>
+
+    <div data-failed hidden role="alert" class:list={[alertBox, 'mt-5 flex items-start gap-3 px-4 py-3.5']}>
+      <Icon name="alert" class="flex-none w-5 h-5 mt-0.5 text-error" />
+      <div>
+        <p class="text-[15.5px] font-semibold text-error">{t('order.failed.title')}</p>
+        <p class="mt-0.5 text-[14.5px] leading-[1.5] text-ink-soft">
+          {t('order.failed.body')} <a data-failed-email href={mailto(messages.subject)} class="font-semibold text-forest underline underline-offset-[3px]">{CONTACT_EMAIL}</a>.
+        </p>
+      </div>
+    </div>
+
+    <div data-summary hidden tabindex="-1" role="group" aria-labelledby="order-summary-title" class:list={[alertBox, 'mt-5 px-[18px] py-4 scroll-mt-[100px]']}>
+      <p class="flex items-start gap-2.5 text-[15.5px] font-semibold text-error">
+        <Icon name="alert" class="flex-none w-5 h-5 mt-0.5" /><span id="order-summary-title" data-summary-title></span>
+      </p>
+      <ul data-summary-list class="mt-2 ps-[30px] flex flex-col gap-1.5 text-[15px] leading-[1.4]"></ul>
+    </div>
+
+    <div class="mt-6 flex flex-col gap-5">
+      <OrderField name="name" autocomplete="name" label={t('order.name')} />
+      <div class="flex flex-wrap gap-x-4 gap-y-5">
+        <OrderField class="flex-[1_1_240px]" name="email" type="email" autocomplete="email" label={t('order.email')} hint={t('order.email.hint')} />
+        <OrderField class="flex-[1_1_240px]" name="phone" type="tel" autocomplete="tel" label={t('order.phone')} optional={t('order.optional')} hint={t('order.phone.hint')} />
+      </div>
+      <div class="flex flex-wrap gap-x-4 gap-y-5">
+        <OrderField class="flex-[1_1_240px]" name="country" autocomplete="country-name" label={t('order.country')} />
+        <OrderField class="flex-[1_1_240px]" name="city" autocomplete="address-level2" label={t('order.city')} />
+      </div>
+      <OrderField name="message" multiline maxLength={1000} label={t('order.message')} hint={t('order.message.hint')} />
+    </div>
+
+    <!-- Spam trap: people never see or fill it, so a value here means a bot -->
+    <div class="sr-only" aria-hidden="true">
+      <label for="order-gotcha">Leave this empty</label>
+      <input id="order-gotcha" type="text" name="_gotcha" tabindex="-1" autocomplete="off" />
+    </div>
+
+    <div class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3.5">
+      <button type="submit" data-submit class="inline-flex items-center justify-center h-[54px] px-[30px] rounded-full bg-forest text-white text-[16.5px] font-semibold hover:bg-soil transition-colors aria-disabled:opacity-75 aria-disabled:cursor-wait">
+        <span data-idle class="inline-flex items-center gap-2.5">{t('order.submit')}<Icon name="arrowRight" class="w-[18px] h-[18px]" /></span>
+        <span data-busy hidden class="inline-flex items-center gap-2.5"><span class="w-4 h-4 rounded-full border-2 border-white/35 border-t-white animate-spin motion-reduce:animate-none" aria-hidden="true"></span>{t('order.sending')}</span>
+      </button>
+      <p class="flex-[1_1_220px] text-[13.5px] leading-[1.45] text-ink-soft">{t('order.note')}</p>
+    </div>
+  </form>
+
+  <div data-success hidden role="status" class="flex flex-col items-start">
+    <span class="w-14 h-14 rounded-full bg-leaf/24 text-forest flex items-center justify-center" aria-hidden="true"><Icon name="check" class="w-7 h-7" /></span>
+    <h3 data-success-title tabindex="-1" class="mt-5 font-serif font-medium text-[32px] leading-[1.1] tracking-[-0.015em] text-ink scroll-mt-[100px]">{t('order.success.title')}</h3>
+    <p data-success-body class="mt-2.5 max-w-[560px] text-[16.5px] leading-[1.6] text-ink-soft"></p>
+    <dl class="mt-6 w-full border-t border-line text-[15.5px] leading-[1.5]">
+      <div class="flex flex-wrap gap-x-5 gap-y-0.5 py-3 border-b border-line">
+        <dt class="flex-[0_0_120px] font-semibold text-ink">{t('order.success.request')}</dt>
+        <dd data-success-request class="flex-[1_1_180px] min-w-0 text-ink-soft whitespace-pre-line break-words"></dd>
+      </div>
+      <div class="flex flex-wrap gap-x-5 gap-y-0.5 py-3 border-b border-line">
+        <dt class="flex-[0_0_120px] font-semibold text-ink">{t('order.success.place')}</dt>
+        <dd data-success-place class="flex-[1_1_180px] min-w-0 text-ink-soft"></dd>
+      </div>
+    </dl>
+    <button type="button" data-again class="mt-7 inline-flex items-center h-[50px] px-6 rounded-full border-[1.5px] border-line text-forest text-[15.5px] font-semibold hover:border-forest transition-colors">{t('order.success.again')}</button>
+  </div>
+</div>
+
+<script>
+  // Checks the fields on submit, then again as they change; sends; and shows the
+  // sending, failed and sent states.
+  const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  const FIELDS = ['name', 'email', 'phone', 'country', 'city', 'message'] as const;
+  type Field = (typeof FIELDS)[number];
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-order]')) {
+    const msg: Record<string, string> = JSON.parse(root.dataset.messages ?? '{}');
+    const $ = <T extends HTMLElement = HTMLElement>(sel: string) => root.querySelector<T>(sel)!;
+    const form = $<HTMLFormElement>('[data-order-form]');
+    const summary = $('[data-summary]');
+    const failed = $('[data-failed]');
+    const submit = $<HTMLButtonElement>('[data-submit]');
+    const success = $('[data-success]');
+    const counter = root.querySelector<HTMLElement>('[data-count]');
+    const max = Number(counter?.dataset.count ?? 1000);
+    const control = (f: string) => form.elements.namedItem(f) as HTMLInputElement | HTMLTextAreaElement;
+    const value = (f: Field) => control(f).value.trim();
+    let checked = false; // after the first submit, fields are re-checked as they change
+    let sending = false;
+
+    function problem(f: Field): string {
+      const v = value(f);
+      switch (f) {
+        case 'name': return v ? '' : msg.name;
+        case 'email': return !v ? msg.emailEmpty : EMAIL.test(v) ? '' : msg.emailInvalid;
+        case 'phone': return !v || (v.replace(/\D/g, '').length >= 7 && !/[^\d\s+()-]/.test(v)) ? '' : msg.phone;
+        case 'country': return v ? '' : msg.country;
+        case 'city': return v ? '' : msg.city;
+        case 'message': return !v ? msg.messageEmpty : control(f).value.length > max ? msg.messageLong : '';
+      }
+    }
+
+    // Show (or clear, with '') a field's message and link it to the field
+    function mark(f: Field, text: string) {
+      const el = control(f);
+      const err = document.getElementById(`${el.id}-err`)!;
+      err.hidden = !text;
+      err.querySelector('[data-err-text]')!.textContent = text;
+      if (text) el.setAttribute('aria-invalid', 'true');
+      else el.removeAttribute('aria-invalid');
+      const describedBy = [el.dataset.hint, text && err.id].filter(Boolean).join(' ');
+      if (describedBy) el.setAttribute('aria-describedby', describedBy);
+      else el.removeAttribute('aria-describedby');
+    }
+
+    // Mark every field, rebuild the summary, and return how many have problems
+    function check(): number {
+      const bad: [Field, string][] = [];
+      for (const f of FIELDS) {
+        const text = problem(f);
+        mark(f, text);
+        if (text) bad.push([f, text]);
+      }
+      $('[data-summary-list]').replaceChildren(...bad.map(([f, text]) => {
+        const el = control(f);
+        const link = document.createElement('a');
+        link.href = `#${el.id}`;
+        link.textContent = text;
+        link.className = 'text-error underline underline-offset-[3px]';
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          el.closest('[data-field]')!.scrollIntoView({ block: 'center' });
+          el.focus({ preventScroll: true });
+        });
+        const item = document.createElement('li');
+        item.append(link);
+        return item;
+      }));
+      $('[data-summary-title]').textContent = bad.length === 1 ? msg.summaryOne : msg.summaryMany.replace('{n}', String(bad.length));
+      summary.hidden = bad.length === 0;
+      return bad.length;
+    }
+
+    function setSending(on: boolean) {
+      sending = on;
+      if (on) submit.setAttribute('aria-disabled', 'true');
+      else submit.removeAttribute('aria-disabled');
+      $('[data-idle]').hidden = on;
+      $('[data-busy]').hidden = !on;
+    }
+
+    // With no endpoint yet, the request counts as not sent
+    async function send(): Promise<boolean> {
+      const endpoint = root.dataset.endpoint;
+      if (!endpoint) return false;
+      try {
+        const res = await fetch(endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+        return res.ok;
+      } catch {
+        return false;
+      }
+    }
+
+    // An email with the request filled in, offered when sending fails
+    function emailHref(): string {
+      const details = FIELDS.filter((f) => f !== 'message' && value(f)).map((f) => `${control(f).dataset.label}: ${value(f)}`);
+      const body = `${details.join('\n')}\n\n${control('message').dataset.label}\n${value('message')}`;
+      return `mailto:${msg.to}?subject=${encodeURIComponent(msg.subject)}&body=${encodeURIComponent(body)}`;
+    }
+
+    function showSuccess() {
+      const firstName = value('name').split(/\s+/)[0];
+      $('[data-success-body]').replaceChildren(...msg.success.split(/(\{name\}|\{email\})/).map((part) => {
+        if (part === '{name}') return document.createTextNode(firstName);
+        if (part === '{email}') {
+          const strong = document.createElement('strong');
+          strong.className = 'font-semibold text-ink';
+          strong.textContent = value('email');
+          return strong;
+        }
+        return document.createTextNode(part);
+      }));
+      $('[data-success-request]').textContent = value('message');
+      $('[data-success-place]').textContent = [value('city'), value('country')].join(', ');
+      form.hidden = true;
+      success.hidden = false;
+      $('[data-success-title]').focus();
+    }
+
+    function updateCount() {
+      if (counter) counter.textContent = `${control('message').value.length} / ${max}`;
+    }
+
+    form.addEventListener('input', () => {
+      updateCount();
+      failed.hidden = true;
+      if (checked) check();
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (sending) return;
+      checked = true;
+      failed.hidden = true;
+      if (check()) {
+        summary.focus();
+        return;
+      }
+      if (control('_gotcha').value) {
+        showSuccess();
+        return;
+      }
+      setSending(true);
+      const sent = await send();
+      setSending(false);
+      if (sent) {
+        showSuccess();
+        return;
+      }
+      $<HTMLAnchorElement>('[data-failed-email]').href = emailHref();
+      failed.hidden = false;
+    });
+
+    $('[data-again]').addEventListener('click', () => {
+      form.reset();
+      checked = false;
+      FIELDS.forEach((f) => mark(f, ''));
+      summary.hidden = true;
+      failed.hidden = true;
+      updateCount();
+      success.hidden = true;
+      form.hidden = false;
+      control('name').focus();
+    });
+  }
+</script>

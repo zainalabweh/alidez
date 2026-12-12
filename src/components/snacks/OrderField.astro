@@ -1,0 +1,49 @@
+---
+import Icon from '@/components/Icon.astro';
+
+// One field of the order request form: label, input (or textarea), an optional
+// hint, and an error line that OrderRequestForm's script fills in. maxLength adds
+// a character counter under the field.
+interface Props {
+  name: string;
+  label: string;
+  type?: string;
+  autocomplete?: string;
+  hint?: string;
+  /** Shown after the label, like "(optional)". Makes the field optional */
+  optional?: string;
+  multiline?: boolean;
+  maxLength?: number;
+  class?: string;
+}
+const { name, label, type = 'text', autocomplete, hint, optional, multiline = false, maxLength, class: cls } = Astro.props;
+const id = `order-${name}`;
+const hintId = hint ? `${id}-hint` : undefined;
+const attrs = {
+  id,
+  name,
+  autocomplete,
+  'aria-required': optional ? undefined : 'true',
+  'aria-describedby': hintId,
+  'data-hint': hintId,
+  'data-label': label,
+};
+const control = 'mt-2 block w-full rounded-[10px] border border-field bg-white px-3.5 text-base text-ink transition-[border-color,box-shadow] hover:border-ink-soft aria-[invalid=true]:border-error aria-[invalid=true]:shadow-[0_0_0_1px_var(--color-error)]';
+---
+<div class:list={['min-w-0', cls]} data-field={name}>
+  <label for={id} class="block text-[15px] leading-[1.4] font-semibold text-ink">
+    {label}{optional && <span class="ms-1 font-normal text-ink-soft">{optional}</span>}
+  </label>
+  {multiline
+    ? <textarea {...attrs} rows="5" class:list={[control, 'min-h-[132px] py-3 leading-[1.5] resize-y']}></textarea>
+    : <input {...attrs} type={type} spellcheck={type === 'email' ? 'false' : undefined} class:list={[control, 'h-12']} />}
+  {(hint || maxLength) && (
+    <div class="mt-1.5 flex justify-between gap-4 text-[13.5px] leading-[1.45] text-ink-soft">
+      {hint && <p id={hintId}>{hint}</p>}
+      {maxLength && <p class="flex-none ms-auto" aria-hidden="true" data-count={maxLength}>0 / {maxLength}</p>}
+    </div>
+  )}
+  <p id={`${id}-err`} hidden class="mt-1.5 flex items-start gap-1.5 text-sm leading-[1.4] font-medium text-error">
+    <Icon name="alert" class="flex-none w-4 h-4 mt-px" /><span data-err-text></span>
+  </p>
+</div>

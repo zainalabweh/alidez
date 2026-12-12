@@ -1,32 +1,57 @@
 ---
 import { CONTACT_EMAIL, mailto } from '@/config';
 import { useTranslations, prefix, type Lang } from '@/i18n/utils';
+import { readySolutions, solutionHref } from '@/data/solutions';
 import lockupOnDark from '@/assets/brand/alidez-lockup-horizontal-on-dark.svg?url';
+import NewsletterSignup from '@/components/NewsletterSignup.astro';
 
-interface Props { lang: Lang }
-const { lang } = Astro.props;
+interface Props { lang: Lang; contactHref: string }
+const { lang, contactHref } = Astro.props;
 const t = useTranslations(lang);
 const p = prefix(lang);
 const year = new Date().getFullYear();
 
-const links = [
-  { href: `${p}/` || '/', label: t('nav.home') },
-  { href: `${p}/solution`, label: t('nav.solution') },
-  { href: `${p}/impact`, label: t('nav.impact') },
-  { href: `${p}/about`, label: t('nav.about') },
+// Blog joins the Company column when the blog launches.
+const columns = [
+  {
+    id: 'footer-solutions',
+    title: t('footer.solutions'),
+    links: readySolutions.map((s) => ({ href: solutionHref(s, lang), label: t(`lines.${s.id}.t`) })),
+  },
+  {
+    id: 'footer-company',
+    title: t('footer.company'),
+    links: [
+      { href: `${p}/impact`, label: t('nav.impact') },
+      { href: `${p}/about`, label: t('nav.about') },
+      { href: contactHref, label: t('nav.contact') },
+    ],
+  },
 ];
 ---
-<footer class="bg-soil text-white">
+<footer class="on-dark bg-soil text-white">
   <div class="wrapper pt-[clamp(56px,7vw,88px)] pb-8">
-    <div class="flex flex-wrap justify-between items-start gap-x-16 gap-y-10 pb-[clamp(40px,5vw,64px)]">
-      <div class="flex flex-col gap-3">
+    <div class="flex flex-wrap justify-between items-start gap-x-16 gap-y-12 pb-[clamp(40px,5vw,64px)]">
+      <div class="flex-[1_1_240px] max-w-[300px] flex flex-col gap-3">
         <img src={lockupOnDark} alt="Alidez" width="374" height="112" class="block self-start h-[33.5px] w-auto" />
         <p class="font-serif italic font-medium text-lg text-white/72">{t('footer.tagline')}</p>
       </div>
-      <div class="flex flex-wrap items-center gap-x-9 gap-y-3.5 text-[15px] font-medium">
-        {links.map((l) => (
-          <a href={l.href} class="text-white/82 hover:text-leaf transition-colors">{l.label}</a>
+      <div class="flex-[1_1_300px] flex flex-wrap gap-x-16 gap-y-10">
+        {columns.map((col) => (
+          <nav aria-labelledby={col.id} class="flex-[1_1_130px]">
+            <p id={col.id} class="eyebrow text-white/60">{col.title}</p>
+            <ul class="mt-[18px] flex flex-col gap-3 text-[15px] font-medium">
+              {col.links.map((l) => (
+                <li><a href={l.href} class="text-white/84 hover:text-leaf transition-colors">{l.label}</a></li>
+              ))}
+            </ul>
+          </nav>
         ))}
+      </div>
+      <div class="flex-[1_1_320px] max-w-[410px] min-w-0">
+        <p id="footer-newsletter-title" class="eyebrow text-white/60">{t('newsletter.label')}</p>
+        <p class="mt-[18px] text-[15px] leading-[1.55] text-white/80">{t('footer.newsletter.body')}</p>
+        <NewsletterSignup lang={lang} variant="compact" labelledby="footer-newsletter-title" class="mt-4" />
       </div>
     </div>
     <div class="flex flex-wrap justify-between items-center gap-x-6 gap-y-3 pt-6 border-t border-white/12 text-sm">

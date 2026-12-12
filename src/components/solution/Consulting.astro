@@ -1,0 +1,54 @@
+---
+import Icon from '@/components/Icon.astro';
+import Eyebrow from '@/components/Eyebrow.astro';
+import { useTranslations, type Lang } from '@/i18n/utils';
+import { mailto } from '@/config';
+
+interface Props { lang: Lang }
+const t = useTranslations(Astro.props.lang);
+
+// Waiting on Zain: the format (farm visit, video call or both), the cost, where
+// it's offered and what follow-up is included. Once confirmed, add them as
+// consulting.format/cost/where (shown as a list under the intro) and step 3.
+const facts: { label: string; value: string }[] = [];
+const steps = [1, 2];
+---
+<section id="consulting" class="scroll-mt-[76px]">
+  <div class="wrapper section-y grid grid-cols-[repeat(auto-fit,minmax(min(100%,440px),1fr))] gap-[clamp(40px,6vw,96px)] items-start">
+    <div class="flex flex-col items-start">
+      <Eyebrow label={t('consulting.label')} />
+      <h2 class="mt-[22px] heading-section text-ink">{t('consulting.heading')}</h2>
+      <p class="mt-[clamp(18px,2vw,24px)] lead text-ink-soft">{t('consulting.body')}</p>
+
+      {facts.length > 0 && (
+        <dl class="mt-[clamp(24px,2.8vw,32px)] w-full grid grid-cols-[auto_1fr] gap-x-6 gap-y-3 pt-5 border-t border-line text-[15.5px]">
+          {facts.map((f) => (
+            <>
+              <dt class="font-semibold text-ink">{f.label}</dt>
+              <dd class="text-ink-soft">{f.value}</dd>
+            </>
+          ))}
+        </dl>
+      )}
+
+      <a href={mailto(t('consulting.subject'))} class="mt-[clamp(28px,3.2vw,40px)] inline-flex items-center gap-2.5 h-[52px] px-7 rounded-full bg-forest text-white font-semibold hover:bg-soil transition-colors">
+        {t('consulting.cta')}<Icon name="arrowRight" class="w-[18px] h-[18px]" />
+      </a>
+    </div>
+
+    <div class="bg-white border border-line rounded-2xl p-[clamp(24px,3vw,40px)]">
+      <p class="eyebrow text-brand">{t('consulting.how')}</p>
+      <ol class="mt-2">
+        {steps.map((n, i) => (
+          <li class:list={['flex gap-[18px] pt-[22px]', i < steps.length - 1 ? 'pb-[22px] border-b border-line' : 'pb-1.5']}>
+            <span class="flex-none w-9 h-9 rounded-full bg-forest text-white text-[15px] font-bold flex items-center justify-center" aria-hidden="true">{n}</span>
+            <span>
+              <span class="block heading-item text-ink">{t(`consulting.how.${n}.t`)}</span>
+              <span class="block mt-1.5 text-[15.5px] leading-[1.55] text-ink-soft">{t(`consulting.how.${n}.d`)}</span>
+            </span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>

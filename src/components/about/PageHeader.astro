@@ -1,15 +1,59 @@
 ---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import Eyebrow from '@/components/Eyebrow.astro';
 
-interface Props { label: string; heading: string; sub?: string }
-const { label, heading, sub } = Astro.props;
+// Forest-green page header: a label, the h1 and an intro line. Solution pages
+// put a breadcrumb in place of the label ("breadcrumb" slot), add buttons under
+// the intro ("actions" slot) and show a wide photo overlapping the band's edge.
+interface Props {
+  label?: string;
+  heading: string;
+  sub?: string;
+  image?: ImageMetadata;
+  imageAlt?: string;
+  /** CSS object-position for the photo */
+  imagePosition?: string;
+}
+const { label, heading, sub, image, imageAlt = '', imagePosition = '50% 50%' } = Astro.props;
+const hasCrumb = Astro.slots.has('breadcrumb');
+const hasActions = Astro.slots.has('actions');
 ---
-<header class="bg-forest text-white">
-  <div class="wrapper pt-[clamp(72px,10vw,136px)] pb-[clamp(56px,7vw,96px)]">
-    <Eyebrow label={label} tone="dark" class="mb-[clamp(20px,2.4vw,32px)]" />
+<header class="on-dark bg-forest text-white">
+  <div class:list={[
+    'wrapper',
+    hasCrumb ? 'pt-[clamp(56px,8vw,112px)]' : 'pt-[clamp(72px,10vw,136px)]',
+    image ? 'pb-[clamp(120px,14vw,200px)]' : 'pb-[clamp(56px,7vw,96px)]',
+  ]}>
+    {hasCrumb
+      ? <div class="mb-[clamp(20px,2.4vw,32px)]"><slot name="breadcrumb" /></div>
+      : label && <Eyebrow label={label} tone="dark" class="mb-[clamp(20px,2.4vw,32px)]" />}
     <div class="flex flex-wrap items-end justify-between gap-x-[72px] gap-y-6">
       <h1 class="flex-[1_1_560px] max-w-[920px] font-serif font-medium text-[clamp(44px,6.2vw,88px)] leading-[1.02] tracking-[-0.025em] text-white text-balance">{heading}</h1>
-      {sub && <p class="flex-[0_1_400px] text-[clamp(17px,1.45vw,19px)] leading-[1.55] text-white/80 text-pretty">{sub}</p>}
+      {hasActions ? (
+        <div class="flex-[0_1_420px] flex flex-col items-start gap-6">
+          {sub && <p class="text-[clamp(17px,1.45vw,19px)] leading-[1.55] text-white/80 text-pretty">{sub}</p>}
+          <div class="flex flex-wrap gap-3"><slot name="actions" /></div>
+        </div>
+      ) : sub && (
+        <p class="flex-[0_1_400px] text-[clamp(17px,1.45vw,19px)] leading-[1.55] text-white/80 text-pretty">{sub}</p>
+      )}
     </div>
   </div>
 </header>
+{image && (
+  <div class="wrapper relative -mt-[clamp(88px,11vw,160px)]">
+    <div class="relative h-[clamp(220px,40vw,560px)] rounded-[20px] overflow-hidden bg-panel shadow-[0_30px_60px_-40px_rgba(20,25,12,0.55)]">
+      <Image
+        src={image}
+        alt={imageAlt}
+        class="absolute inset-0 w-full h-full max-w-none object-cover"
+        style={`object-position: ${imagePosition}`}
+        loading="eager"
+        fetchpriority="high"
+        widths={[640, 1024, 1600]}
+        sizes="(min-width: 1320px) 1192px, 90vw"
+      />
+    </div>
+  </div>
+)}

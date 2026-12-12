@@ -1,0 +1,55 @@
+---
+// Phone Solutions group (under 980px), first in the menu sheet. It starts open
+// on a solution page, with that line marked. Nav.astro's script toggles it.
+import Icon from '@/components/Icon.astro';
+import { useTranslations, type Lang } from '@/i18n/utils';
+import { readySolutions, solutionHref, landServices } from '@/data/solutions';
+
+interface Props { lang: Lang; currentId?: string }
+const { lang, currentId } = Astro.props;
+const t = useTranslations(lang);
+const open = Boolean(currentId);
+---
+<div class="border-b border-line">
+  <button
+    type="button"
+    id="msol-btn"
+    aria-expanded={open ? 'true' : 'false'}
+    aria-controls="msol-list"
+    class="group w-full flex items-center justify-between py-4 font-serif font-medium text-[26px] tracking-[-0.01em] text-ink text-left"
+  >
+    {t('nav.solutions')}
+    <Icon name="chevronDown" class="w-[22px] h-[22px] text-forest transition-transform group-aria-expanded:rotate-180 motion-reduce:transition-none" />
+  </button>
+  <ul id="msol-list" hidden={!open} class="pb-4 flex flex-col gap-1">
+    {readySolutions.map((s) => {
+      const href = solutionHref(s, lang);
+      return (
+        <li>
+          <a
+            href={href}
+            aria-current={s.id === currentId ? 'page' : undefined}
+            class="flex gap-3.5 p-3 rounded-xl border border-transparent transition-colors hover:bg-white aria-[current=page]:bg-white aria-[current=page]:border-line"
+          >
+            <span class="flex-none w-9 h-9 rounded-[10px] bg-white border border-line flex items-center justify-center text-brand">
+              <Icon name={s.icon} class="w-[18px] h-[18px]" />
+            </span>
+            <span>
+              <span class="block text-[17px] font-semibold text-ink">{t(`lines.${s.id}.t`)}</span>
+              <span class="block mt-0.5 text-sm leading-[1.45] text-ink-soft">{t(`lines.${s.id}.d`)}</span>
+            </span>
+          </a>
+          {s.id === 'land' && (
+            <ul aria-label={t('lines.land.services')} class="mt-0.5 mb-1 ml-[62px] flex flex-wrap gap-2">
+              {landServices.map((sv) => (
+                <li>
+                  <a href={`${href}#services`} class="inline-flex items-center h-9 px-3.5 rounded-full border border-line bg-white text-sm font-medium text-ink-soft hover:text-ink hover:border-brand transition-colors">{t(sv.key)}</a>
+                </li>
+              ))}
+            </ul>
+          )}
+        </li>
+      );
+    })}
+  </ul>
+</div>

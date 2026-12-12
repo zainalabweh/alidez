@@ -1,0 +1,18 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SolutionHeader from '@/components/solution-page/SolutionHeader.astro';
+import SolutionSteps from '@/components/solution-page/SolutionSteps.astro';
+import ContactCta from '@/components/ContactCta.astro';
+import { useTranslations } from '@/i18n/utils';
+
+const lang = 'en' as const;
+const t = useTranslations(lang);
+---
+<BaseLayout lang={lang} title={t('meta.fish.title')} description={t('meta.fish.desc')}>
+  <SolutionHeader lang={lang} line="fish" secondaryHref="#how" />
+  {/* The design's photo, overview, "At a glance" facts, key benefits and third step
+      (delivery) wait on Zain: what the feed is made from, species, pellet sizes,
+      packaging, where it's made and delivery areas. Proof waits for a real result. */}
+  <SolutionSteps lang={lang} line="fish" steps={2} />
+  <ContactCta lang={lang} bodyKey="fish.contact.body" subjectKey="fish.subject" />
+</BaseLayout>

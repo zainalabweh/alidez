@@ -2,10 +2,13 @@
 import '@/styles/global.css';
 import Nav from '@/components/Nav.astro';
 import Footer from '@/components/Footer.astro';
-import type { Lang } from '@/i18n/utils';
+import { prefix, type Lang } from '@/i18n/utils';
 
-interface Props { lang: Lang; title: string; description: string; noindex?: boolean }
-const { lang, title, description, noindex = false } = Astro.props;
+// contactOnPage: false for pages without a #contact section (the 404 pages), so
+// the Contact links in the nav and footer go to the home page's one instead.
+interface Props { lang: Lang; title: string; description: string; noindex?: boolean; contactOnPage?: boolean }
+const { lang, title, description, noindex = false, contactOnPage = true } = Astro.props;
+const contactHref = contactOnPage ? '#contact' : `${prefix(lang)}/#contact`;
 
 // English slugs everywhere, so the counterpart path is just add/remove /es
 const path = Astro.url.pathname;
@@ -40,10 +43,10 @@ const site = Astro.site;
     <meta name="generator" content={Astro.generator} />
   </head>
   <body class="bg-cream text-ink font-sans antialiased overflow-x-clip">
-    <Nav lang={lang} esPath={esPath} enPath={enPath} />
+    <Nav lang={lang} esPath={esPath} enPath={enPath} contactHref={contactHref} />
     <main>
       <slot />
     </main>
-    <Footer lang={lang} />
+    <Footer lang={lang} contactHref={contactHref} />
   </body>
 </html>

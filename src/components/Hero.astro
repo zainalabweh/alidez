@@ -1,11 +1,13 @@
 ---
 import { Image } from 'astro:assets';
 import heroImg from '@/assets/photos/Nopal_Field_12.jpg';
+import Breadcrumb from '@/components/Breadcrumb.astro';
 import { useTranslations, type Lang } from '@/i18n/utils';
 import { mailto } from '@/config';
 
-interface Props { lang: Lang }
-const { lang } = Astro.props;
+// breadcrumb: the page's name, shown as "Solutions / <name>" above the heading
+interface Props { lang: Lang; breadcrumb?: string }
+const { lang, breadcrumb } = Astro.props;
 const t = useTranslations(lang);
 
 const statPadding = [
@@ -14,7 +16,7 @@ const statPadding = [
   'pl-[clamp(10px,2vw,28px)] border-l border-white/20',
 ];
 ---
-<section class="relative overflow-hidden bg-soil text-white">
+<section class="on-dark relative overflow-hidden bg-soil text-white">
   <Image
     src={heroImg}
     alt=""
@@ -29,6 +31,7 @@ const statPadding = [
   <div class="absolute inset-0 bg-[linear-gradient(90deg,rgba(20,25,12,0.55)_0%,rgba(20,25,12,0.12)_62%,rgba(20,25,12,0)_100%)]" aria-hidden="true"></div>
 
   <div class="relative wrapper pt-[clamp(88px,12vw,160px)] pb-[clamp(28px,3.4vw,44px)] min-h-[min(clamp(640px,calc(100svh_-_76px),940px),205vw)] flex flex-col justify-end">
+    {breadcrumb && <Breadcrumb lang={lang} current={breadcrumb} class="mb-[clamp(18px,2vw,26px)]" />}
     <h1 class="max-w-[1000px] font-serif font-medium text-[clamp(44px,6.6vw,92px)] leading-[1.02] tracking-[-0.025em] text-white text-balance">
       {t('hero.headline.pre')}<span class="italic text-leaf">{t('hero.headline.accent')}</span>
     </h1>

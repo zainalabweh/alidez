@@ -1,0 +1,53 @@
+---
+import { Image } from 'astro:assets';
+import Icon from '@/components/Icon.astro';
+import Eyebrow from '@/components/Eyebrow.astro';
+import { useTranslations, type Lang } from '@/i18n/utils';
+import { readySolutions, solutionHref } from '@/data/solutions';
+
+// One card per ready solution line, linking to its page. The menu's "All
+// solutions" link and the breadcrumbs point here (#solutions). A line without
+// a photo in solutions.ts shows its icon instead.
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+<section id="solutions" class="scroll-mt-[76px] bg-panel border-y border-line">
+  <div class="wrapper section-y">
+    <div class="flex flex-wrap justify-between items-end gap-x-12 gap-y-5">
+      <div class="max-w-[760px]">
+        <Eyebrow label={t('home.solutions.label')} />
+        <h2 class="mt-[22px] heading-section text-ink">{t('home.solutions.heading')}</h2>
+      </div>
+      <p class="max-w-[420px] lead text-ink-soft">{t('home.solutions.sub')}</p>
+    </div>
+
+    <ul class="mt-[clamp(36px,4.4vw,56px)] grid grid-cols-[repeat(auto-fit,minmax(min(100%,260px),1fr))] gap-[clamp(14px,2vw,24px)]">
+      {readySolutions.map((s) => (
+        <li>
+          <a href={solutionHref(s, lang)} class="group h-full flex flex-col bg-white border border-line rounded-2xl overflow-hidden transition-[translate,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_24px_40px_-24px_rgba(20,25,12,0.4)] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+            <div class="relative aspect-[16/10] overflow-hidden bg-panel">
+              {s.image
+                ? <Image
+                    src={s.image}
+                    alt=""
+                    class="absolute inset-0 w-full h-full max-w-none object-cover transition-transform duration-[800ms] ease-[cubic-bezier(.2,.7,.2,1)] group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                    widths={[400, 640, 800]}
+                    sizes="(min-width: 1320px) 390px, (min-width: 900px) 30vw, 90vw"
+                  />
+                : <div class="absolute inset-0 flex items-center justify-center bg-forest text-leaf"><Icon name={s.icon} class="w-14 h-14" /></div>}
+            </div>
+            <div class="flex-1 flex flex-col p-[clamp(20px,2.2vw,26px)]">
+              <p class="eyebrow text-brand">{t(`lines.tag.${s.tag}`)}</p>
+              <h3 class="mt-2 heading-item text-ink">{t(`lines.${s.id}.t`)}</h3>
+              <p class="mt-2 text-[15.5px] leading-[1.55] text-ink-soft">{t(`lines.${s.id}.d`)}</p>
+              <span class="mt-auto pt-[18px] flex items-center gap-2 text-[15px] font-semibold text-forest">
+                {t('home.solutions.cta')}<Icon name="arrowRight" class="w-[18px] h-[18px] transition-transform group-hover:translate-x-1 motion-reduce:transition-none" />
+              </span>
+            </div>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
