@@ -5,6 +5,7 @@ import HomeIntro from '@/components/home/HomeIntro.astro';
 import SolutionCards from '@/components/home/SolutionCards.astro';
 import ImpactTeaser from '@/components/ImpactTeaser.astro';
 import Partners from '@/components/Partners.astro';
+import NewsletterSection from '@/components/home/NewsletterSection.astro';
 import ContactCta from '@/components/ContactCta.astro';
 import { useTranslations } from '@/i18n/utils';
 
@@ -18,6 +19,6 @@ const t = useTranslations(lang);
   {/* Projects and Where we work go here once Zain confirms the Türkiye and Jordan work and the export markets */}
   <ImpactTeaser lang={lang} />
   <Partners lang={lang} />
-  {/* The newsletter sign-up goes here in its own part */}
+  <NewsletterSection lang={lang} />
   <ContactCta lang={lang} />
 </BaseLayout>

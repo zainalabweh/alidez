@@ -158,6 +158,8 @@
   "footer.rights": "All rights reserved.",
   "footer.solutions": "Solutions",
   "footer.company": "Company",
+  "footer.newsletter.body": "News from our projects and new products, a few times a year.",
+  "footer.newsletter.success": "You're subscribed. Thanks for following our work.",
 
   "stub.soon": "This page is coming soon.",
 
@@ -316,5 +318,19 @@
   "order.success.body": "Thanks, {name}. We'll reply to {email} to confirm availability, price and delivery.",
   "order.success.request": "Your request",
   "order.success.place": "Deliver to",
-  "order.success.again": "Send another request"
+  "order.success.again": "Send another request",
+
+  "newsletter.label": "Newsletter",
+  "newsletter.heading": "News from the nopal fields",
+  "newsletter.body": "Updates on our projects and on new products. A few emails a year.",
+  "newsletter.email": "Email address",
+  "newsletter.placeholder": "you@example.com",
+  "newsletter.submit": "Subscribe",
+  "newsletter.sending": "Subscribing…",
+  "newsletter.hint": "We only use your email for this newsletter. Unsubscribe at any time.",
+  "newsletter.error.empty": "Enter your email address.",
+  "newsletter.error.invalid": "Enter a valid email address, like name@example.com.",
+  "newsletter.error.failed": "Something went wrong. Try again in a minute.",
+  "newsletter.success.title": "You're on the list",
+  "newsletter.success.body": "Thanks for subscribing. We'll write when there's news from our projects."
 }

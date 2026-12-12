@@ -158,6 +158,8 @@
   "footer.rights": "Todos los derechos reservados.",
   "footer.solutions": "Soluciones",
   "footer.company": "Empresa",
+  "footer.newsletter.body": "Noticias de nuestros proyectos y nuevos productos, unas pocas veces al año.",
+  "footer.newsletter.success": "Listo, te suscribiste. Gracias por seguir nuestro trabajo.",
 
   "stub.soon": "Esta página estará disponible pronto.",
 
@@ -316,5 +318,19 @@
   "order.success.body": "Gracias, {name}. Te responderemos a {email} para confirmar disponibilidad, precio y entrega.",
   "order.success.request": "Tu solicitud",
   "order.success.place": "Entregar en",
-  "order.success.again": "Enviar otra solicitud"
+  "order.success.again": "Enviar otra solicitud",
+
+  "newsletter.label": "Boletín",
+  "newsletter.heading": "Noticias desde los campos de nopal",
+  "newsletter.body": "Novedades sobre nuestros proyectos y nuevos productos. Unos pocos correos al año.",
+  "newsletter.email": "Correo electrónico",
+  "newsletter.placeholder": "tu@ejemplo.com",
+  "newsletter.submit": "Suscribirme",
+  "newsletter.sending": "Suscribiendo…",
+  "newsletter.hint": "Solo usamos tu correo para este boletín. Puedes darte de baja cuando quieras.",
+  "newsletter.error.empty": "Escribe tu correo electrónico.",
+  "newsletter.error.invalid": "Escribe un correo válido, como nombre@ejemplo.com.",
+  "newsletter.error.failed": "Algo salió mal. Inténtalo de nuevo en un minuto.",
+  "newsletter.success.title": "Ya estás en la lista",
+  "newsletter.success.body": "Gracias por suscribirte. Te escribiremos cuando haya noticias de nuestros proyectos."
 }
