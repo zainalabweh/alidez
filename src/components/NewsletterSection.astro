@@ -3,7 +3,7 @@ import Eyebrow from '@/components/Eyebrow.astro';
 import NewsletterSignup from '@/components/NewsletterSignup.astro';
 import { useTranslations, type Lang } from '@/i18n/utils';
 
-// Newsletter sign-up section near the end of Home (#newsletter)
+// Newsletter sign-up section (#newsletter), near the end of Home and the blog pages
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useTranslations(lang);

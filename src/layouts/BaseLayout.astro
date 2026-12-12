@@ -4,16 +4,25 @@ import Nav from '@/components/Nav.astro';
 import Footer from '@/components/Footer.astro';
 import { prefix, type Lang } from '@/i18n/utils';
 
-// contactOnPage: false for pages without a #contact section (the 404 pages), so
-// the Contact links in the nav and footer go to the home page's one instead.
-interface Props { lang: Lang; title: string; description: string; noindex?: boolean; contactOnPage?: boolean }
-const { lang, title, description, noindex = false, contactOnPage = true } = Astro.props;
+// contactOnPage: false for pages without a #contact section (the 404 and blog
+// pages), so the Contact links in the nav and footer go to the home page's one instead.
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  noindex?: boolean;
+  contactOnPage?: boolean;
+  /** Where the language switch goes when the other language has no version of
+      this page, like a blog post with no translation. Leaves out the hreflang links. */
+  altPath?: string;
+}
+const { lang, title, description, noindex = false, contactOnPage = true, altPath } = Astro.props;
 const contactHref = contactOnPage ? '#contact' : `${prefix(lang)}/#contact`;
 
-// English slugs everywhere, so the counterpart path is just add/remove /es
+// English slugs everywhere, so the counterpart path is usually just add/remove /es
 const path = Astro.url.pathname;
-const enPath = path.replace(/^\/es(\/|$)/, '/') || '/';
-const esPath = /^\/es(\/|$)/.test(path) ? path : (path === '/' ? '/es/' : `/es${path}`);
+const enPath = lang === 'es' && altPath ? altPath : (path.replace(/^\/es(\/|$)/, '/') || '/');
+const esPath = lang === 'en' && altPath ? altPath : (/^\/es(\/|$)/.test(path) ? path : (path === '/' ? '/es/' : `/es${path}`));
 const site = Astro.site;
 ---
 <!DOCTYPE html>
@@ -25,9 +34,13 @@ const site = Astro.site;
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={new URL(path, site)} />
-    <link rel="alternate" hreflang="es" href={new URL(esPath, site)} />
-    <link rel="alternate" hreflang="en" href={new URL(enPath, site)} />
-    <link rel="alternate" hreflang="x-default" href={new URL(enPath, site)} />
+    {!altPath && (
+      <>
+        <link rel="alternate" hreflang="es" href={new URL(esPath, site)} />
+        <link rel="alternate" hreflang="en" href={new URL(enPath, site)} />
+        <link rel="alternate" hreflang="x-default" href={new URL(enPath, site)} />
+      </>
+    )}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />

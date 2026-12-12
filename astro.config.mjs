@@ -5,7 +5,9 @@ import tailwindcss from "@tailwindcss/vite";
 
 import sitemap from "@astrojs/sitemap";
 
-import { copyFile } from 'node:fs/promises';
+import { copyFile, readFile } from 'node:fs/promises';
+
+const site = 'https://alidez.com';
 
 /**
  * Cloudflare Pages serves the nearest 404.html for a missing URL, but Astro
@@ -22,9 +24,29 @@ const spanishNotFoundPage = {
   },
 };
 
+/**
+ * Pages marked noindex, like a language's blog before it has any posts, stay out
+ * of the sitemap. This runs just before the sitemap integration (integrations
+ * run in order) and collects their URLs for its filter.
+ */
+const noindexUrls = new Set();
+/** @type {import('astro').AstroIntegration} */
+const findNoindexPages = {
+  name: 'find-noindex-pages',
+  hooks: {
+    'astro:build:done': async ({ dir, pages }) => {
+      for (const { pathname } of pages) {
+        const path = pathname.replace(/^\//, '');
+        const html = await readFile(new URL(`${path}index.html`, dir), 'utf8').catch(() => '');
+        if (/<meta name="robots" content="noindex"/.test(html)) noindexUrls.add(new URL(path, site).href);
+      }
+    },
+  },
+};
+
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://alidez.com',
+  site,
 
   i18n: {
     defaultLocale: "en",
@@ -36,10 +58,11 @@ export default defineConfig({
     plugins: [tailwindcss()]
   },
 
-  integrations: [sitemap({
+  integrations: [findNoindexPages, sitemap({
     i18n: {
       defaultLocale: 'en',
       locales: { en: 'en', es: 'es' }
     },
+    filter: (page) => !noindexUrls.has(page),
   }), spanishNotFoundPage],
 });

@@ -4,6 +4,7 @@ import { useTranslations, prefix, type Lang } from '@/i18n/utils';
 import { readySolutions, solutionHref } from '@/data/solutions';
 import lockupOnDark from '@/assets/brand/alidez-lockup-horizontal-on-dark.svg?url';
 import NewsletterSignup from '@/components/NewsletterSignup.astro';
+import { getPosts, blogHref } from '@/data/blog';
 
 interface Props { lang: Lang; contactHref: string }
 const { lang, contactHref } = Astro.props;
@@ -11,7 +12,8 @@ const t = useTranslations(lang);
 const p = prefix(lang);
 const year = new Date().getFullYear();
 
-// Blog joins the Company column when the blog launches.
+// Blog joins the Company column once this language has posts
+const hasBlog = (await getPosts(lang)).length > 0;
 const columns = [
   {
     id: 'footer-solutions',
@@ -24,6 +26,7 @@ const columns = [
     links: [
       { href: `${p}/impact`, label: t('nav.impact') },
       { href: `${p}/about`, label: t('nav.about') },
+      ...(hasBlog ? [{ href: blogHref(lang), label: t('nav.blog') }] : []),
       { href: contactHref, label: t('nav.contact') },
     ],
   },
