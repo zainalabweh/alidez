@@ -356,6 +356,7 @@
   "blog.allPosts": "Todas las publicaciones",
   "blog.copy": "Copiar enlace",
   "blog.copied": "Enlace copiado",
+  "blog.copyFailed": "No se pudo copiar",
   "blog.by": "Por {name}",
   "blog.empty.title": "Aún no hay publicaciones",
   "blog.empty.body": "Suscríbete abajo y te avisaremos cuando las haya.",

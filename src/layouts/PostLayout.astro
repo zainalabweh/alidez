@@ -57,9 +57,10 @@ const meta = [
               </>
             ))}
           </p>
-          <button type="button" data-copy-link data-copied={t('blog.copied')} class="inline-flex items-center h-11 px-[18px] rounded-full border-[1.5px] border-line text-forest text-[14.5px] font-semibold hover:border-forest transition-colors">
+          <button type="button" data-copy-link class="inline-flex items-center h-11 px-[18px] rounded-full border-[1.5px] border-line text-forest text-[14.5px] font-semibold hover:border-forest transition-colors">
             <span data-idle class="inline-flex items-center gap-2"><Icon name="link" class="w-[17px] h-[17px]" />{t('blog.copy')}</span>
             <span data-done hidden class="inline-flex items-center gap-2"><Icon name="check" class="w-[17px] h-[17px]" />{t('blog.copied')}</span>
+            <span data-failed hidden>{t('blog.copyFailed')}</span>
           </button>
           <p class="sr-only" role="status" data-copy-status></p>
         </div>
@@ -129,27 +130,40 @@ const meta = [
 </BaseLayout>
 
 <script>
-  // "Copy link" copies the post's address and says so for a moment
+  async function copyText(text: string) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      // Some browsers inside other apps refuse the clipboard API but still allow
+      // the older copy command, which copies from a selected field
+      const field = document.createElement('textarea');
+      field.value = text;
+      field.readOnly = true;
+      field.style.cssText = 'position:fixed;top:0;opacity:0';
+      const focused = document.activeElement as HTMLElement | null;
+      document.body.append(field);
+      field.select();
+      const copied = document.execCommand('copy');
+      field.remove();
+      focused?.focus({ preventScroll: true });
+      return copied;
+    }
+  }
+
+  // "Copy link" copies the post's address, then says for a moment whether it worked
   for (const button of document.querySelectorAll<HTMLButtonElement>('[data-copy-link]')) {
     const status = button.parentElement!.querySelector<HTMLElement>('[data-copy-status]')!;
-    const idle = button.querySelector<HTMLElement>('[data-idle]')!;
-    const done = button.querySelector<HTMLElement>('[data-done]')!;
+    const [idle, done, failed] = ['idle', 'done', 'failed'].map((name) => button.querySelector<HTMLElement>(`[data-${name}]`)!);
+    const show = (label: HTMLElement) => {
+      for (const l of [idle, done, failed]) l.hidden = l !== label;
+      status.textContent = label === idle ? '' : label.textContent;
+    };
     let timer = 0;
     button.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(location.href.split('#')[0]);
-      } catch {
-        return;
-      }
-      idle.hidden = true;
-      done.hidden = false;
-      status.textContent = button.dataset.copied ?? '';
+      show((await copyText(location.href.split('#')[0])) ? done : failed);
       clearTimeout(timer);
-      timer = window.setTimeout(() => {
-        idle.hidden = false;
-        done.hidden = true;
-        status.textContent = '';
-      }, 2400);
+      timer = window.setTimeout(() => show(idle), 2400);
     });
   }
 </script>
