@@ -23,7 +23,7 @@ const attrs = {
   id,
   name,
   autocomplete,
-  'aria-required': optional ? undefined : 'true',
+  required: !optional,
   'aria-describedby': hintId,
   'data-hint': hintId,
   'data-label': label,

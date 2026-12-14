@@ -2,7 +2,7 @@
 import Eyebrow from '@/components/Eyebrow.astro';
 import OrderRequestForm from '@/components/snacks/OrderRequestForm.astro';
 import { useTranslations, type Lang } from '@/i18n/utils';
-import { CONTACT_EMAIL, mailto } from '@/config';
+import { CONTACT_EMAIL, ORDER_FORM_ENDPOINT, mailto } from '@/config';
 
 // Cactus Snacks order request (#order): what happens after a request, an email
 // link, and the form. The design's third step (how customers pay and receive the
@@ -35,7 +35,7 @@ const steps = ['snacks.order.next.1', 'snacks.order.next.2'];
     </div>
 
     <div class="flex-[2_1_600px] min-w-0">
-      <OrderRequestForm lang={lang} />
+      <OrderRequestForm lang={lang} endpoint={ORDER_FORM_ENDPOINT} />
     </div>
   </div>
 </section>
