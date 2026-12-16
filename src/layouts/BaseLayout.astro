@@ -2,16 +2,13 @@
 import '@/styles/global.css';
 import Nav from '@/components/Nav.astro';
 import Footer from '@/components/Footer.astro';
-import { prefix, type Lang } from '@/i18n/utils';
+import { type Lang } from '@/i18n/utils';
 
-// contactOnPage: false for pages without a #contact section (the 404 and blog
-// pages), so the Contact links in the nav and footer go to the home page's one instead.
 interface Props {
   lang: Lang;
   title: string;
   description: string;
   noindex?: boolean;
-  contactOnPage?: boolean;
   /** Where the language switch goes when the other language has no version of
       this page, like a blog post with no translation. Leaves out the hreflang links. */
   altPath?: string;
@@ -20,8 +17,7 @@ interface Props {
       and the head leaves out the canonical and hreflang links. */
   notFound?: boolean;
 }
-const { lang, title, description, noindex = false, contactOnPage = true, altPath, notFound = false } = Astro.props;
-const contactHref = contactOnPage ? '#contact' : `${prefix(lang)}/#contact`;
+const { lang, title, description, noindex = false, altPath, notFound = false } = Astro.props;
 
 // English slugs everywhere, so the counterpart path is usually just add/remove /es
 const path = Astro.url.pathname;
@@ -60,10 +56,10 @@ const site = Astro.site;
     <meta name="generator" content={Astro.generator} />
   </head>
   <body class="bg-cream text-ink font-sans antialiased overflow-x-clip">
-    <Nav lang={lang} esPath={esPath} enPath={enPath} contactHref={contactHref} />
+    <Nav lang={lang} esPath={esPath} enPath={enPath} />
     <main>
       <slot />
     </main>
-    <Footer lang={lang} contactHref={contactHref} />
+    <Footer lang={lang} />
   </body>
 </html>

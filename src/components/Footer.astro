@@ -2,12 +2,13 @@
 import { CONTACT_EMAIL, SHOW_NEWSLETTER, mailto } from '@/config';
 import { useTranslations, prefix, type Lang } from '@/i18n/utils';
 import { readySolutions, solutionHref } from '@/data/solutions';
+import { contactHref } from '@/data/contact';
 import lockupOnDark from '@/assets/brand/alidez-lockup-horizontal-on-dark.svg?url';
 import NewsletterSignup from '@/components/NewsletterSignup.astro';
 import { getPosts, blogHref } from '@/data/blog';
 
-interface Props { lang: Lang; contactHref: string }
-const { lang, contactHref } = Astro.props;
+interface Props { lang: Lang }
+const { lang } = Astro.props;
 const t = useTranslations(lang);
 const p = prefix(lang);
 const year = new Date().getFullYear();
@@ -27,7 +28,7 @@ const columns = [
       { href: `${p}/impact/`, label: t('nav.impact') },
       { href: `${p}/about/`, label: t('nav.about') },
       ...(hasBlog ? [{ href: blogHref(lang), label: t('nav.blog') }] : []),
-      { href: contactHref, label: t('nav.contact') },
+      { href: contactHref(lang), label: t('nav.contact') },
     ],
   },
 ];

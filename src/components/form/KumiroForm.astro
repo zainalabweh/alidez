@@ -4,7 +4,7 @@ import { useTranslations, type Lang } from '@/i18n/utils';
 import { CONTACT_EMAIL, mailto } from '@/config';
 
 // A form that sends to Kumiro, where Alidez reads and answers its inquiries: the
-// Cactus Snacks order request and the contact form. The fields go in the default
+// Cactus Snacks order request and the contact page's form. The fields go in the default
 // slot (form/Field.astro), and what the sent view repeats back goes in the "sent"
 // slot: an element with data-sent="city country" shows those fields' values.
 // The form's own text comes from the i18n keys under `text`: <text>.title,
@@ -20,8 +20,10 @@ interface Props {
   id: string;
   /** The form's address in Kumiro, from src/config.ts */
   endpoint: string;
-  /** The subject Kumiro's inbox shows; the email link in the banner uses it too */
-  subject: string;
+  /** The subject Kumiro's inbox shows, sent in a hidden field; the email link in
+      the banner uses it too. Leave it out when the fields send their own `subject`,
+      like the contact page's choice of topic. */
+  subject?: string;
   /** Where the form's text is in the i18n files: "order", "contact.form" */
   text: string;
 }
@@ -47,7 +49,6 @@ const [failedBefore, failedAfter] = failure.error.split('{email}');
 // Text the script needs, in this page's language
 const messages = {
   to: CONTACT_EMAIL,
-  subject,
   summaryOne: t('form.err.summary.one'),
   summaryMany: t('form.err.summary.many'),
   success: tx('success.body'),
@@ -85,7 +86,7 @@ const alertBox = 'rounded-xl border border-error/35 bg-[#FBEFEC]';
     <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" />
     <!-- For Kumiro: the subject its inbox shows, and an id that lets it store a
          retried message only once (the script fills it in) -->
-    <input type="hidden" name="subject" value={subject} />
+    {subject && <input type="hidden" name="subject" value={subject} />}
     <input type="hidden" name="_external_id" />
 
     <div class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3.5">
@@ -232,13 +233,15 @@ const alertBox = 'rounded-xl border border-error/35 bg-[#FBEFEC]';
       failed.hidden = false;
     }
 
-    // An email with the form filled in, offered when sending fails: the one-line
+    // An email with the form filled in, offered when sending fails: the subject the
+    // form would have sent (a hidden field, or the topic picked), the one-line
     // fields as "Label: value", then each longer text under its label
     function emailHref(): string {
+      const subject = (form.elements.namedItem('subject') as HTMLInputElement | RadioNodeList | null)?.value ?? '';
       const details = fields.filter((el) => el.tagName !== 'TEXTAREA' && el.value.trim()).map((el) => `${el.dataset.label}: ${el.value.trim()}`);
       const texts = fields.filter((el) => el.tagName === 'TEXTAREA').map((el) => `${el.dataset.label}\n${el.value.trim()}`);
       const body = [details.join('\n'), ...texts].join('\n\n');
-      return `mailto:${msg.to}?subject=${encodeURIComponent(msg.subject)}&body=${encodeURIComponent(body)}`;
+      return `mailto:${msg.to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     }
 
     function showSuccess() {

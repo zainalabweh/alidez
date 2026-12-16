@@ -3,14 +3,15 @@ import Icon from '@/components/Icon.astro';
 import SolutionsPanel from '@/components/nav/SolutionsPanel.astro';
 import SolutionsGroup from '@/components/nav/SolutionsGroup.astro';
 import { useTranslations, prefix, type Lang } from '@/i18n/utils';
-import { mailto } from '@/config';
 import { readySolutions, solutionHref } from '@/data/solutions';
+import { contactHref } from '@/data/contact';
 import lockup from '@/assets/brand/alidez-lockup-horizontal.svg?url';
 
-interface Props { lang: Lang; esPath: string; enPath: string; contactHref: string }
-const { lang, esPath, enPath, contactHref } = Astro.props;
+interface Props { lang: Lang; esPath: string; enPath: string }
+const { lang, esPath, enPath } = Astro.props;
 const t = useTranslations(lang);
 const p = prefix(lang);
+const contact = contactHref(lang);
 
 // Links end in a slash (/about/), like the built pages. Compare without it anyway,
 // so a page still finds its own link whichever way its address is written.
@@ -24,7 +25,7 @@ const currentId = readySolutions.find((s) => current === trimSlash(solutionHref(
 const links = [
   { href: `${p}/impact/`, label: t('nav.impact') },
   { href: `${p}/about/`, label: t('nav.about') },
-  { href: contactHref, label: t('nav.contact') },
+  { href: contact, label: t('nav.contact') },
 ].map((l) => ({ ...l, active: current === trimSlash(l.href) }));
 
 const langs = [
@@ -89,7 +90,7 @@ const langs = [
           </>
         ))}
       </div>
-      <a href={mailto(t('contact.subject'))} class="inline-flex items-center h-[42px] px-5 rounded-full bg-forest text-white text-[15px] font-semibold hover:bg-soil transition-colors">{t('nav.cta')}</a>
+      <a href={contact} class="inline-flex items-center h-[42px] px-5 rounded-full bg-forest text-white text-[15px] font-semibold hover:bg-soil transition-colors">{t('nav.cta')}</a>
     </div>
 
     <!-- Phones and tablets -->
@@ -128,7 +129,7 @@ const langs = [
             </>
           ))}
         </div>
-        <a href={mailto(t('contact.subject'))} class="inline-flex items-center h-12 px-6 rounded-full bg-forest text-white text-base font-semibold hover:bg-soil transition-colors">{t('nav.cta')}</a>
+        <a href={contact} class="inline-flex items-center h-12 px-6 rounded-full bg-forest text-white text-base font-semibold hover:bg-soil transition-colors">{t('nav.cta')}</a>
       </div>
     </div>
   </div>
@@ -185,7 +186,7 @@ const langs = [
   }
 
   menuBtn?.addEventListener('click', () => setSheet(!isOpen(menuBtn)));
-  // Close after picking a link (matters for same-page links like #contact)
+  // Close after picking a link (matters for same-page links, like a Land Restoration service)
   sheet?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setSheet(false)));
   msolBtn?.addEventListener('click', () => {
     const open = !isOpen(msolBtn);

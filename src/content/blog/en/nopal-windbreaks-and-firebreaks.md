@@ -27,4 +27,4 @@ Nopal's roots and fallen pads hold soil in place, and over time they add organic
 
 As it grows, nopal captures carbon, contributing to climate change mitigation while producing valuable biomass.
 
-Have land that needs protecting or restoring? [Tell us](/solutions/land-restoration/#contact) where it is and what you're up against.
+Have land that needs protecting or restoring? [Tell us](/contact/?topic=land) where it is and what you're up against.

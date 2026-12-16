@@ -2,10 +2,11 @@
 import Icon from '@/components/Icon.astro';
 import Eyebrow from '@/components/Eyebrow.astro';
 import { useTranslations, type Lang } from '@/i18n/utils';
-import { mailto } from '@/config';
+import { contactHref } from '@/data/contact';
 
 interface Props { lang: Lang }
-const t = useTranslations(Astro.props.lang);
+const { lang } = Astro.props;
+const t = useTranslations(lang);
 
 // Waiting on Zain: the format (farm visit, video call or both), the cost, where
 // it's offered and what follow-up is included. Once confirmed, add them as
@@ -31,7 +32,7 @@ const steps = [1, 2];
         </dl>
       )}
 
-      <a href={mailto(t('consulting.subject'))} class="mt-[clamp(28px,3.2vw,40px)] inline-flex items-center gap-2.5 h-[52px] px-7 rounded-full bg-forest text-white font-semibold hover:bg-soil transition-colors">
+      <a href={contactHref(lang, 'consulting')} class="mt-[clamp(28px,3.2vw,40px)] inline-flex items-center gap-2.5 h-[52px] px-7 rounded-full bg-forest text-white font-semibold hover:bg-soil transition-colors">
         {t('consulting.cta')}<Icon name="arrowRight" class="w-[18px] h-[18px]" />
       </a>
     </div>

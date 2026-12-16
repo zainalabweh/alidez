@@ -5,9 +5,11 @@ import Icon from '@/components/Icon.astro';
 import Eyebrow from '@/components/Eyebrow.astro';
 import { useTranslations, type Lang } from '@/i18n/utils';
 import { readySolutions, solutionHref } from '@/data/solutions';
+import { contactHref } from '@/data/contact';
 
-// Home page hero: full-bleed field photo, the company line, two buttons and a
-// row of links to each solution line that's ready.
+// Home page hero: full-bleed field photo, the company line, two buttons (to the
+// solutions below and to the contact page) and a row of links to each solution
+// line that's ready.
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useTranslations(lang);
@@ -41,7 +43,7 @@ const t = useTranslations(lang);
       <a href="#solutions" class="inline-flex items-center justify-center gap-2.5 h-14 px-[30px] rounded-full bg-leaf text-soil text-[17px] font-semibold hover:brightness-107 transition">
         {t('home.hero.cta')}<Icon name="arrowDown" class="w-[18px] h-[18px]" />
       </a>
-      <a href="#contact" class="inline-flex items-center justify-center h-14 px-[30px] rounded-full border-[1.5px] border-white/70 text-white text-[17px] font-semibold hover:bg-white/12 hover:border-white transition-colors">{t('nav.cta')}</a>
+      <a href={contactHref(lang)} class="inline-flex items-center justify-center h-14 px-[30px] rounded-full border-[1.5px] border-white/70 text-white text-[17px] font-semibold hover:bg-white/12 hover:border-white transition-colors">{t('nav.cta')}</a>
     </div>
 
     <nav aria-label={t('nav.solutions')} class="mt-[clamp(48px,7vw,96px)]">

@@ -1,32 +1,29 @@
 ---
 import Icon from '@/components/Icon.astro';
-import ContactForm from '@/components/ContactForm.astro';
 import { useTranslations, type Lang } from '@/i18n/utils';
 import { CONTACT_EMAIL, mailto } from '@/config';
+import { contactHref, type TopicId } from '@/data/contact';
 
-// The contact section (#contact) that ends most pages: the heading, a line of text
-// and the email button, with the contact form beside them (below them on phones).
-// subjectKey is the subject of both the email and the form's message.
-interface Props { lang: Lang; headingKey?: string; bodyKey?: string; subjectKey?: string }
-const { lang, headingKey = 'contact.heading', bodyKey = 'contact.body', subjectKey = 'contact.subject' } = Astro.props;
+// The "Let's talk" band (#contact) that ends most pages: the heading, a line of
+// text, a button to the contact page with this page's topic picked, and the email
+// address for those who'd rather write.
+interface Props { lang: Lang; headingKey?: string; bodyKey?: string; topic?: TopicId }
+const { lang, headingKey = 'contact.heading', bodyKey = 'contact.body', topic } = Astro.props;
 const t = useTranslations(lang);
-const subject = t(subjectKey);
-const href = mailto(subject);
 ---
 <section id="contact" class="on-dark bg-forest text-white scroll-mt-[76px]">
-  <div class="wrapper py-[clamp(80px,10vw,136px)] flex flex-wrap items-start justify-between gap-x-[clamp(48px,6vw,96px)] gap-y-12">
-    <div class="flex-[1_1_360px] max-w-[540px] flex flex-col items-start gap-7">
-      <h2 class="font-serif font-medium text-[clamp(40px,5vw,64px)] leading-[1.04] tracking-[-0.022em] text-white text-balance">{t(headingKey)}</h2>
-      <p class="text-[clamp(17px,1.45vw,19px)] leading-[1.55] text-white/82 text-pretty">{t(bodyKey)}</p>
-      <div class="flex flex-wrap items-center gap-x-7 gap-y-4">
-        <a href={href} class="inline-flex items-center gap-2.5 h-14 px-7 rounded-full bg-amber text-soil text-[17px] font-semibold hover:brightness-106 transition">
-          <Icon name="mail" class="w-5 h-5" />{t('contact.cta')}
-        </a>
-        <a href={href} class="text-white text-[17px] font-medium underline decoration-leaf/80 decoration-[1.5px] underline-offset-[6px] hover:decoration-leaf transition-colors">{CONTACT_EMAIL}</a>
+  <div class="wrapper py-[clamp(80px,10vw,136px)]">
+    <div class="flex flex-wrap items-end justify-between gap-x-20 gap-y-9">
+      <h2 class="flex-[1_1_520px] max-w-[780px] font-serif font-medium text-[clamp(40px,5.4vw,72px)] leading-[1.04] tracking-[-0.022em] text-white text-balance">{t(headingKey)}</h2>
+      <div class="flex-[0_1_420px] flex flex-col items-start gap-7">
+        <p class="text-[clamp(17px,1.45vw,19px)] leading-[1.55] text-white/82 text-pretty">{t(bodyKey)}</p>
+        <div class="flex flex-wrap items-center gap-x-7 gap-y-4">
+          <a href={contactHref(lang, topic)} class="inline-flex items-center gap-2.5 h-14 px-7 rounded-full bg-amber text-soil text-[17px] font-semibold hover:brightness-106 transition">
+            {t('contact.cta')}<Icon name="arrowRight" class="w-5 h-5" />
+          </a>
+          <a href={mailto(t('contact.subject'))} class="text-white text-[17px] font-medium underline decoration-leaf/80 decoration-[1.5px] underline-offset-[6px] hover:decoration-leaf transition-colors">{CONTACT_EMAIL}</a>
+        </div>
       </div>
-    </div>
-    <div class="flex-[1_1_480px] max-w-[640px] min-w-0">
-      <ContactForm lang={lang} subject={subject} />
     </div>
   </div>
 </section>

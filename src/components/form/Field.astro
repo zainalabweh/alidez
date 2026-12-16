@@ -4,7 +4,8 @@ import Icon from '@/components/Icon.astro';
 // One field of a form that sends to Kumiro (KumiroForm.astro): label, input (or
 // textarea), an optional hint, and an error line that the form's script fills in.
 // The script checks the field with the messages given here. maxLength adds a
-// character counter under the field.
+// character counter under the field. A hint with links or parts that change goes
+// in the "hint" slot instead of the hint prop.
 interface Props {
   /** The form's id, which starts the field's own: order-name, contact-name */
   form: string;
@@ -27,7 +28,8 @@ interface Props {
 }
 const { form, name, label, type = 'text', autocomplete, hint, optional, multiline = false, maxLength, empty, invalid, long, class: cls } = Astro.props;
 const id = `${form}-${name}`;
-const hintId = hint ? `${id}-hint` : undefined;
+const hasHint = Boolean(hint) || Astro.slots.has('hint');
+const hintId = hasHint ? `${id}-hint` : undefined;
 const attrs = {
   id,
   name,
@@ -50,9 +52,9 @@ const control = 'mt-2 block w-full rounded-[10px] border border-field bg-white p
   {multiline
     ? <textarea {...attrs} rows="5" class:list={[control, 'min-h-[132px] py-3 leading-[1.5] resize-y']}></textarea>
     : <input {...attrs} type={type} spellcheck={type === 'email' ? 'false' : undefined} class:list={[control, 'h-12']} />}
-  {(hint || maxLength) && (
+  {(hasHint || maxLength) && (
     <div class="mt-1.5 flex justify-between gap-4 text-[13.5px] leading-[1.45] text-ink-soft">
-      {hint && <p id={hintId}>{hint}</p>}
+      {hasHint && <p id={hintId}>{hint}<slot name="hint" /></p>}
       {maxLength && <p class="flex-none ms-auto" aria-hidden="true" data-count>0 / {maxLength}</p>}
     </div>
   )}

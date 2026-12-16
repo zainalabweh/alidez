@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import Eyebrow from '@/components/Eyebrow.astro';
 import cactusImg from '@/assets/photos/Nopal_Row_3.jpg';
 import { useTranslations, type Lang } from '@/i18n/utils';
-import { mailto } from '@/config';
+import { contactHref } from '@/data/contact';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -19,7 +19,7 @@ const t = useTranslations(lang);
       <h2 class="mt-[22px] heading-display text-ink">{t('intro.heading')}</h2>
       <p class="mt-[clamp(20px,2.2vw,28px)] lead text-ink-soft">{t('intro.body')}</p>
 
-      <a href={mailto(t('contact.subject'))} class="mt-[clamp(32px,3.6vw,44px)] inline-flex items-center h-[52px] px-7 rounded-full bg-forest text-white font-semibold hover:bg-soil transition-colors">{t('intro.cta')}</a>
+      <a href={contactHref(lang, 'animal')} class="mt-[clamp(32px,3.6vw,44px)] inline-flex items-center h-[52px] px-7 rounded-full bg-forest text-white font-semibold hover:bg-soil transition-colors">{t('intro.cta')}</a>
     </div>
 
     <figure class="relative w-full aspect-[4/5] max-h-[760px] rounded-2xl overflow-hidden bg-panel">

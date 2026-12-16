@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import heroImg from '@/assets/photos/Nopal_Field_12.jpg';
 import Breadcrumb from '@/components/Breadcrumb.astro';
 import { useTranslations, type Lang } from '@/i18n/utils';
-import { mailto } from '@/config';
+import { contactHref } from '@/data/contact';
 
 // breadcrumb: the page's name, shown as "Solutions / <name>" above the heading
 interface Props { lang: Lang; breadcrumb?: string }
@@ -40,7 +40,7 @@ const statPadding = [
     </p>
 
     <div class="flex flex-wrap gap-3 mt-[clamp(28px,3vw,40px)]">
-      <a href={mailto(t('contact.subject'))} class="inline-flex items-center justify-center h-14 px-[30px] rounded-full bg-leaf text-soil text-[17px] font-semibold hover:brightness-107 transition">{t('hero.cta.contact')}</a>
+      <a href={contactHref(lang, 'animal')} class="inline-flex items-center justify-center h-14 px-[30px] rounded-full bg-leaf text-soil text-[17px] font-semibold hover:brightness-107 transition">{t('hero.cta.contact')}</a>
       <a href="#intro" class="inline-flex items-center justify-center h-14 px-[30px] rounded-full border-[1.5px] border-white/70 text-white text-[17px] font-semibold hover:bg-white/12 hover:border-white transition-colors">{t('hero.cta.learn')}</a>
     </div>
 

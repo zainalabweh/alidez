@@ -34,7 +34,7 @@ const meta = [
   t('blog.minRead').replace('{n}', String(readMinutes(post))),
 ].filter(Boolean);
 ---
-<BaseLayout lang={lang} title={`${title} - Alidez`} description={description} altPath={altPath} contactOnPage={false}>
+<BaseLayout lang={lang} title={`${title} - Alidez`} description={description} altPath={altPath}>
   <article>
     <header class="wrapper pt-[clamp(48px,7vw,96px)]">
       <div class="max-w-[860px] mx-auto">

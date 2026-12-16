@@ -35,7 +35,7 @@ const title = [topic && t(`blog.topic.${topic}`), t('blog.label'), !first && pag
 const altPath = topic || !first || empty || !otherHasPosts ? blogHref(otherLang(lang)) : undefined;
 const button = 'inline-flex items-center gap-2 h-12 px-[22px] rounded-full border-[1.5px] border-line text-forest text-[15.5px] font-semibold hover:border-forest transition-colors';
 ---
-<BaseLayout lang={lang} title={title} description={t('meta.blog.desc')} noindex={empty} altPath={altPath} contactOnPage={false}>
+<BaseLayout lang={lang} title={title} description={t('meta.blog.desc')} noindex={empty} altPath={altPath}>
   <PageHeader label={t('blog.label')} heading={t('blog.heading')} sub={t('blog.sub')} />
 
   <section aria-label={t('blog.posts')}>
