@@ -30,13 +30,17 @@
   color: var(--color-soil);
 }
 
-/* Keyboard focus: a 2px outline with a 3px gap, leaf green on dark sections */
+/* Keyboard focus: a 2px outline with a 3px gap, leaf green on dark sections, and
+   forest again on a light card inside one, like the contact form */
 :where(a, button, input, select, textarea, summary):focus-visible {
   outline: 2px solid var(--color-forest);
   outline-offset: 3px;
 }
 .on-dark :where(a, button, input, select, textarea, summary):focus-visible {
   outline-color: var(--color-leaf);
+}
+.on-light :where(a, button, input, select, textarea, summary):focus-visible {
+  outline-color: var(--color-forest);
 }
 
 /* Page container: 1320px wide with gutters that grow with the viewport */

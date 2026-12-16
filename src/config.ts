@@ -15,6 +15,11 @@ export const SHOW_NEWSLETTER = true;
 // (Inquiries > Forms > Settings), and from localhost.
 export const ORDER_FORM_ENDPOINT = 'https://forms.kumiro.app/f/f_mE9exjFnQJCD';
 
+// Where the contact form in each page's contact section sends messages: Alidez's
+// contact form in Kumiro. Like the order form, it only accepts messages from the
+// websites listed in its own settings in Kumiro, and from localhost.
+export const CONTACT_FORM_ENDPOINT = 'https://forms.kumiro.app/f/f_xpt2qHRVQBGs';
+
 export function mailto(subject?: string): string {
   return subject
     ? `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}`

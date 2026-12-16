@@ -1,0 +1,318 @@
+---
+import Icon from '@/components/Icon.astro';
+import { useTranslations, type Lang } from '@/i18n/utils';
+import { CONTACT_EMAIL, mailto } from '@/config';
+
+// A form that sends to Kumiro, where Alidez reads and answers its inquiries: the
+// Cactus Snacks order request and the contact form. The fields go in the default
+// slot (form/Field.astro), and what the sent view repeats back goes in the "sent"
+// slot: an element with data-sent="city country" shows those fields' values.
+// The form's own text comes from the i18n keys under `text`: <text>.title,
+// .submit, .note, .failed.* and .success.title, .body and .again.
+//
+// The script checks the fields, then sends them from the visitor's browser to
+// `endpoint`. Without the script the form still posts there as a plain form,
+// after the browser's own checks. When sending fails, the banner says why, and
+// its email link carries the message.
+interface Props {
+  lang: Lang;
+  /** Starts the ids of the form and its fields: "order", "contact" */
+  id: string;
+  /** The form's address in Kumiro, from src/config.ts */
+  endpoint: string;
+  /** The subject Kumiro's inbox shows; the email link in the banner uses it too */
+  subject: string;
+  /** Where the form's text is in the i18n files: "order", "contact.form" */
+  text: string;
+}
+const { lang, id, endpoint, subject, text } = Astro.props;
+const t = useTranslations(lang);
+const tx = (key: string) => t(`${text}.${key}`);
+
+// What to tell the visitor when Kumiro doesn't take the message, by Kumiro's error
+// code, or "network" when it can't be reached. {email} becomes the email link.
+const closed = tx('failed.closed');
+const failure: Record<string, string> = {
+  invalid: tx('failed.invalid'),
+  'too-large': tx('failed.large'),
+  forbidden: closed,
+  'not-found': closed,
+  unavailable: closed,
+  'rate-limited': tx('failed.limited'),
+  error: tx('failed.error'),
+  network: tx('failed.network'),
+};
+const [failedBefore, failedAfter] = failure.error.split('{email}');
+
+// Text the script needs, in this page's language
+const messages = {
+  to: CONTACT_EMAIL,
+  subject,
+  summaryOne: t('form.err.summary.one'),
+  summaryMany: t('form.err.summary.many'),
+  success: tx('success.body'),
+};
+const alertBox = 'rounded-xl border border-error/35 bg-[#FBEFEC]';
+---
+<div data-inquiry data-messages={JSON.stringify(messages)} data-failure={JSON.stringify(failure)} class="on-light bg-white text-ink border border-line rounded-[20px] p-[clamp(24px,4vw,40px)]">
+  <form action={endpoint} method="post" aria-labelledby={`${id}-title`} data-inquiry-form>
+    <h3 id={`${id}-title`} class="text-[22px] leading-[1.25] font-semibold tracking-[-0.01em] text-ink">{tx('title')}</h3>
+    <p class="mt-1.5 text-[14.5px] leading-[1.5] text-ink-soft">{t('form.required')}</p>
+
+    <div data-failed hidden role="alert" class:list={[alertBox, 'mt-5 flex items-start gap-3 px-4 py-3.5']}>
+      <Icon name="alert" class="flex-none w-5 h-5 mt-0.5 text-error" />
+      <div>
+        <p class="text-[15.5px] font-semibold text-error">{tx('failed.title')}</p>
+        <p data-failed-body class="mt-0.5 text-[14.5px] leading-[1.5] text-ink-soft">
+          {failedBefore}<a data-failed-email href={mailto(subject)} class="font-semibold text-forest underline underline-offset-[3px]">{CONTACT_EMAIL}</a>{failedAfter}
+        </p>
+      </div>
+    </div>
+
+    <div data-summary hidden tabindex="-1" role="group" aria-labelledby={`${id}-summary-title`} class:list={[alertBox, 'mt-5 px-[18px] py-4 scroll-mt-[100px]']}>
+      <p class="flex items-start gap-2.5 text-[15.5px] font-semibold text-error">
+        <Icon name="alert" class="flex-none w-5 h-5 mt-0.5" /><span id={`${id}-summary-title`} data-summary-title></span>
+      </p>
+      <ul data-summary-list class="mt-2 ps-[30px] flex flex-col gap-1.5 text-[15px] leading-[1.4]"></ul>
+    </div>
+
+    <div class="mt-6 flex flex-col gap-5">
+      <slot />
+    </div>
+
+    <!-- Spam trap: people never see or fill it, so a value here means a bot, and
+         Kumiro drops the message -->
+    <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" />
+    <!-- For Kumiro: the subject its inbox shows, and an id that lets it store a
+         retried message only once (the script fills it in) -->
+    <input type="hidden" name="subject" value={subject} />
+    <input type="hidden" name="_external_id" />
+
+    <div class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3.5">
+      <button type="submit" data-submit class="inline-flex items-center justify-center h-[54px] px-[30px] rounded-full bg-forest text-white text-[16.5px] font-semibold hover:bg-soil transition-colors aria-disabled:opacity-75 aria-disabled:cursor-wait">
+        <span data-idle class="inline-flex items-center gap-2.5">{tx('submit')}<Icon name="arrowRight" class="w-[18px] h-[18px]" /></span>
+        <span data-busy hidden class="inline-flex items-center gap-2.5"><span class="w-4 h-4 rounded-full border-2 border-white/35 border-t-white animate-spin motion-reduce:animate-none" aria-hidden="true"></span>{t('form.sending')}</span>
+      </button>
+      <p class="flex-[1_1_220px] text-[13.5px] leading-[1.45] text-ink-soft">{tx('note')}</p>
+    </div>
+  </form>
+
+  <div data-success hidden role="status" class="flex flex-col items-start">
+    <span class="w-14 h-14 rounded-full bg-leaf/24 text-forest flex items-center justify-center" aria-hidden="true"><Icon name="check" class="w-7 h-7" /></span>
+    <h3 data-success-title tabindex="-1" class="mt-5 font-serif font-medium text-[32px] leading-[1.1] tracking-[-0.015em] text-ink scroll-mt-[100px]">{tx('success.title')}</h3>
+    <p data-success-body class="mt-2.5 max-w-[560px] text-[16.5px] leading-[1.6] text-ink-soft"></p>
+    <slot name="sent" />
+    <button type="button" data-again class="mt-7 inline-flex items-center h-[50px] px-6 rounded-full border-[1.5px] border-line text-forest text-[15.5px] font-semibold hover:border-forest transition-colors">{tx('success.again')}</button>
+  </div>
+</div>
+
+<script>
+  // Checks the fields on submit, then again as they change; sends; and shows the
+  // sending, failed and sent states. Each form on the page runs on its own.
+  const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  type Control = HTMLInputElement | HTMLTextAreaElement;
+  type Result = { sent: true; next?: string } | { sent: false; error: string };
+
+  // A new id for each message; a retry after a failure keeps the same one
+  const newId = () => crypto.randomUUID?.() ?? '';
+
+  // Kumiro can answer with a page to go to after sending: follow web addresses only
+  function nextPage(next: unknown): string | null {
+    if (typeof next !== 'string' || !next) return null;
+    try {
+      const url = new URL(next, location.href);
+      return url.protocol === 'https:' || url.protocol === 'http:' ? url.href : null;
+    } catch {
+      return null;
+    }
+  }
+
+  // What's wrong with a field, in the words its Field gave it, or '' if nothing
+  function problem(el: Control): string {
+    const v = el.value.trim();
+    if (!v) return el.required ? el.dataset.empty ?? '' : '';
+    if (el.type === 'email' && !EMAIL.test(v)) return el.dataset.invalid ?? '';
+    if (el.type === 'tel' && (v.replace(/\D/g, '').length < 7 || /[^\d\s+()-]/.test(v))) return el.dataset.invalid ?? '';
+    if (el.dataset.max && el.value.length > Number(el.dataset.max)) return el.dataset.long ?? '';
+    return '';
+  }
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-inquiry]')) {
+    const msg: Record<string, string> = JSON.parse(root.dataset.messages ?? '{}');
+    const failure: Record<string, string> = JSON.parse(root.dataset.failure ?? '{}');
+    const $ = <T extends HTMLElement = HTMLElement>(sel: string) => root.querySelector<T>(sel)!;
+    const form = $<HTMLFormElement>('[data-inquiry-form]');
+    form.noValidate = true; // the script checks the fields itself, with its own messages
+    const summary = $('[data-summary]');
+    const failed = $('[data-failed]');
+    const submit = $<HTMLButtonElement>('[data-submit]');
+    const success = $('[data-success]');
+    // The fields to check, in page order: the ones Field.astro draws
+    const fields = [...form.querySelectorAll<Control>('[data-field] :is(input, textarea)')];
+    const control = (name: string) => form.elements.namedItem(name) as Control;
+    const value = (name: string) => control(name)?.value.trim() ?? '';
+    const externalId = control('_external_id');
+    externalId.value = newId();
+    let checked = false; // after the first submit, fields are re-checked as they change
+    let sending = false;
+
+    // Show (or clear, with '') a field's message and link it to the field
+    function mark(el: Control, text: string) {
+      const err = document.getElementById(`${el.id}-err`)!;
+      err.hidden = !text;
+      err.querySelector('[data-err-text]')!.textContent = text;
+      if (text) el.setAttribute('aria-invalid', 'true');
+      else el.removeAttribute('aria-invalid');
+      const describedBy = [el.dataset.hint, text && err.id].filter(Boolean).join(' ');
+      if (describedBy) el.setAttribute('aria-describedby', describedBy);
+      else el.removeAttribute('aria-describedby');
+    }
+
+    // Mark every field, rebuild the summary, and return how many have problems
+    function check(): number {
+      const bad: [Control, string][] = [];
+      for (const el of fields) {
+        const text = problem(el);
+        mark(el, text);
+        if (text) bad.push([el, text]);
+      }
+      $('[data-summary-list]').replaceChildren(...bad.map(([el, text]) => {
+        const link = document.createElement('a');
+        link.href = `#${el.id}`;
+        link.textContent = text;
+        link.className = 'text-error underline underline-offset-[3px]';
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          el.closest('[data-field]')!.scrollIntoView({ block: 'center' });
+          el.focus({ preventScroll: true });
+        });
+        const item = document.createElement('li');
+        item.append(link);
+        return item;
+      }));
+      $('[data-summary-title]').textContent = bad.length === 1 ? msg.summaryOne : msg.summaryMany.replace('{n}', String(bad.length));
+      summary.hidden = bad.length === 0;
+      return bad.length;
+    }
+
+    function setSending(on: boolean) {
+      sending = on;
+      if (on) submit.setAttribute('aria-disabled', 'true');
+      else submit.removeAttribute('aria-disabled');
+      $('[data-idle]').hidden = on;
+      $('[data-busy]').hidden = !on;
+    }
+
+    // Sends the fields to Kumiro as FormData with only an Accept header, which keeps
+    // it a simple request (no CORS preflight). Kumiro answers {ok: true, next?} or
+    // {ok: false, error: <code>}. A message with no answer in 20 seconds counts as
+    // not sent; if it did arrive, the retry's same id keeps Kumiro from storing it twice.
+    async function send(): Promise<Result> {
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { Accept: 'application/json' },
+          signal: 'timeout' in AbortSignal ? AbortSignal.timeout(20000) : undefined,
+        });
+        const data = await res.json().catch(() => null);
+        if (res.ok && data?.ok) return { sent: true, next: data.next };
+        return { sent: false, error: typeof data?.error === 'string' ? data.error : 'error' };
+      } catch {
+        return { sent: false, error: 'network' };
+      }
+    }
+
+    // The banner says why the message wasn't sent; its email link carries the message
+    function showFailed(code: string) {
+      const link = $<HTMLAnchorElement>('[data-failed-email]');
+      link.href = emailHref();
+      const [before, after = ''] = (Object.hasOwn(failure, code) ? failure[code] : failure.error).split('{email}');
+      $('[data-failed-body]').replaceChildren(before, link, after);
+      failed.hidden = false;
+    }
+
+    // An email with the form filled in, offered when sending fails: the one-line
+    // fields as "Label: value", then each longer text under its label
+    function emailHref(): string {
+      const details = fields.filter((el) => el.tagName !== 'TEXTAREA' && el.value.trim()).map((el) => `${el.dataset.label}: ${el.value.trim()}`);
+      const texts = fields.filter((el) => el.tagName === 'TEXTAREA').map((el) => `${el.dataset.label}\n${el.value.trim()}`);
+      const body = [details.join('\n'), ...texts].join('\n\n');
+      return `mailto:${msg.to}?subject=${encodeURIComponent(msg.subject)}&body=${encodeURIComponent(body)}`;
+    }
+
+    function showSuccess() {
+      const firstName = value('name').split(/\s+/)[0];
+      $('[data-success-body]').replaceChildren(...msg.success.split(/(\{name\}|\{email\})/).map((part) => {
+        if (part === '{name}') return document.createTextNode(firstName);
+        if (part === '{email}') {
+          const strong = document.createElement('strong');
+          strong.className = 'font-semibold text-ink';
+          strong.textContent = value('email');
+          return strong;
+        }
+        return document.createTextNode(part);
+      }));
+      for (const el of success.querySelectorAll<HTMLElement>('[data-sent]')) {
+        el.textContent = el.dataset.sent!.split(' ').map(value).filter(Boolean).join(', ');
+      }
+      form.hidden = true;
+      success.hidden = false;
+      $('[data-success-title]').focus();
+    }
+
+    // The character counter under a field with a maximum length
+    function updateCount(el: Control) {
+      const counter = el.closest('[data-field]')?.querySelector('[data-count]');
+      if (counter) counter.textContent = `${el.value.length} / ${el.dataset.max}`;
+    }
+
+    form.addEventListener('input', (e) => {
+      if (fields.includes(e.target as Control)) updateCount(e.target as Control);
+      failed.hidden = true;
+      if (checked) check();
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (sending) return;
+      checked = true;
+      failed.hidden = true;
+      if (check()) {
+        summary.focus();
+        return;
+      }
+      if (control('_gotcha').value) {
+        showSuccess();
+        return;
+      }
+      setSending(true);
+      const result = await send();
+      if (!result.sent) {
+        setSending(false);
+        showFailed(result.error);
+        return;
+      }
+      externalId.value = newId(); // the next message is a new one
+      const next = nextPage(result.next);
+      if (next) {
+        location.assign(next);
+        return;
+      }
+      setSending(false);
+      showSuccess();
+    });
+
+    $('[data-again]').addEventListener('click', () => {
+      form.reset();
+      checked = false;
+      fields.forEach((el) => mark(el, ''));
+      summary.hidden = true;
+      failed.hidden = true;
+      fields.forEach(updateCount);
+      success.hidden = true;
+      form.hidden = false;
+      fields[0].focus();
+    });
+  }
+</script>

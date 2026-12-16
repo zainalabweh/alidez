@@ -1,10 +1,13 @@
 ---
 import Icon from '@/components/Icon.astro';
 
-// One field of the order request form: label, input (or textarea), an optional
-// hint, and an error line that OrderRequestForm's script fills in. maxLength adds
-// a character counter under the field.
+// One field of a form that sends to Kumiro (KumiroForm.astro): label, input (or
+// textarea), an optional hint, and an error line that the form's script fills in.
+// The script checks the field with the messages given here. maxLength adds a
+// character counter under the field.
 interface Props {
+  /** The form's id, which starts the field's own: order-name, contact-name */
+  form: string;
   name: string;
   label: string;
   type?: string;
@@ -14,10 +17,16 @@ interface Props {
   optional?: string;
   multiline?: boolean;
   maxLength?: number;
+  /** Error when the field is required and empty */
+  empty?: string;
+  /** Error when an email address or phone number isn't valid */
+  invalid?: string;
+  /** Error when the text is longer than maxLength */
+  long?: string;
   class?: string;
 }
-const { name, label, type = 'text', autocomplete, hint, optional, multiline = false, maxLength, class: cls } = Astro.props;
-const id = `order-${name}`;
+const { form, name, label, type = 'text', autocomplete, hint, optional, multiline = false, maxLength, empty, invalid, long, class: cls } = Astro.props;
+const id = `${form}-${name}`;
 const hintId = hint ? `${id}-hint` : undefined;
 const attrs = {
   id,
@@ -27,6 +36,10 @@ const attrs = {
   'aria-describedby': hintId,
   'data-hint': hintId,
   'data-label': label,
+  'data-empty': empty,
+  'data-invalid': invalid,
+  'data-long': long,
+  'data-max': maxLength,
 };
 const control = 'mt-2 block w-full rounded-[10px] border border-field bg-white px-3.5 text-base text-ink transition-[border-color,box-shadow] hover:border-ink-soft aria-[invalid=true]:border-error aria-[invalid=true]:shadow-[0_0_0_1px_var(--color-error)]';
 ---
@@ -40,7 +53,7 @@ const control = 'mt-2 block w-full rounded-[10px] border border-field bg-white p
   {(hint || maxLength) && (
     <div class="mt-1.5 flex justify-between gap-4 text-[13.5px] leading-[1.45] text-ink-soft">
       {hint && <p id={hintId}>{hint}</p>}
-      {maxLength && <p class="flex-none ms-auto" aria-hidden="true" data-count={maxLength}>0 / {maxLength}</p>}
+      {maxLength && <p class="flex-none ms-auto" aria-hidden="true" data-count>0 / {maxLength}</p>}
     </div>
   )}
   <p id={`${id}-err`} hidden class="mt-1.5 flex items-start gap-1.5 text-sm leading-[1.4] font-medium text-error">
