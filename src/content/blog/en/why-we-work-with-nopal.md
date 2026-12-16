@@ -25,6 +25,6 @@ Why are livestock producers in some of the world's driest regions still dependen
 
 ## What we do today
 
-Alidez now works in four areas: [animal feed](/solutions/animal-feed), [fish feed](/solutions/fish-feed), [cactus snacks](/solutions/cactus-snacks) and [land restoration](/solutions/land-restoration). Each has its own page, with the details and a direct way to reach us.
+Alidez now works in four areas: [animal feed](/solutions/animal-feed/), [fish feed](/solutions/fish-feed/), [cactus snacks](/solutions/cactus-snacks/) and [land restoration](/solutions/land-restoration/). Each has its own page, with the details and a direct way to reach us.
 
 We'll use this blog to share news from our fields and projects, and what we're learning about nopal.

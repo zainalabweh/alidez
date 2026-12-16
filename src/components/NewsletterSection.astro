@@ -2,19 +2,23 @@
 import Eyebrow from '@/components/Eyebrow.astro';
 import NewsletterSignup from '@/components/NewsletterSignup.astro';
 import { useTranslations, type Lang } from '@/i18n/utils';
+import { SHOW_NEWSLETTER } from '@/config';
 
-// Newsletter sign-up section (#newsletter), near the end of Home and the blog pages
+// Newsletter sign-up section (#newsletter), near the end of Home and the blog pages.
+// Hidden while SHOW_NEWSLETTER (src/config.ts) is off.
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 ---
-<section id="newsletter" aria-labelledby="newsletter-heading" class="scroll-mt-[76px] bg-panel border-y border-line">
-  <div class="wrapper py-[clamp(64px,8vw,104px)] flex flex-wrap items-center justify-between gap-x-20 gap-y-9">
-    <div class="flex-[1_1_440px] max-w-[600px] min-w-0">
-      <Eyebrow label={t('newsletter.label')} />
-      <h2 id="newsletter-heading" class="mt-[22px] heading-section text-ink">{t('newsletter.heading')}</h2>
-      <p class="mt-[18px] lead text-ink-soft">{t('newsletter.body')}</p>
+{SHOW_NEWSLETTER && (
+  <section id="newsletter" aria-labelledby="newsletter-heading" class="scroll-mt-[76px] bg-panel border-y border-line">
+    <div class="wrapper py-[clamp(64px,8vw,104px)] flex flex-wrap items-center justify-between gap-x-20 gap-y-9">
+      <div class="flex-[1_1_440px] max-w-[600px] min-w-0">
+        <Eyebrow label={t('newsletter.label')} />
+        <h2 id="newsletter-heading" class="mt-[22px] heading-section text-ink">{t('newsletter.heading')}</h2>
+        <p class="mt-[18px] lead text-ink-soft">{t('newsletter.body')}</p>
+      </div>
+      <NewsletterSignup lang={lang} variant="section" class="flex-[1_1_400px] max-w-[540px] min-w-0" />
     </div>
-    <NewsletterSignup lang={lang} variant="section" class="flex-[1_1_400px] max-w-[540px] min-w-0" />
-  </div>
-</section>
+  </section>
+)}

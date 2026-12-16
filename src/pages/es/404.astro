@@ -6,6 +6,6 @@ import { useTranslations } from '@/i18n/utils';
 const lang = 'es' as const;
 const t = useTranslations(lang);
 ---
-<BaseLayout lang={lang} title={t('meta.notfound.title')} description={t('meta.notfound.desc')} noindex contactOnPage={false}>
+<BaseLayout lang={lang} title={t('meta.notfound.title')} description={t('meta.notfound.desc')} noindex notFound contactOnPage={false}>
   <NotFound lang={lang} />
 </BaseLayout>

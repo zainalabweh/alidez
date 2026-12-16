@@ -12,17 +12,18 @@ const { lang, esPath, enPath, contactHref } = Astro.props;
 const t = useTranslations(lang);
 const p = prefix(lang);
 
-// Built pages end in a slash (/about/) but the links don't, so compare without it.
+// Links end in a slash (/about/), like the built pages. Compare without it anyway,
+// so a page still finds its own link whichever way its address is written.
 const trimSlash = (path: string) => path.replace(/\/+$/, '') || '/';
 const current = trimSlash(Astro.url.pathname);
 
 const onSolutionPage = current.startsWith(`${p}/solutions/`);
-const currentId = readySolutions.find((s) => current === solutionHref(s, lang))?.id;
+const currentId = readySolutions.find((s) => current === trimSlash(solutionHref(s, lang)))?.id;
 
 // Solutions comes first, as a menu button. The logo links home.
 const links = [
-  { href: `${p}/impact`, label: t('nav.impact') },
-  { href: `${p}/about`, label: t('nav.about') },
+  { href: `${p}/impact/`, label: t('nav.impact') },
+  { href: `${p}/about/`, label: t('nav.about') },
   { href: contactHref, label: t('nav.contact') },
 ].map((l) => ({ ...l, active: current === trimSlash(l.href) }));
 

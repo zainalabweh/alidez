@@ -24,9 +24,9 @@ export const showDrafts = import.meta.env.DEV || (!!branch && branch !== 'main')
 export const otherLang = (lang: Lang): Lang => (lang === 'en' ? 'es' : 'en');
 export const postLang = (post: Post) => post.id.split('/')[0] as Lang;
 export const postSlug = (post: Post) => post.id.split('/').slice(1).join('/');
-export const postHref = (post: Post) => `${prefix(postLang(post))}/blog/${postSlug(post)}`;
-export const blogHref = (lang: Lang) => `${prefix(lang)}/blog`;
-export const topicHref = (lang: Lang, topic: Topic) => `${blogHref(lang)}/topic/${topic}`;
+export const postHref = (post: Post) => `${prefix(postLang(post))}/blog/${postSlug(post)}/`;
+export const blogHref = (lang: Lang) => `${prefix(lang)}/blog/`;
+export const topicHref = (lang: Lang, topic: Topic) => `${blogHref(lang)}topic/${topic}/`;
 
 /** This language's posts, newest first */
 export async function getPosts(lang: Lang): Promise<Post[]> {

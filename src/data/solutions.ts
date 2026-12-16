@@ -8,7 +8,7 @@ import landImg from '@/assets/photos/Nopal_Field_7.jpg';
 // one-liners live in the i18n files as lines.<id>.t and lines.<id>.d.
 export interface Solution {
   id: 'animal' | 'fish' | 'snacks' | 'land';
-  /** URL segment: /solutions/<slug> */
+  /** URL segment: /solutions/<slug>/ */
   slug: string;
   /** Icon.astro name */
   icon: string;
@@ -30,7 +30,7 @@ export const solutions: Solution[] = [
 export const readySolutions = solutions.filter((s) => s.ready);
 
 export function solutionHref(s: Solution, lang: Lang): string {
-  return `${prefix(lang)}/solutions/${s.slug}`;
+  return `${prefix(lang)}/solutions/${s.slug}/`;
 }
 
 /** Land Restoration's four services, linked from the Solutions menu. key is the name, d the description. */

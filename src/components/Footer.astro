@@ -1,5 +1,5 @@
 ---
-import { CONTACT_EMAIL, mailto } from '@/config';
+import { CONTACT_EMAIL, SHOW_NEWSLETTER, mailto } from '@/config';
 import { useTranslations, prefix, type Lang } from '@/i18n/utils';
 import { readySolutions, solutionHref } from '@/data/solutions';
 import lockupOnDark from '@/assets/brand/alidez-lockup-horizontal-on-dark.svg?url';
@@ -24,8 +24,8 @@ const columns = [
     id: 'footer-company',
     title: t('footer.company'),
     links: [
-      { href: `${p}/impact`, label: t('nav.impact') },
-      { href: `${p}/about`, label: t('nav.about') },
+      { href: `${p}/impact/`, label: t('nav.impact') },
+      { href: `${p}/about/`, label: t('nav.about') },
       ...(hasBlog ? [{ href: blogHref(lang), label: t('nav.blog') }] : []),
       { href: contactHref, label: t('nav.contact') },
     ],
@@ -51,11 +51,13 @@ const columns = [
           </nav>
         ))}
       </div>
-      <div class="flex-[1_1_320px] max-w-[410px] min-w-0">
-        <p id="footer-newsletter-title" class="eyebrow text-white/60">{t('newsletter.label')}</p>
-        <p class="mt-[18px] text-[15px] leading-[1.55] text-white/80">{t('footer.newsletter.body')}</p>
-        <NewsletterSignup lang={lang} variant="compact" labelledby="footer-newsletter-title" class="mt-4" />
-      </div>
+      {SHOW_NEWSLETTER && (
+        <div class="flex-[1_1_320px] max-w-[410px] min-w-0">
+          <p id="footer-newsletter-title" class="eyebrow text-white/60">{t('newsletter.label')}</p>
+          <p class="mt-[18px] text-[15px] leading-[1.55] text-white/80">{t('footer.newsletter.body')}</p>
+          <NewsletterSignup lang={lang} variant="compact" labelledby="footer-newsletter-title" class="mt-4" />
+        </div>
+      )}
     </div>
     <div class="flex flex-wrap justify-between items-center gap-x-6 gap-y-3 pt-6 border-t border-white/12 text-sm">
       <p class="text-white/55">© {year} Alidez. {t('footer.rights')}</p>

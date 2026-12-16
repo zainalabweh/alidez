@@ -4,6 +4,11 @@ export const CONTACT_EMAIL = 'hola@alidez.com';
 // chosen; until then a sign-up ends in the "Something went wrong" message.
 export const NEWSLETTER_ENDPOINT = '';
 
+// Shows the newsletter sign-up: the section on Home and the blog pages, and the
+// one in the footer. On for now so the preview shows it. Set it to false before
+// launch while NEWSLETTER_ENDPOINT is empty, or every sign-up ends in that message.
+export const SHOW_NEWSLETTER = true;
+
 // Where the Cactus Snacks order form sends requests: Alidez's form in Kumiro,
 // where requests are read and answered. The address is public and needs no key.
 // Kumiro only accepts requests from the websites listed in the form's settings

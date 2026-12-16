@@ -9,7 +9,7 @@ related: land
 draft: true
 ---
 
-Nopal isn't only a crop. Planted with a plan, it protects the land around it. That's the idea behind our [land restoration](/solutions/land-restoration) work.
+Nopal isn't only a crop. Planted with a plan, it protects the land around it. That's the idea behind our [land restoration](/solutions/land-restoration/) work.
 
 ## Rows that break the wind
 
@@ -27,4 +27,4 @@ Nopal's roots and fallen pads hold soil in place, and over time they add organic
 
 As it grows, nopal captures carbon, contributing to climate change mitigation while producing valuable biomass.
 
-Have land that needs protecting or restoring? [Tell us](/solutions/land-restoration#contact) where it is and what you're up against.
+Have land that needs protecting or restoring? [Tell us](/solutions/land-restoration/#contact) where it is and what you're up against.

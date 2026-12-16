@@ -25,6 +25,6 @@ Alidez es una empresa mexicana construida en torno a una planta: el nopal. El no
 
 ## Lo que hacemos hoy
 
-Alidez trabaja hoy en cuatro áreas: [alimento animal](/es/solutions/animal-feed), [alimento para peces](/es/solutions/fish-feed), [botanas de nopal](/es/solutions/cactus-snacks) y [restauración de tierras](/es/solutions/land-restoration). Cada una tiene su propia página, con los detalles y una forma directa de contactarnos.
+Alidez trabaja hoy en cuatro áreas: [alimento animal](/es/solutions/animal-feed/), [alimento para peces](/es/solutions/fish-feed/), [botanas de nopal](/es/solutions/cactus-snacks/) y [restauración de tierras](/es/solutions/land-restoration/). Cada una tiene su propia página, con los detalles y una forma directa de contactarnos.
 
 Usaremos este blog para compartir novedades de nuestros campos y proyectos, y lo que aprendemos sobre el nopal.

@@ -10,8 +10,8 @@ const p = prefix(lang);
 
 const links = [
   ...readySolutions.map((s) => ({ href: solutionHref(s, lang), label: t(`lines.${s.id}.t`) })),
-  { href: `${p}/impact`, label: t('nav.impact') },
-  { href: `${p}/about`, label: t('nav.about') },
+  { href: `${p}/impact/`, label: t('nav.impact') },
+  { href: `${p}/about/`, label: t('nav.about') },
 ];
 ---
 <PageHeader label={t('notfound.label')} heading={t('notfound.heading')} sub={t('notfound.sub')} />

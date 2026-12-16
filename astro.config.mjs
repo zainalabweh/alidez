@@ -48,6 +48,12 @@ const findNoindexPages = {
 export default defineConfig({
   site,
 
+  // Every page lives at an address ending in a slash (/about/). Links need the
+  // slash too, or Cloudflare answers them with a redirect first. This makes
+  // Astro's own links (like the blog's next page) end in one, and in dev a link
+  // without it opens an error page, so a missing slash shows up.
+  trailingSlash: 'always',
+
   i18n: {
     defaultLocale: "en",
     locales: ["en", "es"],
