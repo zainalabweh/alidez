@@ -1,0 +1,34 @@
+---
+import Eyebrow from '@/components/Eyebrow.astro';
+import { useTranslations, type Lang } from '@/i18n/utils';
+
+// Heading and intro from <line>.overview.*, beside an "At a glance" card of
+// short facts. Pass only facts Zain has confirmed; with none, the card is left
+// out and the text runs in one column.
+interface Fact { label: string; value: string }
+interface Props { lang: Lang; line: 'fish' | 'snacks' | 'land'; facts?: Fact[] }
+const { lang, line, facts = [] } = Astro.props;
+const t = useTranslations(lang);
+---
+<section id="overview" class="scroll-mt-[76px]">
+  <div class:list={['wrapper section-y', facts.length > 0 && 'grid grid-cols-[repeat(auto-fit,minmax(min(100%,440px),1fr))] gap-[clamp(40px,6vw,96px)] items-start']}>
+    <div class="max-w-[760px]">
+      <Eyebrow label={t('solution.overview')} />
+      <h2 class="mt-[22px] heading-section text-ink">{t(`${line}.overview.heading`)}</h2>
+      <p class="mt-[clamp(18px,2vw,24px)] lead text-ink-soft">{t(`${line}.overview.body`)}</p>
+    </div>
+    {facts.length > 0 && (
+      <aside aria-labelledby={`${line}-glance`} class="bg-white border border-line rounded-2xl p-[clamp(24px,2.8vw,36px)]">
+        <h3 id={`${line}-glance`} class="eyebrow text-brand">{t('solution.glance')}</h3>
+        <dl class="mt-2 text-[15.5px] leading-[1.5]">
+          {facts.map((f, i) => (
+            <div class:list={['flex flex-wrap gap-x-5 gap-y-0.5', i < facts.length - 1 ? 'py-3.5 border-b border-line' : 'pt-3.5 pb-0.5']}>
+              <dt class="flex-[0_0_130px] font-semibold text-ink">{f.label}</dt>
+              <dd class="flex-[1_1_180px] text-ink-soft">{f.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </aside>
+    )}
+  </div>
+</section>

@@ -1,0 +1,49 @@
+---
+import { Image } from 'astro:assets';
+import Eyebrow from '@/components/Eyebrow.astro';
+import { partnersByTier, type PartnerTier } from '@/data/partners';
+import { useTranslations, type Lang } from '@/i18n/utils';
+
+// Partners on the home page, one tile each, grouped by tier. A tile shows the
+// partner's logo above the name once partners.ts has one.
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const tiers: { id: PartnerTier; key: string }[] = [
+  { id: 'pilot', key: 'about.partners.tier.pilot' },
+  { id: 'national', key: 'about.partners.tier.national' },
+  { id: 'global', key: 'about.partners.tier.global' },
+];
+---
+<section id="partners" class="scroll-mt-[76px]">
+  <div class="wrapper section-y">
+    <div class="flex flex-wrap justify-between items-end gap-x-12 gap-y-5">
+      <div>
+        <Eyebrow label={t('about.partners.label')} />
+        <h2 class="mt-[22px] heading-section text-ink">{t('about.partners.heading')}</h2>
+      </div>
+      <p class="max-w-[460px] text-[15.5px] leading-[1.55] text-ink-soft">{t('about.partners.note')}</p>
+    </div>
+
+    <div class="mt-[clamp(36px,4.4vw,56px)] flex flex-col gap-[clamp(24px,3vw,36px)]">
+      {tiers.map((tier) => (
+        <div class="grid md:grid-cols-[200px_1fr] gap-x-[clamp(24px,3vw,40px)]">
+          <h3 class="pt-4 border-t-2 border-forest eyebrow text-forest">{t(tier.key)}</h3>
+          <ul class="pt-4 md:border-t border-line grid grid-cols-[repeat(auto-fill,minmax(min(100%,200px),1fr))] gap-3">
+            {partnersByTier(tier.id).map((p) => (
+              <li class="flex flex-col gap-3 p-3.5 bg-white border border-line rounded-2xl">
+                {p.logo && (
+                  <div class="h-14 flex items-center justify-center rounded-[10px] border border-line p-1.5">
+                    <Image src={p.logo} alt="" class="max-w-full max-h-full w-auto h-auto object-contain" widths={[160, 320]} sizes="160px" />
+                  </div>
+                )}
+                <p class="text-[14.5px] leading-[1.4] font-medium text-ink">{p.label[lang]}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

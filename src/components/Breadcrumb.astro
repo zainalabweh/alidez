@@ -1,0 +1,16 @@
+---
+import { useTranslations, prefix, type Lang } from '@/i18n/utils';
+
+// "Solutions / <this page>" at the top of a solution page, on a dark background.
+// Solutions links to the solutions section of the home page.
+interface Props { lang: Lang; current: string; class?: string }
+const { lang, current, class: cls } = Astro.props;
+const t = useTranslations(lang);
+---
+<nav aria-label={t('breadcrumb.label')} class={cls}>
+  <ol class="flex flex-wrap gap-2.5 eyebrow text-white/78">
+    <li><a href={`${prefix(lang)}/#solutions`} class="text-amber underline decoration-amber/50 underline-offset-4 hover:decoration-amber transition-colors">{t('nav.solutions')}</a></li>
+    <li aria-hidden="true">/</li>
+    <li aria-current="page">{current}</li>
+  </ol>
+</nav>

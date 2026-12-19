@@ -7,19 +7,16 @@ export interface Partner {
   id: string;
   tier: PartnerTier;
   label: Record<Lang, string>;
-  /** Shown in the thin strip on the landing page */
-  featured?: boolean;
   logo?: ImageMetadata; // import from src/assets once Zain confirms logo permissions
   url?: string;
 }
 
 export const partners: Partner[] = [
   // --- Pilot ---
-  { id: 'proinova', tier: 'pilot', featured: true, label: { es: 'Grupo Proinova', en: 'Grupo Proinova' } },
+  { id: 'proinova', tier: 'pilot', label: { es: 'Grupo Proinova', en: 'Grupo Proinova' } },
   {
     id: 'sedrae',
     tier: 'pilot',
-    featured: true,
     label: {
       es: 'Secretaría de Desarrollo Rural y Agroempresarial',
       en: 'Ministry of Rural Development and Agribusiness',
@@ -27,11 +24,10 @@ export const partners: Partner[] = [
   },
 
   // --- National ---
-  { id: 'inifap', tier: 'national', featured: true, label: { es: 'INIFAP', en: 'INIFAP' } },
+  { id: 'inifap', tier: 'national', label: { es: 'INIFAP', en: 'INIFAP' } },
   {
     id: 'angus',
     tier: 'national',
-    featured: true,
     label: { es: 'Asociación Angus Mexicana', en: 'Mexico Angus Beef Association' },
   },
   {
@@ -49,7 +45,7 @@ export const partners: Partner[] = [
   },
 
   // --- Global ---
-  { id: 'cactusnet', tier: 'global', featured: true, label: { es: 'FAO CactusNet', en: 'FAO CactusNet' } },
+  { id: 'cactusnet', tier: 'global', label: { es: 'FAO CactusNet', en: 'FAO CactusNet' } },
   { id: 'cactismundi', tier: 'global', label: { es: 'CactisMundi (Portugal)', en: 'CactisMundi (Portugal)' } },
   {
     id: 'konya',
@@ -58,8 +54,6 @@ export const partners: Partner[] = [
   },
   { id: 'narc', tier: 'global', label: { es: 'NARC (Jordania)', en: 'NARC (Jordan)' } },
 ];
-
-export const featuredPartners = partners.filter((p) => p.featured);
 
 export function partnersByTier(tier: PartnerTier) {
   return partners.filter((p) => p.tier === tier);

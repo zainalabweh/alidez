@@ -1,0 +1,8 @@
+---
+import type { GetStaticPaths } from 'astro';
+import PostLayout from '@/layouts/PostLayout.astro';
+import { postPaths } from '@/data/blog';
+
+export const getStaticPaths = (() => postPaths('en')) satisfies GetStaticPaths;
+---
+<PostLayout {...Astro.props} />

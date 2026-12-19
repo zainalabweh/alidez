@@ -1,0 +1,58 @@
+---
+import { Image } from 'astro:assets';
+import rowsImg from '@/assets/photos/Nopal_field_11.jpg';
+import Icon from '@/components/Icon.astro';
+import Eyebrow from '@/components/Eyebrow.astro';
+import { useTranslations, type Lang } from '@/i18n/utils';
+
+// Who we are, with a card of the reasons nopal works. The reasons reuse the
+// Animal Feed page's titles (intro.card, sol.pellets.*) with shorter text.
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const reasons = [
+  { icon: 'moon', title: 'intro.card.title', body: 'intro.card.body' },
+  { icon: 'droplet', title: 'sol.pellets.2.t', body: 'home.why.1.d' },
+  { icon: 'thermometer', title: 'sol.pellets.1.t', body: 'home.why.2.d' },
+  { icon: 'mountain', title: 'sol.pellets.4.t', body: 'home.why.3.d' },
+];
+---
+<section id="intro" class="scroll-mt-[76px]">
+  <div class="wrapper section-y grid grid-cols-[repeat(auto-fit,minmax(min(100%,440px),1fr))] gap-[clamp(48px,7vw,112px)] items-center">
+    <div class="flex flex-col items-start">
+      <Eyebrow label={t('home.intro.label')} />
+      <h2 class="mt-[22px] heading-display text-ink">{t('home.intro.heading')}</h2>
+      <p class="mt-[clamp(20px,2.2vw,28px)] lead text-ink-soft">{t('home.intro.body')}</p>
+      <a href="#solutions" class="mt-[clamp(32px,3.6vw,44px)] inline-flex items-center gap-2.5 h-[52px] px-7 rounded-full bg-forest text-white font-semibold hover:bg-soil transition-colors">
+        {t('home.intro.cta')}<Icon name="arrowDown" class="w-[18px] h-[18px]" />
+      </a>
+    </div>
+
+    <div class="bg-white border border-line rounded-2xl overflow-hidden">
+      <div class="relative aspect-video bg-panel">
+        <Image
+          src={rowsImg}
+          alt={t('home.intro.alt')}
+          class="absolute inset-0 w-full h-full max-w-none object-cover object-[50%_62%]"
+          widths={[640, 960, 1280]}
+          sizes="(min-width: 1320px) 540px, (min-width: 1040px) 42vw, 90vw"
+        />
+      </div>
+      <div class="p-[clamp(22px,2.6vw,32px)]">
+        <h3 class="eyebrow text-brand">{t('home.why.title')}</h3>
+        <ul class="mt-1.5 grid grid-cols-[repeat(auto-fit,minmax(min(100%,210px),1fr))] gap-x-7">
+          {reasons.map((r) => (
+            <li class="flex gap-3.5 py-4 border-b border-line">
+              <Icon name={r.icon} class="flex-none w-5 h-5 mt-0.5 text-brand" />
+              <span>
+                <span class="block text-base font-semibold text-ink">{t(r.title)}</span>
+                <span class="block mt-1 text-[14.5px] leading-[1.5] text-ink-soft">{t(r.body)}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,29 @@
+---
+import { useTranslations, type Lang } from '@/i18n/utils';
+import { blogHref, topicHref, type Topic } from '@/data/blog';
+
+// "All" plus a chip per topic that has posts. Each chip links to its topic page,
+// so filtering works without JavaScript; the current one is filled in.
+interface Props { lang: Lang; topics: Topic[]; current?: Topic; currentPage: number }
+const { lang, topics, current, currentPage } = Astro.props;
+const t = useTranslations(lang);
+---
+<nav aria-label={t('blog.filter')}>
+  <ul class="flex flex-wrap items-center gap-2">
+    {[undefined, ...topics].map((topic) => {
+      const on = topic === current;
+      return (
+        <li>
+          <a
+            href={topic ? topicHref(lang, topic) : blogHref(lang)}
+            aria-current={on ? (currentPage === 1 ? 'page' : 'true') : undefined}
+            class:list={[
+              'inline-flex items-center h-11 px-[18px] rounded-full border-[1.5px] text-[15px] font-semibold transition-colors',
+              on ? 'bg-forest border-forest text-white' : 'bg-white border-line text-forest hover:border-forest',
+            ]}
+          >{topic ? t(`blog.topic.${topic}`) : t('blog.all')}</a>
+        </li>
+      );
+    })}
+  </ul>
+</nav>
