@@ -1,38 +1,51 @@
 ---
+import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
-import PageHeader from '@/components/about/PageHeader.astro';
 import Breadcrumb from '@/components/Breadcrumb.astro';
 import { useTranslations, type Lang } from '@/i18n/utils';
 import { contactHref } from '@/data/contact';
 
-// Header of the template-based solution pages: breadcrumb, heading, intro, one or
-// two buttons and a wide photo. Text comes from <line>.header.*. By default the
-// first button opens the contact page with the line picked as the topic; the
-// second jumps down the page.
+// Top of the template-based solution pages. From 900px it's two equal halves: the
+// text on forest green and a photo running to the edge of the screen. On narrower
+// screens the photo goes under the text. Text comes from <line>.header.* and the
+// photo's description from <line>.media.alt. By default the first button opens the
+// contact page with the line picked as the topic; the second jumps down the page.
 interface Props {
   lang: Lang;
   line: 'fish' | 'snacks' | 'land';
+  /** Shown close to square, so crop it that way (the *_header.jpg photos are) */
+  image: ImageMetadata;
   /** Where the first button goes, like #order, instead of the contact page */
   primaryHref?: string;
   /** Where the second button goes, like #services. Without it there's one button */
   secondaryHref?: string;
-  image?: ImageMetadata;
-  /** CSS object-position for the photo */
-  imagePosition?: string;
 }
-const { lang, line, primaryHref, secondaryHref, image, imagePosition } = Astro.props;
+const { lang, line, image, primaryHref, secondaryHref } = Astro.props;
 const t = useTranslations(lang);
 ---
-<PageHeader
-  heading={t(`${line}.header.heading`)}
-  sub={t(`${line}.header.sub`)}
-  image={image}
-  imageAlt={image && t(`${line}.media.alt`)}
-  imagePosition={imagePosition}
->
-  <Breadcrumb slot="breadcrumb" lang={lang} current={t(`lines.${line}.t`)} />
-  <Fragment slot="actions">
-    <a href={primaryHref ?? contactHref(lang, line)} class="inline-flex items-center justify-center h-[52px] px-[26px] rounded-full bg-leaf text-soil text-base font-semibold hover:brightness-107 transition">{t(`${line}.header.cta1`)}</a>
-    {secondaryHref && <a href={secondaryHref} class="inline-flex items-center justify-center h-[52px] px-[26px] rounded-full border-[1.5px] border-white/70 text-white text-base font-semibold hover:bg-white/12 hover:border-white transition-colors">{t(`${line}.header.cta2`)}</a>}
-  </Fragment>
-</PageHeader>
+<header class="on-dark grid grid-cols-1 min-[900px]:grid-cols-2 min-[900px]:min-h-[clamp(560px,46vw,700px)] bg-forest text-white">
+  <!-- The left padding works out to the same edge as .wrapper, so the text lines up with the logo -->
+  <div class="flex flex-col justify-between gap-7 pt-10 pb-11 px-[clamp(20px,5vw,64px)] min-[900px]:gap-8 min-[900px]:pt-[clamp(40px,4vw,60px)] min-[900px]:pb-[clamp(44px,4.6vw,68px)] min-[900px]:pr-[clamp(28px,2.8vw,40px)] min-[900px]:pl-[max(clamp(20px,5vw,64px),calc(100%_-_596px))]">
+    <Breadcrumb lang={lang} current={t(`lines.${line}.t`)} />
+    <div>
+      <!-- The em width keeps the same line breaks at every size, in both languages -->
+      <h1 class="max-w-[7.8em] font-serif font-medium text-[clamp(44px,4.85vw,71px)] leading-[1.04] tracking-[-0.025em] text-white text-balance">{t(`${line}.header.heading`)}</h1>
+      <p class="mt-[clamp(18px,1.7vw,24px)] max-w-[450px] text-[clamp(17px,1.35vw,19px)] leading-[1.55] text-white/84 text-pretty">{t(`${line}.header.sub`)}</p>
+      <div class="mt-[clamp(26px,2.4vw,34px)] flex flex-wrap gap-3">
+        <a href={primaryHref ?? contactHref(lang, line)} class="inline-flex items-center justify-center h-[52px] px-[26px] rounded-full bg-leaf text-soil text-base font-semibold hover:brightness-107 transition">{t(`${line}.header.cta1`)}</a>
+        {secondaryHref && <a href={secondaryHref} class="inline-flex items-center justify-center h-[52px] px-[26px] rounded-full border-[1.5px] border-white/70 text-white text-base font-semibold hover:bg-white/12 hover:border-white transition-colors">{t(`${line}.header.cta2`)}</a>}
+      </div>
+    </div>
+  </div>
+  <div class="relative h-[clamp(280px,75vw,480px)] min-[900px]:h-auto">
+    <Image
+      src={image}
+      alt={t(`${line}.media.alt`)}
+      class="absolute inset-0 w-full h-full max-w-none object-cover"
+      loading="eager"
+      fetchpriority="high"
+      widths={[640, 960, 1440, 2048]}
+      sizes="(min-width: 1220px) 50vw, (min-width: 900px) 610px, 100vw"
+    />
+  </div>
+</header>
