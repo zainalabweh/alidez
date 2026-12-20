@@ -44,7 +44,6 @@ src/
 │   ├── es.json             The same keys in Spanish
 │   └── utils.ts            useTranslations() and prefix() helpers
 ├── data/
-│   ├── team.ts             Team members on the About page
 │   └── partners.ts         Partners on the About page and the home strip
 ├── assets/
 │   ├── brand/              Logo files for the nav and footer
@@ -76,9 +75,9 @@ When you add or change a key, update both files. A key missing from one language
 
 Every page exists twice: `src/pages/<page>.astro` in English and `src/pages/es/<page>.astro` in Spanish. Both are thin wrappers that set `lang` and render the same components. The two languages use the same English slugs, so the language switch only adds or removes `/es`.
 
-### Team, partners and contact email
+### Founder, partners and contact email
 
-- **Team:** edit `src/data/team.ts`. Set `photo` (an image imported from `src/assets`) to replace the placeholder icon, and `linkedin` to show a LinkedIn button.
+- **Founder:** the text is under `about.founder.*` in `en.json` and `es.json`. The photo and an optional LinkedIn button are set at the top of `src/components/about/FounderSection.astro`.
 - **Partners:** edit `src/data/partners.ts`. Each partner has a tier (`pilot`, `national` or `global`), and `featured` partners also appear in the home page strip. Set `logo` once a partner has agreed to their logo being used. The home strip is hidden in `src/pages/index.astro` and `src/pages/es/index.astro` until the logos arrive, and `PartnersStrip.astro` has a commented-out version that shows them.
 - **Contact email:** `CONTACT_EMAIL` in `src/config.ts`.
 
