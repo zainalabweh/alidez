@@ -1,5 +1,6 @@
 import type { ImageMetadata } from 'astro';
 import type { Lang } from '@/i18n/utils';
+import zainPhoto from '@/assets/photos/PXL_20261203_234733993_portrait.jpg';
 
 export interface TeamMember {
   id: string;
@@ -7,7 +8,7 @@ export interface TeamMember {
   role: Record<Lang, string>;
   summary: Record<Lang, string>;
   points: Record<Lang, string[]>;
-  photo?: ImageMetadata; // TODO: import from src/assets when portraits arrive
+  photo?: ImageMetadata; // Square crop. TODO: Xicoténcatl's, when it arrives
   linkedin?: string;
 }
 
@@ -15,6 +16,7 @@ export const team: TeamMember[] = [
   {
     id: 'zain-alabweh',
     name: 'Zain Alabweh',
+    photo: zainPhoto,
     role: { es: 'Fundadora y CEO', en: 'Founder & CEO' },
     summary: {
       en: 'Leads strategy, partnerships, fundraising and commercialization.',

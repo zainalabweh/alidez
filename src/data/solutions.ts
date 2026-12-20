@@ -1,7 +1,9 @@
 import type { ImageMetadata } from 'astro';
 import { prefix, type Lang } from '@/i18n/utils';
 import goatsImg from '@/assets/photos/Goats_Eating_Fresh_Cactus_0s.jpg';
-import landImg from '@/assets/photos/Nopal_Field_7.jpg';
+import fishImg from '@/assets/photos/IMG-20260806-WA0109.jpg';
+import snacksImg from '@/assets/photos/PXL_20261026_135348113.jpg';
+import landImg from '@/assets/photos/PXL_20261202_195856526.jpg';
 
 // The four solution lines, in the order the site shows them. The nav menu, the
 // home page, the footer and the 404 page all read this list. Names and
@@ -22,8 +24,8 @@ export interface Solution {
 
 export const solutions: Solution[] = [
   { id: 'animal', slug: 'animal-feed', icon: 'paw', tag: 'feed', image: goatsImg, ready: true },
-  { id: 'fish', slug: 'fish-feed', icon: 'fish', tag: 'feed', ready: true },
-  { id: 'snacks', slug: 'cactus-snacks', icon: 'utensils', tag: 'food', ready: true },
+  { id: 'fish', slug: 'fish-feed', icon: 'fish', tag: 'feed', image: fishImg, ready: true },
+  { id: 'snacks', slug: 'cactus-snacks', icon: 'utensils', tag: 'food', image: snacksImg, ready: true },
   { id: 'land', slug: 'land-restoration', icon: 'mountain', tag: 'land', image: landImg, ready: true },
 ];
 

@@ -5,7 +5,7 @@ import SolutionOverview from '@/components/solution-page/SolutionOverview.astro'
 import BenefitCards from '@/components/solution-page/BenefitCards.astro';
 import LandServices from '@/components/solution-page/LandServices.astro';
 import ContactCta from '@/components/ContactCta.astro';
-import headerImg from '@/assets/photos/Nopal_Field_7.jpg';
+import headerImg from '@/assets/photos/PXL_20261202_195856526.jpg';
 import { landBenefits } from '@/data/solutions';
 import { useTranslations } from '@/i18n/utils';
 
@@ -13,7 +13,7 @@ const lang = 'es' as const;
 const t = useTranslations(lang);
 ---
 <BaseLayout lang={lang} title={t('meta.land.title')} description={t('meta.land.desc')}>
-  <SolutionHeader lang={lang} line="land" secondaryHref="#services" image={headerImg} imagePosition="50% 45%" />
+  <SolutionHeader lang={lang} line="land" secondaryHref="#services" image={headerImg} imagePosition="50% 40%" />
   <SolutionOverview lang={lang} line="land" />
   <BenefitCards lang={lang} line="land" items={landBenefits} />
   <LandServices lang={lang} />
