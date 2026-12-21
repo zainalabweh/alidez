@@ -20,7 +20,7 @@ const form = 'order';
     <Field form={form} class="flex-[1_1_240px]" name="phone" type="tel" autocomplete="tel" label={t('form.phone')} optional={t('form.optional')} hint={t('form.phone.hint')} invalid={t('form.err.phone')} />
   </div>
   <div class="flex flex-wrap gap-x-4 gap-y-5">
-    <Field form={form} class="flex-[1_1_240px]" name="country" autocomplete="country-name" label={t('order.country')} empty={t('order.err.country')} />
+    <Field form={form} class="flex-[1_1_240px]" name="country" autocomplete="country-name" label={t('form.country')} empty={t('form.err.country')} />
     <Field form={form} class="flex-[1_1_240px]" name="city" autocomplete="address-level2" label={t('order.city')} empty={t('order.err.city')} />
   </div>
   <Field form={form} name="message" multiline maxLength={1000} label={t('order.message')} hint={t('order.message.hint')} empty={t('order.err.message.empty')} long={t('form.err.message.long')} />
