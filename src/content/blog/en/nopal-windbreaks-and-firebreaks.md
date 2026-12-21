@@ -11,9 +11,9 @@ draft: true
 
 Nopal isn't only a crop. Planted with a plan, it protects the land around it. That's the idea behind our [land restoration](/solutions/land-restoration/) work.
 
-## Rows that break the wind
+## Rows that block the wind
 
-Rows of nopal break the wind, protecting the crops, soil and animals behind them.
+Rows of nopal block the wind, protecting the crops, soil and animals behind them.
 
 ## Strips that slow fire
 
