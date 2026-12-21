@@ -1,52 +1,26 @@
 ---
-import KumiroForm from '@/components/form/KumiroForm.astro';
+import QuoteForm from '@/components/form/QuoteForm.astro';
 import Field from '@/components/form/Field.astro';
 import { useTranslations, type Lang } from '@/i18n/utils';
 
-// The Fish Feed quote request form, a self-contained block like the Cactus Snacks
-// order form. It sends to `endpoint` (QUOTE_FORM_ENDPOINT in src/config.ts);
-// KumiroForm checks, sends and shows what happened. The farm comes first, then
-// where it is, then who to answer. Kumiro keeps species, feed_per_month,
-// ponds_or_tanks and region under those names.
-// What the farm raises is a typed answer until Zain confirms which species the
-// feed is for; then it can become a list to pick from.
+// Fish Feed's quote request form: what the farm raises, how much feed it needs and
+// how many ponds or tanks it has, then the questions every quote form asks
+// (form/QuoteForm.astro). It sends to `endpoint` (FISH_QUOTE_FORM_ENDPOINT in
+// src/config.ts). What the farm raises is a typed answer until Zain confirms which
+// species the feed is for; then it can become a list to pick from.
 interface Props { lang: Lang; endpoint: string }
 const { lang, endpoint } = Astro.props;
 const t = useTranslations(lang);
 const form = 'quote';
-const row = 'flex flex-wrap gap-x-4 gap-y-5';
-const half = 'flex-[1_1_240px]';
-const sentRow = 'flex flex-wrap gap-x-5 gap-y-0.5 py-3 border-b border-line';
+const sent = [
+  { label: t('quote.success.species'), fields: 'species' },
+  { label: t('quote.success.feed'), fields: 'feed_per_month' },
+];
 ---
-<KumiroForm lang={lang} id={form} endpoint={endpoint} subject={t('fish.quote.subject')} text="quote">
+<QuoteForm lang={lang} endpoint={endpoint} subject={t('fish.quote.subject')} sent={sent}>
   <Field form={form} name="species" label={t('quote.species')} hint={t('quote.species.hint')} empty={t('quote.err.species')} />
-  <div class={row}>
-    <Field form={form} class={half} name="feed_per_month" label={t('quote.feed')} hint={t('quote.feed.hint')} empty={t('quote.err.feed')} />
-    <Field form={form} class={half} name="ponds_or_tanks" label={t('quote.ponds')} optional={t('form.optional')} hint={t('quote.ponds.hint')} />
+  <div class="flex flex-wrap gap-x-4 gap-y-5">
+    <Field form={form} class="flex-[1_1_240px]" name="feed_per_month" label={t('quote.feed')} hint={t('quote.feed.hint')} empty={t('quote.err.feed')} />
+    <Field form={form} class="flex-[1_1_240px]" name="ponds_or_tanks" label={t('quote.ponds')} optional={t('form.optional')} hint={t('quote.ponds.hint')} />
   </div>
-  <div class={row}>
-    <Field form={form} class={half} name="country" autocomplete="country-name" label={t('form.country')} empty={t('form.err.country')} />
-    <Field form={form} class={half} name="region" autocomplete="address-level1" label={t('quote.region')} empty={t('quote.err.region')} />
-  </div>
-  <Field form={form} name="name" autocomplete="name" label={t('form.name')} empty={t('form.err.name')} />
-  <div class={row}>
-    <Field form={form} class={half} name="email" type="email" autocomplete="email" label={t('form.email')} hint={t('form.email.hint')} empty={t('form.err.email.empty')} invalid={t('form.err.email.invalid')} />
-    <Field form={form} class={half} name="phone" type="tel" autocomplete="tel" label={t('form.phone')} optional={t('form.optional')} hint={t('form.phone.hint')} invalid={t('form.err.phone')} />
-  </div>
-  <Field form={form} name="message" multiline maxLength={1000} label={t('quote.message')} optional={t('form.optional')} hint={t('quote.message.hint')} long={t('form.err.message.long')} />
-
-  <dl slot="sent" class="mt-6 w-full border-t border-line text-[15.5px] leading-[1.5]">
-    <div class={sentRow}>
-      <dt class="flex-[0_0_140px] font-semibold text-ink">{t('quote.success.species')}</dt>
-      <dd data-sent="species" class="flex-[1_1_180px] min-w-0 text-ink-soft break-words"></dd>
-    </div>
-    <div class={sentRow}>
-      <dt class="flex-[0_0_140px] font-semibold text-ink">{t('quote.success.feed')}</dt>
-      <dd data-sent="feed_per_month" class="flex-[1_1_180px] min-w-0 text-ink-soft break-words"></dd>
-    </div>
-    <div class={sentRow}>
-      <dt class="flex-[0_0_140px] font-semibold text-ink">{t('quote.success.place')}</dt>
-      <dd data-sent="region country" class="flex-[1_1_180px] min-w-0 text-ink-soft break-words"></dd>
-    </div>
-  </dl>
-</KumiroForm>
+</QuoteForm>

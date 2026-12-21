@@ -1,0 +1,49 @@
+---
+import KumiroForm from '@/components/form/KumiroForm.astro';
+import Field from '@/components/form/Field.astro';
+import { useTranslations, type Lang } from '@/i18n/utils';
+
+// A feed line's quote request form, used by Animal Feed and Fish Feed. The line's
+// own questions about the farm come first (the default slot: Fields with
+// form="quote"), then where the farm is, who to answer and anything else. The sent
+// view repeats the answers named in `sent`, then where the farm is. Kumiro keeps
+// every field under its own name. Text the quote forms share is under quote.*;
+// KumiroForm checks, sends and shows what happened.
+interface Props {
+  lang: Lang;
+  /** The line's quote form in Kumiro, from src/config.ts */
+  endpoint: string;
+  /** The subject Kumiro's inbox shows */
+  subject: string;
+  /** What the sent view repeats before the farm's location: a label, and the fields whose values it shows */
+  sent: { label: string; fields: string }[];
+}
+const { lang, endpoint, subject, sent } = Astro.props;
+const t = useTranslations(lang);
+const form = 'quote';
+const row = 'flex flex-wrap gap-x-4 gap-y-5';
+const half = 'flex-[1_1_240px]';
+const rows = [...sent, { label: t('quote.success.place'), fields: 'region country' }];
+---
+<KumiroForm lang={lang} id={form} endpoint={endpoint} subject={subject} text="quote">
+  <slot />
+  <div class={row}>
+    <Field form={form} class={half} name="country" autocomplete="country-name" label={t('form.country')} empty={t('form.err.country')} />
+    <Field form={form} class={half} name="region" autocomplete="address-level1" label={t('quote.region')} empty={t('quote.err.region')} />
+  </div>
+  <Field form={form} name="name" autocomplete="name" label={t('form.name')} empty={t('form.err.name')} />
+  <div class={row}>
+    <Field form={form} class={half} name="email" type="email" autocomplete="email" label={t('form.email')} hint={t('form.email.hint')} empty={t('form.err.email.empty')} invalid={t('form.err.email.invalid')} />
+    <Field form={form} class={half} name="phone" type="tel" autocomplete="tel" label={t('form.phone')} optional={t('form.optional')} hint={t('form.phone.hint')} invalid={t('form.err.phone')} />
+  </div>
+  <Field form={form} name="message" multiline maxLength={1000} label={t('quote.message')} optional={t('form.optional')} hint={t('quote.message.hint')} long={t('form.err.message.long')} />
+
+  <dl slot="sent" class="mt-6 w-full border-t border-line text-[15.5px] leading-[1.5]">
+    {rows.map((r) => (
+      <div class="flex flex-wrap gap-x-5 gap-y-0.5 py-3 border-b border-line">
+        <dt class="flex-[0_0_140px] font-semibold text-ink">{r.label}</dt>
+        <dd data-sent={r.fields} class="flex-[1_1_180px] min-w-0 text-ink-soft break-words"></dd>
+      </div>
+    ))}
+  </dl>
+</KumiroForm>

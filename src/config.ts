@@ -23,7 +23,13 @@ export const CONTACT_FORM_ENDPOINT = 'https://forms.kumiro.app/f/f_xpt2qHRVQBGs'
 // Where the Fish Feed quote form sends requests: Alidez's "Fish feed quotes" form
 // in Kumiro. Like the others, it only accepts requests from the websites listed in
 // its own settings in Kumiro, and from localhost.
-export const QUOTE_FORM_ENDPOINT = 'https://forms.kumiro.app/f/f_HtjELpjVQh0F';
+export const FISH_QUOTE_FORM_ENDPOINT = 'https://forms.kumiro.app/f/f_HtjELpjVQh0F';
+
+// Where the Animal Feed quote form sends requests. Until Alidez has an animal feed
+// quote form of its own in Kumiro, they go to the contact form, where their subject
+// sets them apart. A form of its own also needs alidez.com and
+// sandbox.alidez.pages.dev on its list of websites in Kumiro.
+export const ANIMAL_QUOTE_FORM_ENDPOINT = CONTACT_FORM_ENDPOINT;
 
 export function mailto(subject?: string): string {
   return subject

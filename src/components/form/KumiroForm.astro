@@ -4,10 +4,10 @@ import { useTranslations, type Lang } from '@/i18n/utils';
 import { CONTACT_EMAIL, mailto } from '@/config';
 
 // A form that sends to Kumiro, where Alidez reads and answers its inquiries: the
-// Cactus Snacks order request, the Fish Feed quote request and the contact page's
-// form. The fields go in the default slot (form/Field.astro), and what the sent
-// view repeats back goes in the "sent" slot: an element with
-// data-sent="city country" shows those fields' values.
+// Cactus Snacks order request, the Animal Feed and Fish Feed quote requests
+// (form/QuoteForm.astro) and the contact page's form. The fields go in the default
+// slot (form/Field.astro), and what the sent view repeats back goes in the "sent"
+// slot: an element with data-sent="city country" shows those fields' values.
 // The form's own text comes from the i18n keys under `text`: <text>.title,
 // .submit, .note, .failed.* and .success.title, .body and .again.
 //

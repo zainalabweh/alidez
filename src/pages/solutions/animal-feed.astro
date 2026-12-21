@@ -8,6 +8,7 @@ import ProcessSteps from '@/components/solution/ProcessSteps.astro';
 import SpeciesCards from '@/components/SpeciesCards.astro';
 import BuiltForProducers from '@/components/solution/BuiltForProducers.astro';
 import Consulting from '@/components/solution/Consulting.astro';
+import QuoteRequest from '@/components/solution/QuoteRequest.astro';
 import ContactCta from '@/components/ContactCta.astro';
 import { useTranslations } from '@/i18n/utils';
 
@@ -23,5 +24,6 @@ const t = useTranslations(lang);
   <SpeciesCards lang={lang} class="border-t border-line" />
   <BuiltForProducers lang={lang} />
   <Consulting lang={lang} />
+  <QuoteRequest lang={lang} />
   <ContactCta lang={lang} bodyKey="sol.closing.body" topic="animal" />
 </BaseLayout>

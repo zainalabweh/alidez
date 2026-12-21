@@ -18,8 +18,8 @@ const t = useTranslations(lang);
 const form = 'contact';
 
 // A line's hint can link to the line's own request form, written {form} in its
-// text: the Cactus Snacks order request and the Fish Feed quote request
-const requestForms: Partial<Record<TopicId, string>> = { snacks: 'order', fish: 'quote' };
+// text: the Animal Feed and Fish Feed quote requests and the Cactus Snacks order request
+const requestForms: Partial<Record<TopicId, string>> = { animal: 'quote', fish: 'quote', snacks: 'order' };
 function formHref(id: TopicId): string | undefined {
   const line = readySolutions.find((s) => s.id === id);
   return line && requestForms[id] && `${solutionHref(line, lang)}#${requestForms[id]}`;

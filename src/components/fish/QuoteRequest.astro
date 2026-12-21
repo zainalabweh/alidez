@@ -1,7 +1,7 @@
 ---
 import RequestSection from '@/components/solution-page/RequestSection.astro';
 import QuoteRequestForm from '@/components/fish/QuoteRequestForm.astro';
-import { QUOTE_FORM_ENDPOINT } from '@/config';
+import { FISH_QUOTE_FORM_ENDPOINT } from '@/config';
 import type { Lang } from '@/i18n/utils';
 
 // Fish Feed quote request (#quote): what happens after a request, an email link,
@@ -11,5 +11,5 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 ---
 <RequestSection lang={lang} id="quote" text="fish.quote" steps={2}>
-  <QuoteRequestForm lang={lang} endpoint={QUOTE_FORM_ENDPOINT} />
+  <QuoteRequestForm lang={lang} endpoint={FISH_QUOTE_FORM_ENDPOINT} />
 </RequestSection>
