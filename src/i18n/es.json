@@ -1,7 +1,7 @@
 {
   "meta.home.title": "Alidez - Soluciones a base de nopal para alimento, comida y tierra",
   "meta.home.desc": "Alidez transforma el nopal en alimento para ganado y peces y en botanas, y lo planta para proteger y restaurar la tierra. Nacido en México.",
-  "meta.animal.title": "Alidez - El futuro del alimento animal comienza con el nopal",
+  "meta.animal.title": "Alidez - Lo nuestro es el nopal. Es nuestro héroe",
   "meta.animal.desc": "Alimento completo para ganado, resiliente al clima, hecho de nopal y producido localmente en México.",
   "meta.land.title": "Restauración de tierras - Alidez",
   "meta.land.desc": "Plantaciones de nopal que protegen y restauran la tierra: cortavientos, cortafuegos, captura de carbono y regeneración de suelos.",
@@ -48,9 +48,9 @@
   "lines.tag.land": "Tierra",
   "breadcrumb.label": "Ruta de navegación",
 
-  "hero.headline.pre": "El futuro del alimento animal comienza con el ",
-  "hero.headline.accent": "nopal",
-  "hero.subhead": "Transformamos tierras áridas en pasturas abundantes. Ofrecemos alimento para ganado resiliente al clima y altamente nutritivo que asegura el futuro de la ganadería.",
+  "hero.headline.pre": "Lo nuestro es el nopal.\nEs nuestro ",
+  "hero.headline.accent": "héroe",
+  "hero.subhead": "Transformamos tierras áridas en pasturas abundantes, alimentamos animales y peces, protegemos el suelo y elaboramos productos con valor agregado por el bien de la tierra y de su gente.",
   "hero.cta.quote": "Pide una cotización",
   "hero.cta.learn": "Conoce más",
   "hero.stat1.value": "18-24%",
@@ -78,11 +78,12 @@
   "home.solutions.heading": "Alimento, comida y tierra, de una sola planta",
   "home.solutions.sub": "Cada línea tiene su propia página, con los detalles y una forma directa de contactarnos.",
   "home.solutions.cta": "Explorar",
+  "home.solutions.here": "Estás aquí",
 
   "intro.label": "Introducción",
   "intro.heading": "Repensando la escasez de recursos",
-  "intro.body": "Reinventamos el alimento para ganado utilizando nopal resistente a la sequía y producido localmente. Nuestra fórmula propietaria transforma el nopal, una planta resistente del desierto, en un alimento completo para ganado diseñado para rivalizar con el alimento convencional, con disponibilidad todo el año a un precio más estable y competitivo.",
-  "intro.cta": "Pide una cotización",
+  "intro.body": "El nopal convierte los desiertos en oro verde. En Alidez aprovechamos el poder del nopal para frenar incendios, cortar el viento y devolverle la vida al suelo. Y al mismo tiempo, hacemos botanas deliciosas y alimento sostenible para animales y peces. Únete a nuestro culto al nopal.",
+  "intro.cta": "Encuentra tu solución",
   "intro.card.title": "Fotosíntesis CAM",
   "intro.card.body": "Intercambio nocturno de gases, mínima pérdida de agua",
 

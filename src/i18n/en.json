@@ -1,7 +1,7 @@
 {
   "meta.home.title": "Alidez - Cactus-based solutions for feed, food and land",
   "meta.home.desc": "Alidez turns nopal cactus into livestock feed, fish feed and snacks, and plants it to protect and restore land. Born in Mexico.",
-  "meta.animal.title": "Alidez - The Future of Animal Feed Begins with Cactus",
+  "meta.animal.title": "Alidez - We are all about cactus. It's our Hero",
   "meta.animal.desc": "Climate-resilient complete livestock feed made from nopal cactus, produced locally in Mexico.",
   "meta.land.title": "Land Restoration - Alidez",
   "meta.land.desc": "Nopal plantings that protect and restore land: windbreaks, firebreaks, carbon sequestration and soil regeneration.",
@@ -48,9 +48,9 @@
   "lines.tag.land": "Land",
   "breadcrumb.label": "Breadcrumb",
 
-  "hero.headline.pre": "The Future of Animal Feed Begins with ",
-  "hero.headline.accent": "Cactus",
-  "hero.subhead": "Transforming arid lands into abundant pastures. We provide climate-resilient, highly nutritious feed solutions that secure the future of livestock farming.",
+  "hero.headline.pre": "We are all about cactus.\nIt's our ",
+  "hero.headline.accent": "Hero",
+  "hero.subhead": "Transforming arid lands into abundant pastures, feeding animals & fish, protecting soil and making value-added products for the good of the land and its people.",
   "hero.cta.quote": "Ask for a quote",
   "hero.cta.learn": "Learn More",
   "hero.stat1.value": "18-24%",
@@ -78,11 +78,12 @@
   "home.solutions.heading": "Feed, food and land, from one plant",
   "home.solutions.sub": "Each line has its own page, with the details and a direct way to reach us.",
   "home.solutions.cta": "Explore",
+  "home.solutions.here": "You're here",
 
   "intro.label": "Introduction",
   "intro.heading": "Rethinking Resource Scarcity",
-  "intro.body": "We've reimagined livestock feed using drought-resilient, locally produced nopal cactus. Our proprietary formula transforms nopal cactus from a hardy desert plant into a complete livestock feed designed to rival conventional feed-while delivering year-round availability at a more stable, competitive price.",
-  "intro.cta": "Ask for a quote",
+  "intro.body": "Cactus turns deserts into green gold. At Alidez, we harness the power of nopal cactus to stop fires, block the wind and bring soil back to life. All while making delicious snacks and sustainable feed for animals and fish. Join our cactus cult.",
+  "intro.cta": "Find your solution",
   "intro.card.title": "CAM Photosynthesis",
   "intro.card.body": "Night gas exchange, minimal water loss",
 
