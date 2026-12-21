@@ -8,6 +8,7 @@
 
 @theme {
   --color-brand: #6B9E47;
+  --color-brand-dark: #497328; /* small green text: 5:1 on panel, cream and white */
   --color-forest: #2A4023;
   --color-amber: #E6AF2E;
   --color-cream: #FAF6F0;
@@ -100,7 +101,7 @@
 }
 
 /* Blog post body, from Markdown: serif section headings, leaf-ruled quotes and
-   brand-green list markers */
+   green list markers */
 @layer components {
   .prose {
     font-size: 18px;
@@ -136,7 +137,7 @@
   .prose ul { list-style: disc; padding-inline-start: 1.3em; }
   .prose ol { list-style: decimal; padding-inline-start: 1.3em; }
   .prose li + li { margin-top: 0.45em; }
-  .prose li::marker { color: var(--color-brand); }
+  .prose li::marker { color: var(--color-brand-dark); }
   .prose blockquote {
     padding-inline-start: 1.2em;
     border-inline-start: 3px solid var(--color-leaf);

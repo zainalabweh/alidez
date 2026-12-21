@@ -10,6 +10,6 @@ const t = useTranslations(lang);
 ---
 <p class:list={['flex flex-wrap items-center gap-x-2.5 gap-y-1.5', cls]}>
   {featured && <span class="inline-flex items-center h-[26px] px-2.5 rounded-full bg-amber/22 text-xs font-bold tracking-[0.1em] uppercase text-soil">{t('blog.featured')}</span>}
-  <span class="eyebrow text-brand">{t(`blog.topic.${post.data.topic}`)}</span>
+  <span class="eyebrow text-brand-dark">{t(`blog.topic.${post.data.topic}`)}</span>
   {post.data.draft && <span class="inline-flex items-center h-[22px] px-2 rounded-full border border-dashed border-ink-soft/60 text-[11px] font-bold tracking-[0.1em] uppercase text-ink-soft">{t('blog.draft')}</span>}
 </p>

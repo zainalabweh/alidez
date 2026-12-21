@@ -108,7 +108,7 @@ const langs = [
           <a
             href={l.href}
             aria-current={l.active ? 'page' : undefined}
-            class="flex items-center justify-between py-4 border-b border-line font-serif font-medium text-[26px] tracking-[-0.01em] text-ink hover:text-brand transition-colors"
+            class="flex items-center justify-between py-4 border-b border-line font-serif font-medium text-[26px] tracking-[-0.01em] text-ink hover:text-brand-dark transition-colors"
           >
             {l.label}
             {l.active && <span class="w-2 h-2 rounded-full bg-leaf" aria-hidden="true"></span>}
@@ -124,7 +124,7 @@ const langs = [
                 href={l.href}
                 lang={l.code}
                 aria-current={lang === l.code ? 'true' : undefined}
-                class:list={[lang === l.code ? 'text-forest' : 'text-ink-soft hover:text-brand transition-colors']}
+                class:list={[lang === l.code ? 'text-forest' : 'text-ink-soft hover:text-brand-dark transition-colors']}
               >{l.label}</a>
             </>
           ))}
