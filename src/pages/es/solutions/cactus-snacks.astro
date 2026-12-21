@@ -3,14 +3,15 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import SolutionHeader from '@/components/solution-page/SolutionHeader.astro';
 import OrderRequest from '@/components/snacks/OrderRequest.astro';
 import ContactCta from '@/components/ContactCta.astro';
-import headerImg from '@/assets/photos/PXL_20261026_135348113_header.jpg';
+import padImg from '@/assets/photos/PXL_20261026_233926876_pad.jpg';
+import padTopImg from '@/assets/photos/PXL_20261026_135348113_pad.jpg';
 import { useTranslations } from '@/i18n/utils';
 
 const lang = 'es' as const;
 const t = useTranslations(lang);
 ---
 <BaseLayout lang={lang} title={t('meta.snacks.title')} description={t('meta.snacks.desc')}>
-  <SolutionHeader lang={lang} line="snacks" image={headerImg} primaryHref="#order" />
+  <SolutionHeader lang={lang} line="snacks" image={padImg} imageTop={padTopImg} primaryHref="#order" />
   {/* The header shows nopal pads until there's a photo of the snacks. The design's
       overview, "At a glance" facts, key benefits and product cards wait on Zain:
       product names, flavours, pack sizes, ingredients, shelf life and where the
