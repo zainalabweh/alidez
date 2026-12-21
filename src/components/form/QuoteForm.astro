@@ -6,12 +6,13 @@ import { useTranslations, type Lang } from '@/i18n/utils';
 // A feed line's quote request form, used by Animal Feed and Fish Feed. The line's
 // own questions about the farm come first (the default slot: Fields with
 // form="quote"), then where the farm is, who to answer and anything else. The sent
-// view repeats the answers named in `sent`, then where the farm is. Kumiro keeps
-// every field under its own name. Text the quote forms share is under quote.*;
-// KumiroForm checks, sends and shows what happened.
+// view repeats the answers named in `sent`, then where the farm is. Every quote
+// form sends to the same form in Kumiro (QUOTE_FORM_ENDPOINT), which keeps every
+// field under its own name; each line's subject tells them apart. Text the quote
+// forms share is under quote.*; KumiroForm checks, sends and shows what happened.
 interface Props {
   lang: Lang;
-  /** The line's quote form in Kumiro, from src/config.ts */
+  /** Where requests go: QUOTE_FORM_ENDPOINT in src/config.ts */
   endpoint: string;
   /** The subject Kumiro's inbox shows */
   subject: string;

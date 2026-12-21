@@ -5,7 +5,7 @@ import { useTranslations, type Lang } from '@/i18n/utils';
 
 // Animal Feed's quote request form: which animals the farm raises, how many, and
 // how much feed it needs if it knows, then the questions every quote form asks
-// (form/QuoteForm.astro). It sends to `endpoint` (ANIMAL_QUOTE_FORM_ENDPOINT in
+// (form/QuoteForm.astro). It sends to `endpoint` (QUOTE_FORM_ENDPOINT in
 // src/config.ts). The hint names the species the page lists under "Species Supported".
 interface Props { lang: Lang; endpoint: string }
 const { lang, endpoint } = Astro.props;
