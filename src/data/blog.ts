@@ -1,5 +1,6 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import type { PaginateFunction } from 'astro';
+import { IS_PREVIEW } from '@/config';
 import { prefix, type Lang } from '@/i18n/utils';
 
 // Blog posts live in src/content/blog/<lang>/. Each language's blog lists only
@@ -15,11 +16,9 @@ export const topics: Topic[] = ['animal-feed', 'fish-feed', 'cactus-snacks', 'la
 
 const PAGE_SIZE = 9;
 
-// Posts marked draft: true show in `astro dev` and on Cloudflare preview builds
-// (any branch but main), so they can be reviewed before they go live. The
-// production build of main leaves them out.
-const branch: string | undefined = import.meta.env.CF_PAGES_BRANCH;
-export const showDrafts = import.meta.env.DEV || (!!branch && branch !== 'main');
+// Posts marked draft: true show only on previews (IS_PREVIEW in src/config.ts), so
+// they can be reviewed before they go live. The production build leaves them out.
+export const showDrafts = IS_PREVIEW;
 
 export const otherLang = (lang: Lang): Lang => (lang === 'en' ? 'es' : 'en');
 export const postLang = (post: Post) => post.id.split('/')[0] as Lang;

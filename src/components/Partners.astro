@@ -1,11 +1,13 @@
 ---
 import { Image } from 'astro:assets';
 import Eyebrow from '@/components/Eyebrow.astro';
-import { partnersByTier, type PartnerTier } from '@/data/partners';
+import { anyLogoShown, partnersByTier, shownLogo, type PartnerTier } from '@/data/partners';
 import { useTranslations, type Lang } from '@/i18n/utils';
 
-// Partners on the home page, one tile each, grouped by tier. A tile shows the
-// partner's logo above the name once partners.ts has one.
+// Partners on the home page, one tile each, grouped by tier. Once any logo shows
+// (shownLogo in partners.ts), every tile gets a box above the name, with the
+// partner's logo or its short name, so the rows line up. Those taller tiles go two
+// to a row on phones.
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useTranslations(lang);
@@ -15,6 +17,9 @@ const tiers: { id: PartnerTier; key: string }[] = [
   { id: 'national', key: 'about.partners.tier.national' },
   { id: 'global', key: 'about.partners.tier.global' },
 ];
+const columns = anyLogoShown
+  ? 'grid-cols-[repeat(auto-fill,minmax(min(100%,145px),1fr))] sm:grid-cols-[repeat(auto-fill,minmax(200px,1fr))]'
+  : 'grid-cols-[repeat(auto-fill,minmax(min(100%,200px),1fr))]';
 ---
 <section id="partners" class="scroll-mt-[76px]">
   <div class="wrapper section-y">
@@ -30,17 +35,23 @@ const tiers: { id: PartnerTier; key: string }[] = [
       {tiers.map((tier) => (
         <div class="grid md:grid-cols-[200px_1fr] gap-x-[clamp(24px,3vw,40px)]">
           <h3 class="pt-4 border-t-2 border-forest eyebrow text-forest">{t(tier.key)}</h3>
-          <ul class="pt-4 md:border-t border-line grid grid-cols-[repeat(auto-fill,minmax(min(100%,200px),1fr))] gap-3">
-            {partnersByTier(tier.id).map((p) => (
+          <ul class:list={['pt-4 md:border-t border-line grid', columns, 'gap-3']}>
+            {partnersByTier(tier.id).map((p) => {
+              const logo = shownLogo(p);
+              return (
               <li class="flex flex-col gap-3 p-3.5 bg-white border border-line rounded-2xl">
-                {p.logo && (
-                  <div class="h-14 flex items-center justify-center rounded-[10px] border border-line p-1.5">
-                    <Image src={p.logo} alt="" class="max-w-full max-h-full w-auto h-auto object-contain" widths={[160, 320]} sizes="160px" />
+                {logo && (
+                  <div class="h-24 flex items-center justify-center rounded-[10px] border border-line p-3">
+                    <Image src={logo} alt="" class="max-w-full max-h-full w-auto h-auto object-contain" widths={[160, 320]} sizes="160px" />
                   </div>
+                )}
+                {!logo && anyLogoShown && (
+                  <div class="h-24 flex items-center justify-center rounded-[10px] border border-line bg-panel p-3 text-center text-[17px] leading-[1.25] font-semibold text-ink-soft" aria-hidden="true">{p.short[lang]}</div>
                 )}
                 <p class="text-[14.5px] leading-[1.4] font-medium text-ink">{p.label[lang]}</p>
               </li>
-            ))}
+              );
+            })}
           </ul>
         </div>
       ))}

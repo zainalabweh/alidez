@@ -1,5 +1,11 @@
 export const CONTACT_EMAIL = 'hola@alidez.com';
 
+// True in `astro dev` and on Cloudflare preview builds (any branch but main), false
+// on alidez.com. Blog drafts and partner logos still waiting for an OK show only
+// when it's true, so they can be reviewed before they go live.
+const branch: string | undefined = import.meta.env.CF_PAGES_BRANCH;
+export const IS_PREVIEW = import.meta.env.DEV || (!!branch && branch !== 'main');
+
 // Where the newsletter forms send sign-ups. Empty until a newsletter service is
 // chosen; until then a sign-up ends in the "Something went wrong" message.
 export const NEWSLETTER_ENDPOINT = '';
