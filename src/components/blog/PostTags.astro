@@ -1,0 +1,15 @@
+---
+import { useTranslations, type Lang } from '@/i18n/utils';
+import type { Post } from '@/data/blog';
+
+// The line above a post's title: "Featured" (on the big card), the topic, and
+// "Draft" while the post is a draft (only seen on previews).
+interface Props { post: Post; lang: Lang; featured?: boolean; class?: string }
+const { post, lang, featured = false, class: cls } = Astro.props;
+const t = useTranslations(lang);
+---
+<p class:list={['flex flex-wrap items-center gap-x-2.5 gap-y-1.5', cls]}>
+  {featured && <span class="inline-flex items-center h-[26px] px-2.5 rounded-full bg-amber/22 text-xs font-bold tracking-[0.1em] uppercase text-soil">{t('blog.featured')}</span>}
+  <span class="eyebrow text-brand-dark">{t(`blog.topic.${post.data.topic}`)}</span>
+  {post.data.draft && <span class="inline-flex items-center h-[22px] px-2 rounded-full border border-dashed border-ink-soft/60 text-[11px] font-bold tracking-[0.1em] uppercase text-ink-soft">{t('blog.draft')}</span>}
+</p>

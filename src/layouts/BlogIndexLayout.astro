@@ -1,0 +1,74 @@
+---
+import type { Page } from 'astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/about/PageHeader.astro';
+import TopicFilter from '@/components/blog/TopicFilter.astro';
+import FeaturedPost from '@/components/blog/FeaturedPost.astro';
+import PostCard from '@/components/blog/PostCard.astro';
+import NewsletterSection from '@/components/NewsletterSection.astro';
+import Icon from '@/components/Icon.astro';
+import { useTranslations, type Lang } from '@/i18n/utils';
+import { blogHref, otherLang, type Post, type Topic } from '@/data/blog';
+
+// The blog's list pages: /blog, its older pages (/blog/2, …) and the topic pages
+// (/blog/topic/<topic>). Page 1 starts with the featured post's big card; the
+// other posts are cards, nine to a page. A language with no posts yet gets an
+// empty state instead.
+interface Props {
+  lang: Lang;
+  page: Page<Post>;
+  featured?: Post;
+  topic?: Topic;
+  /** Topics that have posts */
+  topics: Topic[];
+  otherHasPosts: boolean;
+}
+const { lang, page, featured, topic, topics, otherHasPosts } = Astro.props;
+const t = useTranslations(lang);
+const first = page.currentPage === 1;
+const empty = !featured && page.total === 0;
+const pageOf = t('blog.pageOf').replace('{n}', String(page.currentPage)).replace('{total}', String(page.lastPage));
+const title = [topic && t(`blog.topic.${topic}`), t('blog.label'), !first && pageOf, 'Alidez'].filter(Boolean).join(' - ');
+// The other language's first blog page exists whenever this one does; its older
+// and topic pages may not. Pages are paired for search engines (hreflang) only
+// when both blogs have posts.
+const altPath = topic || !first || empty || !otherHasPosts ? blogHref(otherLang(lang)) : undefined;
+const button = 'inline-flex items-center gap-2 h-12 px-[22px] rounded-full border-[1.5px] border-line text-forest text-[15.5px] font-semibold hover:border-forest transition-colors';
+---
+<BaseLayout lang={lang} title={title} description={t('meta.blog.desc')} noindex={empty} altPath={altPath}>
+  <PageHeader label={t('blog.label')} heading={t('blog.heading')} sub={t('blog.sub')} />
+
+  <section aria-label={t('blog.posts')}>
+    <div class="wrapper pt-[clamp(32px,4vw,48px)] pb-[clamp(80px,10vw,128px)]">
+      {topics.length > 1 && <TopicFilter lang={lang} topics={topics} current={topic} currentPage={page.currentPage} />}
+
+      {featured && first && <FeaturedPost post={featured} lang={lang} class="mt-[clamp(24px,3vw,36px)]" />}
+
+      {page.data.length > 0 && (
+        <ul class="mt-[clamp(20px,2.4vw,32px)] grid grid-cols-[repeat(auto-fill,minmax(min(100%,300px),1fr))] gap-[clamp(16px,2vw,24px)]">
+          {page.data.map((post) => <PostCard post={post} lang={lang} />)}
+        </ul>
+      )}
+
+      {page.lastPage > 1 && (
+        <nav aria-label={t('blog.pages')} class="mt-[clamp(36px,4vw,48px)] pt-6 border-t border-line flex flex-wrap items-center justify-between gap-4">
+          <p class="text-[15px] text-ink-soft">{pageOf}</p>
+          <div class="flex flex-wrap gap-3">
+            {page.url.prev && <a href={page.url.prev} class={button}><Icon name="arrowLeft" class="w-[18px] h-[18px]" />{t('blog.newer')}</a>}
+            {page.url.next && <a href={page.url.next} class={button}>{t('blog.older')}<Icon name="arrowRight" class="w-[18px] h-[18px]" /></a>}
+          </div>
+        </nav>
+      )}
+
+      {empty && (
+        <div class="mt-[clamp(24px,3vw,36px)] px-6 py-[clamp(40px,6vw,72px)] border border-dashed border-[#c9d0c2] rounded-2xl flex flex-col items-center text-center">
+          <h2 class="font-serif font-medium text-[28px] leading-[1.2] text-ink">{t('blog.empty.title')}</h2>
+          <p class="mt-2 max-w-[440px] text-base leading-[1.55] text-ink-soft">{t('blog.empty.body')}</p>
+          {otherHasPosts && <a href={blogHref(otherLang(lang))} hreflang={otherLang(lang)} class:list={[button, 'mt-5']}>{t('blog.empty.other')}</a>}
+        </div>
+      )}
+    </div>
+  </section>
+
+  <NewsletterSection lang={lang} />
+</BaseLayout>

@@ -8,6 +8,7 @@
 
 @theme {
   --color-brand: #6B9E47;
+  --color-brand-dark: #497328; /* small green text: 5:1 on panel, cream and white */
   --color-forest: #2A4023;
   --color-amber: #E6AF2E;
   --color-cream: #FAF6F0;
@@ -17,6 +18,9 @@
   --color-ink-soft: #42493b;
   --color-line: #E2E8DE;
   --color-panel: #f7f3ed;
+  --color-error: #9F2D20; /* form errors: 4.5:1 on cream and white */
+  --color-error-on-dark: #F4A99D; /* form errors on soil: 9:1 */
+  --color-field: #87927e; /* input borders: 3:1 on white */
 
   --font-sans: "Hanken Grotesk", system-ui, sans-serif;
   --font-serif: "Playfair Display", serif;
@@ -25,6 +29,19 @@
 ::selection {
   background-color: var(--color-leaf);
   color: var(--color-soil);
+}
+
+/* Keyboard focus: a 2px outline with a 3px gap, leaf green on dark sections, and
+   forest again on a light card inside one, like the contact form */
+:where(a, button, input, select, textarea, summary):focus-visible {
+  outline: 2px solid var(--color-forest);
+  outline-offset: 3px;
+}
+.on-dark :where(a, button, input, select, textarea, summary):focus-visible {
+  outline-color: var(--color-leaf);
+}
+.on-light :where(a, button, input, select, textarea, summary):focus-visible {
+  outline-color: var(--color-forest);
 }
 
 /* Page container: 1320px wide with gutters that grow with the viewport */
@@ -81,4 +98,54 @@
   font-size: clamp(17px, 1.45vw, 19px);
   line-height: 1.6;
   text-wrap: pretty;
+}
+
+/* Blog post body, from Markdown: serif section headings, leaf-ruled quotes and
+   green list markers */
+@layer components {
+  .prose {
+    font-size: 18px;
+    line-height: 1.7;
+    color: var(--color-ink);
+  }
+  .prose > * + * { margin-top: 1.2em; }
+  .prose h2 {
+    margin-top: 1.9em;
+    font-family: var(--font-serif);
+    font-weight: 500;
+    font-size: clamp(26px, 2.6vw, 34px);
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  .prose h3 {
+    margin-top: 1.7em;
+    font-size: 20px;
+    line-height: 1.35;
+    font-weight: 600;
+  }
+  .prose :is(h2, h3) + * { margin-top: 0.6em; }
+  .prose a {
+    color: var(--color-forest);
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-color: color-mix(in oklab, var(--color-brand) 60%, transparent);
+    text-underline-offset: 4px;
+  }
+  .prose a:hover { text-decoration-color: var(--color-forest); }
+  .prose strong { font-weight: 600; }
+  .prose ul { list-style: disc; padding-inline-start: 1.3em; }
+  .prose ol { list-style: decimal; padding-inline-start: 1.3em; }
+  .prose li + li { margin-top: 0.45em; }
+  .prose li::marker { color: var(--color-brand-dark); }
+  .prose blockquote {
+    padding-inline-start: 1.2em;
+    border-inline-start: 3px solid var(--color-leaf);
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 22px;
+    line-height: 1.45;
+  }
+  .prose img { width: 100%; height: auto; border-radius: 16px; }
+  .prose hr { margin-block: 2.4em; border-top: 1px solid var(--color-line); }
 }

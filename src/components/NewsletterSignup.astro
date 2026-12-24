@@ -1,0 +1,178 @@
+---
+import Icon from '@/components/Icon.astro';
+import { useTranslations, type Lang } from '@/i18n/utils';
+import { NEWSLETTER_ENDPOINT } from '@/config';
+
+// Newsletter sign-up form and its states: a message under the field, a
+// "Subscribing…" button while sending, and a thank-you that replaces the form.
+// variant="section" is the large form in the Home section; variant="compact" is
+// the footer's, on the dark background. The address is checked when sent, not
+// while typing, and an error clears as soon as the address is fixed.
+interface Props {
+  lang: Lang;
+  variant: 'section' | 'compact';
+  /** Id of the text that names the form, like the footer's "Newsletter" label */
+  labelledby?: string;
+  class?: string;
+}
+const { lang, variant, labelledby, class: cls } = Astro.props;
+const t = useTranslations(lang);
+const compact = variant === 'compact';
+const id = compact ? 'footer-newsletter' : 'newsletter-form';
+const messages = {
+  empty: t('newsletter.error.empty'),
+  invalid: t('newsletter.error.invalid'),
+  failed: t('newsletter.error.failed'),
+};
+---
+<div data-newsletter data-endpoint={NEWSLETTER_ENDPOINT || undefined} data-messages={JSON.stringify(messages)} class={cls}>
+  <form method="post" novalidate aria-labelledby={labelledby}>
+    <!-- The page's language, so Spanish and English readers can get their own emails -->
+    <input type="hidden" name="lang" value={lang} />
+    <label for={`${id}-email`} class={compact ? 'sr-only' : 'block text-[15px] leading-[1.4] font-semibold text-ink'}>{t('newsletter.email')}</label>
+    <div class:list={['flex', compact ? 'gap-2' : 'mt-2 flex-wrap gap-2.5']}>
+      <input
+        id={`${id}-email`}
+        type="email"
+        name="email"
+        autocomplete="email"
+        spellcheck="false"
+        placeholder={t('newsletter.placeholder')}
+        aria-describedby={compact ? `${id}-msg` : `${id}-msg ${id}-hint`}
+        class:list={[
+          'min-w-0 rounded-full border bg-white text-ink placeholder:text-ink-soft/75 transition-[border-color,box-shadow]',
+          compact
+            ? 'flex-[1_1_auto] h-12 px-5 text-[15px] border-white aria-[invalid=true]:border-error-on-dark aria-[invalid=true]:shadow-[0_0_0_1px_var(--color-error-on-dark)]'
+            : 'flex-[999_1_260px] h-14 px-[22px] text-base border-field hover:border-ink-soft aria-[invalid=true]:border-error aria-[invalid=true]:shadow-[0_0_0_1px_var(--color-error)]',
+        ]}
+      />
+      <button type="submit" class:list={[
+        'inline-flex items-center justify-center rounded-full font-semibold transition aria-disabled:opacity-75 aria-disabled:cursor-wait',
+        compact
+          ? 'flex-none h-12 px-[22px] bg-leaf text-soil text-[15px] hover:brightness-107'
+          : 'flex-[1_0_auto] h-14 px-7 bg-forest text-white text-[17px] hover:bg-soil',
+      ]}>
+        <span data-idle>{t('newsletter.submit')}</span>
+        <span data-busy hidden class="inline-flex items-center gap-2.5"><span class="w-4 h-4 rounded-full border-2 border-current/35 border-t-current animate-spin motion-reduce:animate-none" aria-hidden="true"></span>{t('newsletter.sending')}</span>
+      </button>
+    </div>
+    <div id={`${id}-msg`} aria-live="polite">
+      <p data-error hidden class:list={['flex items-start gap-1.5 text-sm leading-[1.4] font-medium', compact ? 'mt-2.5 text-error-on-dark' : 'mt-3 text-error']}>
+        <Icon name="alert" class="flex-none w-4 h-4 mt-px" /><span data-error-text></span>
+      </p>
+    </div>
+    {!compact && <p id={`${id}-hint`} class="mt-3 text-sm leading-[1.5] text-ink-soft">{t('newsletter.hint')}</p>}
+
+    <!-- Spam trap: people never see or fill it, so a value here means a bot -->
+    <div class="sr-only" aria-hidden="true">
+      <label for={`${id}-gotcha`}>Leave this empty</label>
+      <input id={`${id}-gotcha`} type="text" name="_gotcha" tabindex="-1" autocomplete="off" />
+    </div>
+  </form>
+
+  {compact ? (
+    <div data-success hidden role="status" tabindex="-1" class="flex items-start gap-3 px-[18px] py-3.5 rounded-[14px] bg-leaf/12 border border-leaf/42">
+      <Icon name="check" class="flex-none w-5 h-5 mt-px text-leaf" />
+      <p class="text-[15px] leading-[1.5] text-white">{t('footer.newsletter.success')}</p>
+    </div>
+  ) : (
+    <div data-success hidden role="status" tabindex="-1" class="flex items-start gap-4 px-[26px] py-6 rounded-2xl bg-white border border-brand/45">
+      <span class="flex-none w-10 h-10 rounded-full bg-brand/14 text-forest flex items-center justify-center" aria-hidden="true"><Icon name="check" class="w-5 h-5" /></span>
+      <div>
+        <p class="heading-item text-ink">{t('newsletter.success.title')}</p>
+        <p class="mt-1.5 text-base leading-[1.55] text-ink-soft">{t('newsletter.success.body')}</p>
+      </div>
+    </div>
+  )}
+</div>
+
+<script>
+  // Runs every newsletter form on the page: the Home section's and the footer's.
+  const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-newsletter]')) {
+    const msg: Record<string, string> = JSON.parse(root.dataset.messages ?? '{}');
+    const form = root.querySelector('form')!;
+    const input = form.elements.namedItem('email') as HTMLInputElement;
+    const error = root.querySelector<HTMLElement>('[data-error]')!;
+    const errorText = error.querySelector('[data-error-text]')!;
+    const button = form.querySelector<HTMLButtonElement>('[type=submit]')!;
+    const success = root.querySelector<HTMLElement>('[data-success]')!;
+    let sending = false;
+    let message = ''; // the message under the field, shown or about to be
+    let showTimer = 0;
+
+    function problem(): string {
+      const v = input.value.trim();
+      return !v ? msg.empty : EMAIL.test(v) ? '' : msg.invalid;
+    }
+
+    // Show a message under the field, or clear it with ''. The old one is
+    // cleared first, and the new one follows a moment later, so screen readers
+    // announce it again even when it's the same text.
+    function say(text: string, invalid = false) {
+      clearTimeout(showTimer);
+      message = text;
+      error.hidden = true;
+      errorText.textContent = '';
+      if (invalid) input.setAttribute('aria-invalid', 'true');
+      else input.removeAttribute('aria-invalid');
+      if (text) showTimer = window.setTimeout(() => {
+        errorText.textContent = text;
+        error.hidden = false;
+      }, 50);
+    }
+
+    function setSending(on: boolean) {
+      sending = on;
+      if (on) button.setAttribute('aria-disabled', 'true');
+      else button.removeAttribute('aria-disabled');
+      button.querySelector<HTMLElement>('[data-idle]')!.hidden = on;
+      button.querySelector<HTMLElement>('[data-busy]')!.hidden = !on;
+    }
+
+    // With no endpoint yet, the sign-up counts as failed
+    async function send(): Promise<boolean> {
+      const endpoint = root.dataset.endpoint;
+      if (!endpoint) return false;
+      try {
+        const res = await fetch(endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+        return res.ok;
+      } catch {
+        return false;
+      }
+    }
+
+    function showSuccess() {
+      form.hidden = true;
+      success.hidden = false;
+      success.focus();
+    }
+
+    // A "couldn't send" message clears on any edit; an address error once it's fixed
+    input.addEventListener('input', () => {
+      if (message && (input.getAttribute('aria-invalid') !== 'true' || !problem())) say('');
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (sending) return;
+      const text = problem();
+      if (text) {
+        say(text, true);
+        input.focus();
+        return;
+      }
+      say('');
+      if ((form.elements.namedItem('_gotcha') as HTMLInputElement).value) {
+        showSuccess();
+        return;
+      }
+      setSending(true);
+      const sent = await send();
+      setSending(false);
+      if (sent) showSuccess();
+      else say(msg.failed);
+    });
+  }
+</script>

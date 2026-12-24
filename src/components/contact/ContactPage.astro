@@ -1,0 +1,28 @@
+---
+import Eyebrow from '@/components/Eyebrow.astro';
+import ContactForm from '@/components/contact/ContactForm.astro';
+import { useTranslations, type Lang } from '@/i18n/utils';
+import { CONTACT_EMAIL, mailto } from '@/config';
+
+// The contact page: a short intro with the email address, and the contact form.
+// Every Contact link and button on the site comes here. On wide screens the intro
+// sits beside the form and stays in view while the form scrolls; on narrower ones
+// it comes first.
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const [emailBefore, emailAfter] = t('contact.email').split('{email}');
+---
+<div class="wrapper pt-[clamp(48px,7vw,104px)] pb-[clamp(80px,10vw,136px)] grid items-start gap-x-[clamp(48px,6vw,96px)] gap-y-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+  <div class="max-w-[560px] lg:sticky lg:top-[124px]">
+    <Eyebrow label={t('nav.contact')} />
+    <h1 class="mt-[22px] font-serif font-medium text-[clamp(44px,5.4vw,72px)] leading-[1.04] tracking-[-0.022em] text-ink text-balance">{t('contact.page.heading')}</h1>
+    <p class="mt-[clamp(18px,2vw,24px)] lead text-ink-soft text-pretty">{t('contact.page.body')}</p>
+    <p class="mt-6 text-[15.5px] leading-[1.5] text-ink-soft">
+      {emailBefore}<a href={mailto(t('contact.subject'))} class="font-semibold text-forest underline underline-offset-4">{CONTACT_EMAIL}</a>{emailAfter}
+    </p>
+  </div>
+  <div class="min-w-0 max-w-[720px]">
+    <ContactForm lang={lang} />
+  </div>
+</div>

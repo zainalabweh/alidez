@@ -1,0 +1,11 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ContactPage from '@/components/contact/ContactPage.astro';
+import { useTranslations } from '@/i18n/utils';
+
+const lang = 'es' as const;
+const t = useTranslations(lang);
+---
+<BaseLayout lang={lang} title={t('meta.contact.title')} description={t('meta.contact.desc')}>
+  <ContactPage lang={lang} />
+</BaseLayout>

@@ -1,0 +1,25 @@
+---
+import QuoteForm from '@/components/form/QuoteForm.astro';
+import Field from '@/components/form/Field.astro';
+import { useTranslations, type Lang } from '@/i18n/utils';
+
+// Animal Feed's quote request form: which animals the farm raises, how many, and
+// how much feed it needs if it knows, then the questions every quote form asks
+// (form/QuoteForm.astro). It sends to `endpoint` (QUOTE_FORM_ENDPOINT in
+// src/config.ts). The hint names the species the page lists under "Species Supported".
+interface Props { lang: Lang; endpoint: string }
+const { lang, endpoint } = Astro.props;
+const t = useTranslations(lang);
+const form = 'quote';
+const sent = [
+  { label: t('quote.success.animals'), fields: 'animals' },
+  { label: t('quote.success.herd'), fields: 'herd_size' },
+];
+---
+<QuoteForm lang={lang} endpoint={endpoint} subject={t('animal.quote.subject')} sent={sent}>
+  <Field form={form} name="animals" label={t('quote.animals')} hint={t('quote.animals.hint')} empty={t('quote.err.animals')} />
+  <div class="flex flex-wrap gap-x-4 gap-y-5">
+    <Field form={form} class="flex-[1_1_240px]" name="herd_size" label={t('quote.herd')} hint={t('quote.herd.hint')} empty={t('quote.err.herd')} />
+    <Field form={form} class="flex-[1_1_240px]" name="feed_per_month" label={t('quote.feed')} optional={t('form.optional')} hint={t('quote.feed.hint')} />
+  </div>
+</QuoteForm>

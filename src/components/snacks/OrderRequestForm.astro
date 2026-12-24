@@ -1,0 +1,38 @@
+---
+import KumiroForm from '@/components/form/KumiroForm.astro';
+import Field from '@/components/form/Field.astro';
+import { useTranslations, type Lang } from '@/i18n/utils';
+
+// The order request form, a self-contained block so a form from another tool can
+// replace it without changing the section around it. It sends to `endpoint`, the
+// order form in Kumiro (see ORDER_FORM_ENDPOINT in src/config.ts); KumiroForm
+// checks, sends and shows what happened.
+// The design's product and quantity fields wait on Zain confirming the products.
+interface Props { lang: Lang; endpoint: string }
+const { lang, endpoint } = Astro.props;
+const t = useTranslations(lang);
+const form = 'order';
+---
+<KumiroForm lang={lang} id={form} endpoint={endpoint} subject={t('snacks.order.subject')} text="order">
+  <Field form={form} name="name" autocomplete="name" label={t('form.name')} empty={t('form.err.name')} />
+  <div class="flex flex-wrap gap-x-4 gap-y-5">
+    <Field form={form} class="flex-[1_1_240px]" name="email" type="email" autocomplete="email" label={t('form.email')} hint={t('form.email.hint')} empty={t('form.err.email.empty')} invalid={t('form.err.email.invalid')} />
+    <Field form={form} class="flex-[1_1_240px]" name="phone" type="tel" autocomplete="tel" label={t('form.phone')} optional={t('form.optional')} hint={t('form.phone.hint')} invalid={t('form.err.phone')} />
+  </div>
+  <div class="flex flex-wrap gap-x-4 gap-y-5">
+    <Field form={form} class="flex-[1_1_240px]" name="country" autocomplete="country-name" label={t('form.country')} empty={t('form.err.country')} />
+    <Field form={form} class="flex-[1_1_240px]" name="city" autocomplete="address-level2" label={t('order.city')} empty={t('order.err.city')} />
+  </div>
+  <Field form={form} name="message" multiline maxLength={1000} label={t('order.message')} hint={t('order.message.hint')} empty={t('order.err.message.empty')} long={t('form.err.message.long')} />
+
+  <dl slot="sent" class="mt-6 w-full border-t border-line text-[15.5px] leading-[1.5]">
+    <div class="flex flex-wrap gap-x-5 gap-y-0.5 py-3 border-b border-line">
+      <dt class="flex-[0_0_120px] font-semibold text-ink">{t('order.success.request')}</dt>
+      <dd data-sent="message" class="flex-[1_1_180px] min-w-0 text-ink-soft whitespace-pre-line break-words"></dd>
+    </div>
+    <div class="flex flex-wrap gap-x-5 gap-y-0.5 py-3 border-b border-line">
+      <dt class="flex-[0_0_120px] font-semibold text-ink">{t('order.success.place')}</dt>
+      <dd data-sent="city country" class="flex-[1_1_180px] min-w-0 text-ink-soft"></dd>
+    </div>
+  </dl>
+</KumiroForm>

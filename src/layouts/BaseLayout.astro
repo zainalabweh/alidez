@@ -2,15 +2,27 @@
 import '@/styles/global.css';
 import Nav from '@/components/Nav.astro';
 import Footer from '@/components/Footer.astro';
-import type { Lang } from '@/i18n/utils';
+import { type Lang } from '@/i18n/utils';
 
-interface Props { lang: Lang; title: string; description: string; noindex?: boolean }
-const { lang, title, description, noindex = false } = Astro.props;
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  noindex?: boolean;
+  /** Where the language switch goes when the other language has no version of
+      this page, like a blog post with no translation. Leaves out the hreflang links. */
+  altPath?: string;
+  /** The not-found pages. They show at whatever address was missing, so they have
+      no address of their own: the language switch goes to each language's Home,
+      and the head leaves out the canonical and hreflang links. */
+  notFound?: boolean;
+}
+const { lang, title, description, noindex = false, altPath, notFound = false } = Astro.props;
 
-// English slugs everywhere, so the counterpart path is just add/remove /es
+// English slugs everywhere, so the counterpart path is usually just add/remove /es
 const path = Astro.url.pathname;
-const enPath = path.replace(/^\/es(\/|$)/, '/') || '/';
-const esPath = /^\/es(\/|$)/.test(path) ? path : (path === '/' ? '/es/' : `/es${path}`);
+const enPath = notFound ? '/' : lang === 'es' && altPath ? altPath : (path.replace(/^\/es(\/|$)/, '/') || '/');
+const esPath = notFound ? '/es/' : lang === 'en' && altPath ? altPath : (/^\/es(\/|$)/.test(path) ? path : (path === '/' ? '/es/' : `/es${path}`));
 const site = Astro.site;
 ---
 <!DOCTYPE html>
@@ -21,10 +33,14 @@ const site = Astro.site;
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex" />}
-    <link rel="canonical" href={new URL(path, site)} />
-    <link rel="alternate" hreflang="es" href={new URL(esPath, site)} />
-    <link rel="alternate" hreflang="en" href={new URL(enPath, site)} />
-    <link rel="alternate" hreflang="x-default" href={new URL(enPath, site)} />
+    {!notFound && <link rel="canonical" href={new URL(path, site)} />}
+    {!altPath && !notFound && (
+      <>
+        <link rel="alternate" hreflang="es" href={new URL(esPath, site)} />
+        <link rel="alternate" hreflang="en" href={new URL(enPath, site)} />
+        <link rel="alternate" hreflang="x-default" href={new URL(enPath, site)} />
+      </>
+    )}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />

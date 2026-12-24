@@ -1,0 +1,15 @@
+---
+import RequestSection from '@/components/solution-page/RequestSection.astro';
+import OrderRequestForm from '@/components/snacks/OrderRequestForm.astro';
+import { ORDER_FORM_ENDPOINT } from '@/config';
+import type { Lang } from '@/i18n/utils';
+
+// Cactus Snacks order request (#order): what happens after a request, an email
+// link, and the form. The design's third step (how customers pay and receive the
+// order) waits on Zain.
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<RequestSection lang={lang} id="order" text="snacks.order" steps={2}>
+  <OrderRequestForm lang={lang} endpoint={ORDER_FORM_ENDPOINT} />
+</RequestSection>

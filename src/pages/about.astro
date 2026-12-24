@@ -4,8 +4,7 @@ import PageHeader from '@/components/about/PageHeader.astro';
 import OurStory from '@/components/about/OurStory.astro';
 import WhyMexico from '@/components/about/WhyMexico.astro';
 import MissionVision from '@/components/about/MissionVision.astro';
-import TeamSection from '@/components/about/TeamSection.astro';
-import PartnersFull from '@/components/about/PartnersFull.astro';
+import FounderSection from '@/components/about/FounderSection.astro';
 import ContactCta from '@/components/ContactCta.astro';
 import { useTranslations } from '@/i18n/utils';
 
@@ -17,7 +16,6 @@ const t = useTranslations(lang);
   <OurStory lang={lang} />
   <WhyMexico lang={lang} />
   <MissionVision lang={lang} />
-  <TeamSection lang={lang} />
-  <PartnersFull lang={lang} />
+  <FounderSection lang={lang} />
   <ContactCta lang={lang} />
 </BaseLayout>

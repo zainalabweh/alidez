@@ -1,6 +1,7 @@
 ---
 import PageHeader from '@/components/about/PageHeader.astro';
 import { useTranslations, prefix, type Lang } from '@/i18n/utils';
+import { readySolutions, solutionHref } from '@/data/solutions';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -8,9 +9,9 @@ const t = useTranslations(lang);
 const p = prefix(lang);
 
 const links = [
-  { href: `${p}/solution`, label: t('nav.solution') },
-  { href: `${p}/impact`, label: t('nav.impact') },
-  { href: `${p}/about`, label: t('nav.about') },
+  ...readySolutions.map((s) => ({ href: solutionHref(s, lang), label: t(`lines.${s.id}.t`) })),
+  { href: `${p}/impact/`, label: t('nav.impact') },
+  { href: `${p}/about/`, label: t('nav.about') },
 ];
 ---
 <PageHeader label={t('notfound.label')} heading={t('notfound.heading')} sub={t('notfound.sub')} />

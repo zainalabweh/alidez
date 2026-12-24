@@ -1,0 +1,8 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BlogIndexLayout from '@/layouts/BlogIndexLayout.astro';
+import { indexPaths } from '@/data/blog';
+
+export const getStaticPaths = (({ paginate }) => indexPaths('en', paginate)) satisfies GetStaticPaths;
+---
+<BlogIndexLayout lang="en" {...Astro.props} />

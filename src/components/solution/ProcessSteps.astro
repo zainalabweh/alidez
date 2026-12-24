@@ -3,21 +3,23 @@ import { Image } from 'astro:assets';
 import Eyebrow from '@/components/Eyebrow.astro';
 import { useTranslations, type Lang } from '@/i18n/utils';
 
-// All four photos exist in Zain's pitch deck (slide 5). Steps 2 and 3 are
-// VIDEOS in the deck - either pull a frame or use short muted loops later.
-import step1 from '@/assets/photos/Nopal_Plant_Workers.jpg';
-import step2 from '@/assets/photos/Dehydrated_Ground_2s.jpg';
+// Zain's photos: step 3 is a still from a video in the pitch deck, step 4 one from
+// the goat video. Process photos show no people. The goats are eating fresh cactus,
+// so swap step 4 once there's a photo of animals eating the pellets.
+import step1 from '@/assets/photos/PXL_20260806_200146397.jpg';
+import step2 from '@/assets/photos/IMG-20261213-WA0001.jpg';
 import step3 from '@/assets/photos/Pelletizer_15s.jpg';
-import step4 from '@/assets/ai/process-livestock.jpg';
+import step4 from '@/assets/photos/cabras_comedero_nopal.jpg';
 
 interface Props { lang: Lang }
 const t = useTranslations(Astro.props.lang);
 
+// position is the CSS object-position, for photos that don't crop well from the middle
 const steps = [
   { n: 1, img: step1 },
-  { n: 2, img: step2 },
+  { n: 2, img: step2, position: '50% 37%' },
   { n: 3, img: step3 },
-  { n: 4, img: step4 },
+  { n: 4, img: step4, position: '50% 22%' },
 ];
 ---
 <section>
@@ -33,6 +35,7 @@ const steps = [
               src={s.img}
               alt={t(`sol.process.${s.n}.t`)}
               class="w-full h-full object-cover transition-transform duration-[800ms] ease-[cubic-bezier(.2,.7,.2,1)] hover:scale-[1.04] motion-reduce:transition-none motion-reduce:hover:scale-100"
+              style={s.position && `object-position: ${s.position}`}
               widths={[400, 600]}
               sizes="(min-width: 1100px) 280px, (min-width: 560px) 50vw, 100vw"
             />

@@ -1,0 +1,51 @@
+---
+import Eyebrow from '@/components/Eyebrow.astro';
+import { useTranslations, type Lang } from '@/i18n/utils';
+import { CONTACT_EMAIL, mailto } from '@/config';
+
+// A line's request section, with the line's form in the slot: what to send, what
+// happens next and an email link on the left, the form on the right. Its text is
+// under `text` in the i18n files: .label, .heading, .body, .next.title, .next.1,
+// .next.2…, .email, and .subject, the email link's subject. Cactus Snacks' order
+// request (#order) and the Animal Feed and Fish Feed quote requests (#quote) use it.
+interface Props {
+  lang: Lang;
+  /** The section's id, which the header's button links to: "order", "quote" */
+  id: string;
+  /** Where the section's text is in the i18n files: "snacks.order", "fish.quote" */
+  text: string;
+  /** How many "What happens next" lines there are */
+  steps: number;
+}
+const { lang, id, text, steps } = Astro.props;
+const t = useTranslations(lang);
+const tx = (key: string) => t(`${text}.${key}`);
+const next = Array.from({ length: steps }, (_, i) => tx(`next.${i + 1}`));
+---
+<section id={id} class="scroll-mt-[76px] bg-panel border-t border-line">
+  <div class="wrapper section-y flex flex-wrap items-start gap-x-16 gap-y-10">
+    <div class="flex-[1_1_320px] min-w-0">
+      <Eyebrow label={tx('label')} />
+      <h2 class="mt-[22px] heading-section text-ink">{tx('heading')}</h2>
+      <p class="mt-[clamp(18px,2vw,24px)] lead text-ink-soft">{tx('body')}</p>
+
+      <h3 class="mt-[clamp(28px,3.2vw,40px)] eyebrow text-brand-dark">{tx('next.title')}</h3>
+      <ol class="mt-2.5 border-t border-line">
+        {next.map((line, i) => (
+          <li class="flex gap-3.5 py-3.5 border-b border-line">
+            <span class="flex-none w-7 h-7 rounded-full bg-forest text-white text-[13px] font-bold flex items-center justify-center" aria-hidden="true">{i + 1}</span>
+            <span class="text-base leading-[1.5] text-ink">{line}</span>
+          </li>
+        ))}
+      </ol>
+
+      <p class="mt-5 text-[15px] leading-[1.5] text-ink-soft">
+        {tx('email')} <a href={mailto(tx('subject'))} class="font-semibold text-forest underline underline-offset-4">{CONTACT_EMAIL}</a>
+      </p>
+    </div>
+
+    <div class="flex-[2_1_600px] min-w-0">
+      <slot />
+    </div>
+  </div>
+</section>

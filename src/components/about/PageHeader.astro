@@ -1,10 +1,12 @@
 ---
 import Eyebrow from '@/components/Eyebrow.astro';
 
+// Forest-green page header: a label, the h1 and an intro line. The solution pages
+// have their own, with a photo (solution-page/SolutionHeader.astro).
 interface Props { label: string; heading: string; sub?: string }
 const { label, heading, sub } = Astro.props;
 ---
-<header class="bg-forest text-white">
+<header class="on-dark bg-forest text-white">
   <div class="wrapper pt-[clamp(72px,10vw,136px)] pb-[clamp(56px,7vw,96px)]">
     <Eyebrow label={label} tone="dark" class="mb-[clamp(20px,2.4vw,32px)]" />
     <div class="flex flex-wrap items-end justify-between gap-x-[72px] gap-y-6">

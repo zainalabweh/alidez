@@ -1,0 +1,98 @@
+---
+import KumiroForm from '@/components/form/KumiroForm.astro';
+import Field from '@/components/form/Field.astro';
+import { useTranslations, type Lang } from '@/i18n/utils';
+import { CONTACT_FORM_ENDPOINT } from '@/config';
+import { topics, type TopicId } from '@/data/contact';
+import { readySolutions, solutionHref } from '@/data/solutions';
+
+// The contact page's form. It sends to the contact form in Kumiro (see
+// CONTACT_FORM_ENDPOINT in src/config.ts); KumiroForm checks, sends and shows what
+// happened. The visitor picks what the message is about: the topics are radio
+// buttons named "subject", so the picked topic's subject is the one Kumiro's inbox
+// shows, with or without the script. The hint under the message changes with the
+// topic. A link can pick the topic first: /contact/?topic=fish (see src/data/contact.ts).
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const form = 'contact';
+
+// A line's hint can link to the line's own request form, written {form} in its
+// text: the Animal Feed and Fish Feed quote requests and the Cactus Snacks order request
+const requestForms: Partial<Record<TopicId, string>> = { animal: 'quote', fish: 'quote', snacks: 'order' };
+function formHref(id: TopicId): string | undefined {
+  const line = readySolutions.find((s) => s.id === id);
+  return line && requestForms[id] && `${solutionHref(line, lang)}#${requestForms[id]}`;
+}
+const link = 'font-semibold text-forest underline underline-offset-[3px]';
+---
+<KumiroForm lang={lang} id={form} endpoint={CONTACT_FORM_ENDPOINT} text="contact.form">
+  <fieldset data-topics>
+    <legend class="block text-[15px] leading-[1.4] font-semibold text-ink">{t('contact.topic.legend')}</legend>
+    <div class="mt-2.5 flex flex-wrap gap-2">
+      {topics.map((topic, i) => (
+        <label class="relative inline-flex items-center h-10 px-4 rounded-full border border-field bg-white text-[15px] font-medium text-ink cursor-pointer transition-colors hover:border-ink-soft has-checked:border-forest has-checked:bg-forest has-checked:text-white has-focus-visible:outline-2 has-focus-visible:outline-offset-[3px] has-focus-visible:outline-forest">
+          <input type="radio" name="subject" value={t(topic.subject)} checked={i === 0} data-topic={topic.id} data-name={t(topic.name)} class="sr-only" />
+          {t(topic.name)}
+        </label>
+      ))}
+    </div>
+  </fieldset>
+  <Field form={form} name="name" autocomplete="name" label={t('form.name')} empty={t('form.err.name')} />
+  <div class="flex flex-wrap gap-x-4 gap-y-5">
+    <Field form={form} class="flex-[1_1_240px]" name="email" type="email" autocomplete="email" label={t('form.email')} hint={t('form.email.hint')} empty={t('form.err.email.empty')} invalid={t('form.err.email.invalid')} />
+    <Field form={form} class="flex-[1_1_240px]" name="phone" type="tel" autocomplete="tel" label={t('form.phone')} optional={t('form.optional')} hint={t('form.phone.hint')} invalid={t('form.err.phone')} />
+  </div>
+  <Field form={form} name="message" multiline maxLength={1000} label={t('contact.form.message')} empty={t('contact.form.err.message')} long={t('form.err.message.long')}>
+    <Fragment slot="hint">
+      {topics.map((topic, i) => {
+        const [before, after] = t(topic.hint).split('{form}');
+        return (
+          <span data-topic-hint={topic.id} hidden={i > 0}>
+            {before}{after !== undefined && <><a href={formHref(topic.id)} class={link}>{t(`contact.topic.${topic.id}.form`)}</a>{after}</>}
+          </span>
+        );
+      })}
+    </Fragment>
+  </Field>
+
+  <dl slot="sent" class="mt-6 w-full border-t border-line text-[15.5px] leading-[1.5]">
+    <div class="flex flex-wrap gap-x-5 gap-y-0.5 py-3 border-b border-line">
+      <dt class="flex-[0_0_120px] font-semibold text-ink">{t('contact.form.success.topic')}</dt>
+      <dd data-sent-topic class="flex-[1_1_180px] min-w-0 text-ink-soft">{t(topics[0].name)}</dd>
+    </div>
+    <div class="flex flex-wrap gap-x-5 gap-y-0.5 py-3 border-b border-line">
+      <dt class="flex-[0_0_120px] font-semibold text-ink">{t('contact.form.success.message')}</dt>
+      <dd data-sent="message" class="flex-[1_1_180px] min-w-0 text-ink-soft whitespace-pre-line break-words"></dd>
+    </div>
+  </dl>
+</KumiroForm>
+
+<script>
+  // Picks the topic a link asks for (/contact/?topic=fish), and keeps the message's
+  // hint and the sent view's topic in step with the topic that's picked
+  for (const topics of document.querySelectorAll<HTMLFieldSetElement>('[data-topics]')) {
+    const form = topics.form!;
+    const radios = [...topics.querySelectorAll<HTMLInputElement>('input[type="radio"]')];
+    const hints = [...form.querySelectorAll<HTMLElement>('[data-topic-hint]')];
+    const sentTopic = form.closest('[data-inquiry]')?.querySelector<HTMLElement>('[data-sent-topic]');
+
+    function show() {
+      const picked = radios.find((r) => r.checked) ?? radios[0];
+      for (const hint of hints) hint.hidden = hint.dataset.topicHint !== picked.dataset.topic;
+      if (sentTopic) sentTopic.textContent = picked.dataset.name ?? '';
+    }
+
+    const asked = new URLSearchParams(location.search).get('topic');
+    const start = radios.find((r) => r.dataset.topic === asked);
+    if (start) {
+      // Also make it the default, so "Send another message" comes back to it
+      for (const r of radios) r.defaultChecked = r === start;
+      start.checked = true;
+    }
+    show();
+    topics.addEventListener('change', show);
+    // The reset event comes before the fields are cleared, so update after it
+    form.addEventListener('reset', () => setTimeout(show));
+  }
+</script>
